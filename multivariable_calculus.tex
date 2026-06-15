@@ -1,0 +1,2375 @@
+\chapter{Multivariable Calculus}
+
+\section{Vectors}
+
+\begin{definition}[Vector]
+A \emph{vector} in \(\mathbb{R}^3\) is an ordered triple of real numbers
+\[
+\mathbf{v} = \langle v_1, v_2, v_3 \rangle.
+\]
+Each vector \(\mathbf{v}=\langle v_1,v_2,v_3\rangle\) determines a point
+\[
+(v_1,v_2,v_3)\in\mathbb{R}^3,
+\]
+and conversely, each point in \(\mathbb{R}^3\) may be identified with a vector having the same coordinates.
+\end{definition}
+
+\begin{definition}[Standard Basis]
+The \emph{standard basis vectors} in \(\mathbb{R}^3\) are
+\[
+\mathbf{e}_1=\langle1,0,0\rangle,\quad
+\mathbf{e}_2=\langle0,1,0\rangle,\quad
+\mathbf{e}_3=\langle0,0,1\rangle.
+\]
+\end{definition}
+
+\begin{remark}
+This component-based description extends without change to vectors in \(\mathbb{R}^n\), where a vector is an ordered \(n\)-tuple \(\langle v_1,\dots,v_n\rangle\) corresponding to a point in \(n\)-dimensional Euclidean space.
+\end{remark}
+
+\begin{remark}
+Geometrically, a vector may be viewed as a directed line segment from the origin to its corresponding point.
+\end{remark}
+
+
+Vector addition and scalar multiplication are defined componentwise. For vectors in $\mathbb{R}^3$,
+\[
+\langle a_1, a_2, a_3 \rangle + \langle b_1, b_2, b_3 \rangle
+=
+\langle a_1 + b_1, a_2 + b_2, a_3 + b_3 \rangle,
+\]
+and for a scalar $c$,
+\[
+c \langle v_1, v_2, v_3 \rangle
+=
+\langle c v_1, c v_2, c v_3 \rangle.
+\]
+
+The magnitude (or norm) of a vector $\mathbf{v} = \langle v_1, v_2, v_3 \rangle$ is
+\[
+\|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + v_3^2},
+\]
+with the analogous formula holding in $\mathbb{R}^2$ and, more generally, in $\mathbb{R}^n$.
+
+\begin{theorem}
+Let $\mathbf{v} \in \mathbb{R}^n$ and let $c \in \mathbb{R}$. Then
+\[
+\| c \mathbf{v} \| = |c| \, \|\mathbf{v}\|.
+\]
+\end{theorem}
+
+\begin{proof}
+Using the definition of the norm in $\mathbb{R}^n$,
+\[
+\| c \mathbf{v} \|
+=
+\sqrt{(c v_1)^2 + (c v_2)^2 + \cdots + (c v_n)^2}
+=
+\sqrt{c^2 (v_1^2 + v_2^2 + \cdots + v_n^2)}.
+\]
+Since $\sqrt{c^2} = |c|$, we obtain
+\[
+\| c \mathbf{v} \| = |c| \, \|\mathbf{v}\|.
+\]
+\end{proof}
+
+\begin{definition}
+Let $\mathbf{v}$ be a nonzero vector in $\mathbb{R}^n$. The \emph{unit vector in the direction of $\mathbf{v}$} is defined by
+\[
+\hat{\mathbf{v}} = \frac{\mathbf{v}}{\|\mathbf{v}\|}.
+\]
+\end{definition}
+
+\begin{theorem}
+The vector $\hat{\mathbf{v}}$ has magnitude $1$.
+\end{theorem}
+
+\begin{proof}
+Using the scalar--norm property,
+\[
+\|\hat{\mathbf{v}}\|
+=
+\left\| \frac{\mathbf{v}}{\|\mathbf{v}\|} \right\|
+=
+\frac{1}{\|\mathbf{v}\|} \, \|\mathbf{v}\|
+=
+1.
+\]
+\end{proof}
+
+\begin{definition}[Dot Product]
+Let \(\mathbf{u}=\langle u_1,u_2,u_3\rangle\) and
+\(\mathbf{v}=\langle v_1,v_2,v_3\rangle\) be vectors in \(\mathbb{R}^3\).
+The \emph{dot product} of \(\mathbf{u}\) and \(\mathbf{v}\) is defined by
+\[
+\mathbf{u}\cdot\mathbf{v}
+:= u_1v_1 + u_2v_2 + u_3v_3.
+\]
+\end{definition}
+
+\begin{remark}
+This definition extends naturally to vectors in \(\mathbb{R}^n\) by summing the products of corresponding components.
+\end{remark}
+
+\begin{theorem}[Algebraic Properties of the Dot Product]
+Let $\mathbf{u}, \mathbf{v}, \mathbf{w} \in \mathbb{R}^n$ and let $c \in \mathbb{R}$. Then:
+\begin{enumerate}
+\item \emph{Commutativity:}
+\[
+\mathbf{u} \cdot \mathbf{v} = \mathbf{v} \cdot \mathbf{u}.
+\]
+
+\item \emph{Distributivity over addition:}
+\[
+\mathbf{u} \cdot (\mathbf{v} + \mathbf{w})
+=
+\mathbf{u} \cdot \mathbf{v}
++
+\mathbf{u} \cdot \mathbf{w}.
+\]
+
+\item \emph{Compatibility with scalar multiplication:}
+\[
+(c\mathbf{u}) \cdot \mathbf{v}
+=
+c(\mathbf{u} \cdot \mathbf{v})
+=
+\mathbf{u} \cdot (c\mathbf{v}).
+\]
+
+\item \emph{Positive definiteness:}
+\[
+\mathbf{u} \cdot \mathbf{u} \ge 0,
+\quad
+\mathbf{u} \cdot \mathbf{u} = 0
+\ \text{if and only if}\ 
+\mathbf{u} = \mathbf{0}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each property follows directly from the componentwise definition of the dot product and the corresponding properties of real numbers. For example,
+\[
+\mathbf{u} \cdot (\mathbf{v} + \mathbf{w})
+=
+\sum_{i=1}^n u_i (v_i + w_i)
+=
+\sum_{i=1}^n u_i v_i + \sum_{i=1}^n u_i w_i
+=
+\mathbf{u} \cdot \mathbf{v} + \mathbf{u} \cdot \mathbf{w}.
+\]
+The remaining properties are proved similarly.
+\end{proof}
+
+\begin{remark}
+The dot product is not associative. Expressions such as
+\[
+(\mathbf{u} \cdot \mathbf{v}) \cdot \mathbf{w}
+\]
+are not defined, since $\mathbf{u} \cdot \mathbf{v}$ is a scalar, not a vector.
+\end{remark}
+
+For two nonzero vectors $\mathbf{u}, \mathbf{v} \in \mathbb{R}^n$, the \emph{angle} $\theta$ between them is defined by placing the vectors tail-to-tail and measuring the \emph{counterclockwise interior angle} from $\mathbf{u}$ to $\mathbf{v}$. There are two angles determined by two vectors: the smaller (interior) angle and the larger (exterior) angle. By convention, the dot product is defined using the interior angle, which satisfies $0 \le \theta \le \pi$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines = middle,
+    xlabel={$x$},
+    ylabel={$y$},
+    xmin=0, xmax=4,
+    ymin=0, ymax=4,
+    axis equal,
+    ticks=none,
+    clip=false
+]
+
+% vectors u and v
+\addplot[-stealth, thick] coordinates {(0,0) (3,1)};
+\addplot[-stealth, thick] coordinates {(0,0) (2,3)};
+
+\node at (axis cs:3.1,1.1) {$\mathbf{u}$};
+\node at (axis cs:2.1,3.1) {$\mathbf{v}$};
+
+% counterclockwise angle from u to v
+\draw (axis cs:1.4,0.47)
+      arc[start angle=18,end angle=56,radius=1.5];
+\node at (axis cs:1.25,1.05) {$\theta$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+We now derive the relationship between the dot product and this angle using the Law of Cosines. Consider the triangle formed by the vectors $\mathbf{u}$, $\mathbf{v}$, and $\mathbf{u}-\mathbf{v}$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines = middle,
+    xlabel={$x$},
+    ylabel={$y$},
+    xmin=-1, xmax=4,
+    ymin=-1, ymax=4,
+    axis equal,
+    ticks=none,
+    clip=false
+]
+
+% vectors u and v
+\addplot[-stealth, thick] coordinates {(0,0) (3,1)};
+\addplot[-stealth, thick] coordinates {(0,0) (1,3)};
+
+\node at (axis cs:3.1,1.1) {$\mathbf{u}$};
+\node at (axis cs:1.1,3.1) {$\mathbf{v}$};
+
+% vector u - v
+\addplot[-stealth, thick, dashed] coordinates {(1,3) (3,1)};
+\node at (axis cs:2.3,2.4) {$\mathbf{u}-\mathbf{v}$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+By the Law of Cosines,
+\[
+\|\mathbf{u}-\mathbf{v}\|^2
+=
+\|\mathbf{u}\|^2 + \|\mathbf{v}\|^2 - 2\|\mathbf{u}\|\,\|\mathbf{v}\|\cos\theta.
+\]
+
+On the LHS, using properties of the dot product,
+\[
+\|\mathbf{u}-\mathbf{v}\|^2
+=
+(\mathbf{u}-\mathbf{v})\cdot(\mathbf{u}-\mathbf{v})
+=
+\mathbf{u}\cdot\mathbf{u}
+- 2\,\mathbf{u}\cdot\mathbf{v}
++ \mathbf{v}\cdot\mathbf{v}.
+\]
+Since $\mathbf{u}\cdot\mathbf{u}=\|\mathbf{u}\|^2$ and $\mathbf{v}\cdot\mathbf{v}=\|\mathbf{v}\|^2$, this becomes
+\[
+\|\mathbf{u}-\mathbf{v}\|^2
+=
+\|\mathbf{u}\|^2 + \|\mathbf{v}\|^2 - 2\,\mathbf{u}\cdot\mathbf{v}.
+\]
+
+Equating the LHS and RHS yields
+\[
+\mathbf{u}\cdot\mathbf{v}
+=
+\|\mathbf{u}\|\,\|\mathbf{v}\|\cos\theta.
+\]
+
+This formula shows that the dot product measures how much one vector points in the direction of another.
+As an immediate consequence, two nonzero vectors $\mathbf{u},\mathbf{v}\in\mathbb{R}^n$ are orthogonal (perpendicular) if and only if
+\[
+\mathbf{u}\cdot\mathbf{v}=0,
+\]
+since this condition is equivalent to $\cos\theta=0$, or $\theta=\pi/2$.
+
+We now describe how a vector may be decomposed relative to the direction of another vector using components and projections.
+
+Let $\mathbf{u}, \mathbf{v} \in \mathbb{R}^n$ with $\mathbf{v} \neq \mathbf{0}$, and let $\theta$ denote the interior angle from $\mathbf{v}$ to $\mathbf{u}$. The \emph{component of $\mathbf{u}$ in the direction of $\mathbf{v}$} is defined to be the signed length of the "shadow" of $\mathbf{u}$ onto the line spanned by $\mathbf{v}$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines = middle,
+    xlabel={$x$},
+    ylabel={$y$},
+    xmin=0, xmax=4,
+    ymin=0, ymax=4,
+    axis equal,
+    ticks=none,
+    clip=false
+]
+
+% vectors u and v
+\addplot[-stealth, thick] coordinates {(0,0) (3,1)};
+\addplot[-stealth, thick] coordinates {(0,0) (2,3)};
+
+\node at (axis cs:3.1,1.1) {$\mathbf{u}$};
+\node at (axis cs:2.1,3.1) {$\mathbf{v}$};
+
+% angle theta between u and v (CORRECT)
+\draw[thick]
+  (axis cs:0.7,0.23)
+  arc[start angle=18,end angle=63,radius=0.6];
+
+\node at (axis cs:0.7,0.6) {$\theta$};
+
+
+% perpendicular drop
+\addplot[dashed] coordinates {(3,1) (1.54,2.31)};
+
+% projection vector
+\addplot[-stealth, thick] coordinates {(0,0) (1.54,2.31)};
+\node at (axis cs:1.1,2.45) {$\operatorname{proj}_{\mathbf{v}}\mathbf{u}$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+From elementary trigonometry, the length of this component is
+\[
+\operatorname{comp}_{\mathbf{v}}\mathbf{u}=\|\mathbf{u}\|\cos\theta.
+\]
+Using the dot product identity
+\[
+\mathbf{u}\cdot\mathbf{v}
+=
+\|\mathbf{u}\|\,\|\mathbf{v}\|\cos\theta,
+\]
+we solve for
+\[
+\|\mathbf{u}\|\cos\theta
+=
+\frac{\mathbf{u}\cdot\mathbf{v}}{\|\mathbf{v}\|}.
+\]
+This quantity is called the \emph{scalar component} of $\mathbf{u}$ in the direction of $\mathbf{v}$.
+
+To obtain the corresponding vector, we multiply this scalar component by the unit vector in the direction of $\mathbf{v}$, namely $\frac{\mathbf{v}}{\|\mathbf{v}\|}$. This produces the \emph{vector projection} of $\mathbf{u}$ onto $\mathbf{v}$:
+\[
+\operatorname{proj}_{\mathbf{v}} \mathbf{u}
+=
+\frac{\mathbf{u}\cdot\mathbf{v}}{\|\mathbf{v}\|^2}\,\mathbf{v}.
+\]
+
+The portion of $\mathbf{u}$ that is perpendicular to $\mathbf{v}$ is obtained by subtracting the projection from $\mathbf{u}$. This is called the \emph{orthogonal component} of $\mathbf{u}$ relative to $\mathbf{v}$ and is given by
+\[
+\mathbf{z}
+=
+\mathbf{u}
+-
+\operatorname{proj}_{\mathbf{v}} \mathbf{u}.
+\]
+
+Consequently, every vector $\mathbf{u}$ has the orthogonal decomposition
+\[
+\mathbf{u}
+=
+\operatorname{proj}_{\mathbf{v}} \mathbf{u}
++
+\mathbf{z},
+\]
+where the first term is parallel to $\mathbf{v}$ and the second is orthogonal to $\mathbf{v}$.
+
+\begin{definition}[Cross Product]
+Let \(\mathbf{u}=\langle u_1,u_2,u_3\rangle\) and
+\(\mathbf{v}=\langle v_1,v_2,v_3\rangle\) be vectors in \(\mathbb{R}^3\).
+The \emph{cross product} of \(\mathbf{u}\) and \(\mathbf{v}\) is the vector
+\[
+\mathbf{u}\times\mathbf{v}
+=
+\left\langle
+u_2v_3-u_3v_2,\;
+u_3v_1-u_1v_3,\;
+u_1v_2-u_2v_1
+\right\rangle.
+\]
+\end{definition}
+
+\begin{remark}
+The cross product is defined only in three-dimensional space and produces a vector orthogonal to both \(\mathbf{u}\) and \(\mathbf{v}\).
+\end{remark}
+
+\begin{theorem}
+Let \(\mathbf{u},\mathbf{v}\in\mathbb{R}^3\), and let \(\theta\in[0,\pi]\) denote the angle between them.  
+Then
+\[
+\|\mathbf{u}\times\mathbf{v}\|
+=
+\|\mathbf{u}\|\,\|\mathbf{v}\|\sin\theta.
+\]
+\end{theorem}
+
+\begin{remark}
+The quantity \(\|\mathbf{u}\|\,\|\mathbf{v}\|\sin\theta\) is the area of the parallelogram spanned by \(\mathbf{u}\) and \(\mathbf{v}\).
+Hence the magnitude of the cross product equals this area.
+\end{remark}
+\begin{theorem}[Algebraic Properties of the Cross Product]
+For all vectors $\mathbf{u}, \mathbf{v}, \mathbf{w} \in \mathbb{R}^3$ and all scalars $c$, the cross product satisfies the following properties:
+\begin{enumerate}
+    \item \emph{Anticommutativity:}
+    \[
+    \mathbf{u} \times \mathbf{v} = -(\mathbf{v} \times \mathbf{u}).
+    \]
+
+    \item \emph{Distributivity over addition:}
+    \[
+    \mathbf{u} \times (\mathbf{v} + \mathbf{w})
+    =
+    \mathbf{u} \times \mathbf{v}
+    +
+    \mathbf{u} \times \mathbf{w},
+    \]
+    \[
+    (\mathbf{u} + \mathbf{v}) \times \mathbf{w}
+    =
+    \mathbf{u} \times \mathbf{w}
+    +
+    \mathbf{v} \times \mathbf{w}.
+    \]
+
+    \item \emph{Compatibility with scalar multiplication:}
+    \[
+    (c\mathbf{u}) \times \mathbf{v}
+    =
+    c(\mathbf{u} \times \mathbf{v})
+    =
+    \mathbf{u} \times (c\mathbf{v}).
+    \]
+
+    \item \emph{Self-product:}
+    \[
+    \mathbf{u} \times \mathbf{u} = \mathbf{0}.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+The dot and cross products may be combined to measure volume. Given vectors
+\(
+\mathbf{u}, \mathbf{v}, \mathbf{w} \in \mathbb{R}^3,
+\)
+the quantity
+\[
+\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})
+\]
+is called the \emph{scalar triple product}.
+
+The absolute value
+\[
+\bigl|\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})\bigr|
+\]
+equals the volume of the parallelepiped spanned by $\mathbf{u}$, $\mathbf{v}$, and $\mathbf{w}$. The sign of the scalar triple product encodes the orientation of the three vectors.
+
+\end{remark}
+
+\section{Lines and Planes}
+
+This section presents standard representations of lines and planes in $\mathbb{R}^3$, followed by formulas for computing distances between geometric objects.
+
+\subsection*{Equations of a Line}
+
+A line is determined by a point and a direction vector. Let $\mathbf{r}_0$ be a point on the line and let $\mathbf{v} \neq \mathbf{0}$ be a direction vector.
+
+\paragraph{Vector form.}
+The vector form of a line is
+\[
+\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{v}, \qquad t \in \mathbb{R}.
+\]
+
+\paragraph{Parametric form.}
+If
+\[
+\mathbf{r}_0 = \langle x_0, y_0, z_0 \rangle,
+\qquad
+\mathbf{v} = \langle a, b, c \rangle,
+\]
+then the parametric equations of the line are
+\[
+x = x_0 + at, \quad
+y = y_0 + bt, \quad
+z = z_0 + ct.
+\]
+
+\paragraph{Symmetric form.}
+If $a,b,c \neq 0$, the parametric equations may be written in symmetric form by solving for $t$:
+\[
+\frac{x - x_0}{a}
+=
+\frac{y - y_0}{b}
+=
+\frac{z - z_0}{c}.
+\]
+
+\subsection*{Equations of a Plane}
+
+A plane is determined by a point and a normal vector. Let $\mathbf{r}_0 = \langle x_0, y_0, z_0 \rangle$ be a point on the plane, and let $\mathbf{n} = \langle A, B, C \rangle \neq \mathbf{0}$ be a normal vector.
+
+\paragraph{Vector form.}
+The vector form of a plane is
+\[
+\mathbf{n} \cdot (\mathbf{r} - \mathbf{r}_0) = 0.
+\]
+
+\paragraph{Scalar (point--normal) form.}
+Expanding the dot product gives
+\[
+A(x - x_0) + B(y - y_0) + C(z - z_0) = 0.
+\]
+
+\paragraph{General form.}
+Rewriting yields the general form of a plane:
+\[
+Ax + By + Cz + D = 0,
+\]
+where
+\[
+D = -(Ax_0 + By_0 + Cz_0).
+\]
+
+\subsection*{Distances}
+
+\paragraph{Distance from a point to a line.}
+Let a line $L$ have direction vector $\mathbf{v} \neq \mathbf{0}$, and let $P$ be a point not on the line.
+
+Choose any point $Q$ on the line and consider the vector
+\[
+\overrightarrow{QP},
+\]
+which points from $Q$ to $P$. The vectors $\overrightarrow{QP}$ and $\mathbf{v}$ span a parallelogram whose area is
+\[
+\|\overrightarrow{QP} \times \mathbf{v}\|.
+\]
+
+This area can also be expressed as
+\[
+\text{area} = (\text{base})(\text{height}),
+\]
+where the base has length $\|\mathbf{v}\|$ and the height is the perpendicular distance from $P$ to the line $L$. Therefore,
+\[
+\|\overrightarrow{QP} \times \mathbf{v}\| = \|\mathbf{v}\| \cdot d.
+\]
+
+Solving for $d$ yields
+\[
+d
+=
+\frac{\|\overrightarrow{QP} \times \mathbf{v}\|}{\|\mathbf{v}\|}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+% line L
+\draw[thick] (-0.5,0) -- (5,0);
+\node at (5.1,0) {$L$};
+
+% base direction vector v
+\draw[-stealth, thick] (1,0) -- (3,0);
+\node at (2,0.3) {$\mathbf{v}$};
+
+% points
+\fill (1,0) circle (2pt);
+\node[below] at (1,0) {$Q$};
+
+\fill (3.5,2) circle (2pt);
+\node[above] at (3.5,2) {$P$};
+
+% vector QP
+\draw[-stealth, thick] (1,0) -- (3.5,2);
+\node[left] at (2.3,1.1) {$\overrightarrow{QP}$};
+
+% translated vector to form parallelogram
+\draw[-stealth, thick] (3,0) -- (5.5,2);
+\draw[dashed] (3.5,2) -- (5.5,2);
+\draw[dashed] (3,0) -- (5.5,2);
+
+% perpendicular distance (height)
+\draw[dashed] (3.5,2) -- (3.5,0);
+\draw (3.4,0) -- (3.4,0.1) -- (3.5,0.1);
+\node[right] at (3.5,1) {$d$};
+
+\end{tikzpicture}
+\end{center}
+
+
+\paragraph{Distance from a point to a plane.}
+Let a plane $P$ have normal vector $\mathbf{n} \neq \mathbf{0}$, and let $P$ be a point not on the plane.
+
+Choose any point $Q$ on the plane and consider the vector
+\[
+\overrightarrow{QP},
+\]
+which points from $Q$ to $P$.
+
+The distance from the point $P$ to the plane is the magnitude of the component of $\overrightarrow{QP}$ in the direction of the normal vector $\mathbf{n}$. Since the magnitude of a projection equals the scalar component, we have
+\[
+d
+=
+\|\operatorname{proj}_{\mathbf{n}} \overrightarrow{QP}\|
+=
+\operatorname{comp}_{\mathbf{n}} \overrightarrow{QP}.
+\]
+
+Using the component formula gives
+\[
+d
+=
+\frac{|\overrightarrow{QP}\cdot\mathbf{n}|}{\|\mathbf{n}\|}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+
+% plane
+\filldraw[fill=gray!10, draw=black]
+  (-3,0) -- (3,0) -- (2,-1.2) -- (-4,-1.2) -- cycle;
+
+% point Q on plane
+\fill (0,-0.6) circle (2pt);
+\node[below] at (0,-0.6) {$Q$};
+
+% normal vector n
+\draw[-stealth, thick] (0,-0.6) -- (0,2.4);
+\node[left] at (0,2.4) {$\mathbf{n}$};
+
+
+% vector QR (projection / distance vector)
+\draw[-stealth, thick] (0,-0.6) -- (0,1.0);
+\node[left] at (0,0.4) {$\operatorname{proj}_{\mathbf n}\overrightarrow{QP}$};
+
+% point P
+\fill (1.8,1.0) circle (2pt);
+\node[above] at (1.8,1.0) {$P$};
+
+% vector QP
+\draw[-stealth, thick] (0,-0.6) -- (1.8,1.0);
+\node[right] at (1,0.3) {$\overrightarrow{QP}$};
+
+% projection line (perpendicular to n)
+\draw[dashed] (1.8,1.0) -- (0,1.0);
+
+% perpendicular distance from P to plane
+\draw[dashed] (1.8,1.0) -- (1.8,-0.6);
+
+% distance label
+\node[right] at (0,0.4) {$d$};
+
+\end{tikzpicture}
+\end{center}
+
+
+
+\paragraph{Distance between two lines.}
+Let
+\[
+L_1 = \mathbf{r}_1 + t\mathbf{v}_1,
+\qquad
+L_2 = \mathbf{r}_2 + s\mathbf{v}_2.
+\]
+
+If the lines are skew, the distance between them is
+\[
+\text{dist}
+=
+\frac{|(\mathbf{r}_2 - \mathbf{r}_1)\cdot(\mathbf{v}_1 \times \mathbf{v}_2)|}
+{\|\mathbf{v}_1 \times \mathbf{v}_2\|}.
+\]
+
+If the lines are parallel, the distance reduces to
+\[
+\text{dist}
+=
+\frac{\|(\mathbf{r}_2 - \mathbf{r}_1) \times \mathbf{v}_1\|}
+{\|\mathbf{v}_1\|}.
+\]
+
+\section{Quadric Surfaces}
+
+Quadric surfaces are surfaces in $\mathbb{R}^3$ defined by second-degree equations in the variables $x$, $y$, and $z$.
+A quadric surface is any surface whose equation can be written in the form
+\[
+Ax^2 + By^2 + Cz^2 + Dxy + Exz + Fyz + Gx + Hy + Iz + J = 0,
+\]
+where the coefficients are real constants.
+
+
+An \emph{ellipsoid} is defined by the equation
+\[
+\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1,
+\]
+where $a,b,c>0$. The parameters $a$, $b$, and $c$ represent the semi-axis lengths in the $x$-, $y$-, and $z$-directions, respectively. The ellipsoid is a closed, bounded surface obtained by stretching or compressing a sphere along the coordinate axes.
+
+An \emph{elliptic paraboloid} has equation
+\[
+\frac{x^2}{a^2} + \frac{y^2}{b^2} = \frac{z}{c}.
+\]
+The parameters $a$ and $b$ control the stretch of the surface in the $x$- and $y$-directions. Horizontal cross-sections are ellipses, while vertical cross-sections are parabolas. The parameter $c$ controls the steepness of the surface in the $z$-direction.
+
+A \emph{hyperboloid of one sheet} is given by
+\[
+\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1.
+\]
+This surface is connected and extends infinitely in all directions. Cross-sections parallel to the $xy$-plane are ellipses, with $a$ and $b$ determining their shape. The parameter $c$ controls the curvature of the surface in the $z$-direction.
+
+A \emph{hyperboloid of two sheets} has equation
+\[
+\frac{z^2}{c^2} - \frac{x^2}{a^2} - \frac{y^2}{b^2} = 1.
+\]
+This surface consists of two disconnected components, one above and one below the $xy$-plane. The parameter $c$ determines the separation between the sheets in the $z$-direction, while $a$ and $b$ control the steepness in the $x$- and $y$-directions.
+
+An \emph{elliptic cone} is defined by
+\[
+\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 0.
+\]
+The cone has a vertex at the origin and opens symmetrically upward and downward. The parameters $a$ and $b$ determine the shape of elliptical cross-sections parallel to the $xy$-plane, while $c$ controls the steepness in the $z$-direction.
+
+A \emph{hyperbolic paraboloid} is given by
+\[
+\frac{x^2}{a^2} - \frac{y^2}{b^2} = \frac{z}{c}.
+\]
+This surface has a saddle shape. The parameter $a$ controls the curvature of the upward-opening parabolic cross-sections in the $x$-direction, while $b$ controls the curvature of the downward-opening parabolic cross-sections in the $y$-direction. The parameter $c$ determines the overall steepness in the $z$-direction.
+
+The trace of a quadric is the cross section created by the intersection of the surface and one of the coordinate planes.
+
+\section{Polar, Cylindrical, and Spherical Coordinates}
+
+\subsection*{Polar Coordinates}
+
+In the plane $\mathbb{R}^2$, a point may be described using \emph{polar coordinates} $(r,\theta)$. The angle $\theta$ is measured counterclockwise from the positive $x$-axis, and the quantity $r$ represents the distance from the origin to the point.
+
+The coordinates satisfy the constraints
+\[
+r \ge 0, \qquad 0 \le \theta < 2\pi.
+\]
+
+Let $P$ be a point with polar coordinates $(r,\theta)$. By dropping a perpendicular from $P$ to the $x$-axis, a right triangle is formed with hypotenuse of length $r$ and angle $\theta$ at the origin. By basic trigonometry, the horizontal and vertical components of this triangle are
+\[
+x = r\cos\theta, \qquad y = r\sin\theta.
+\]
+
+Thus, the Cartesian coordinates of $P$ are obtained from its polar coordinates via these relations.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[->] (-0.2,0) -- (3.2,0) node[right] {$x$};
+\draw[->] (0,-0.2) -- (0,3.2) node[above] {$y$};
+\draw[-stealth, thick] (0,0) -- (2.5,1.5);
+\draw (0.8,0) arc (0:31:0.8);
+\node at (0.9,0.3) {$\theta$};
+\node at (2.6,1.7) {$(r,\theta)$};
+\fill (2.5,1.5) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Cylindrical Coordinates}
+
+Cylindrical coordinates extend polar coordinates into $\mathbb{R}^3$. A point is described by $(r,\theta,z)$, where $(r,\theta)$ give the polar coordinates of the projection of the point onto the $xy$-plane, and $z$ represents the vertical displacement.
+
+The coordinates satisfy
+\[
+r \ge 0, \qquad 0 \le \theta < 2\pi, \qquad -\infty < z < \infty.
+\]
+
+If $(x,y,z)$ denotes the Cartesian coordinates of the point, then $x$ and $y$ are determined by the same geometric argument as in the planar case:
+\[
+x = r\cos\theta, \qquad y = r\sin\theta,
+\]
+while the $z$-coordinate is unchanged. Cylindrical coordinates are therefore obtained by combining polar coordinates with a vertical coordinate.
+
+\subsection*{Spherical Coordinates}
+
+In spherical coordinates, a point in $\mathbb{R}^3$ is described by $(\rho,\theta,\phi)$. The quantity $\rho$ denotes the distance from the origin to the point. The angle $\theta$ is measured in the $xy$-plane from the positive $x$-axis, and the angle $\phi$ is measured downward from the positive $z$-axis.
+
+The coordinates satisfy
+\[
+\rho \ge 0, \qquad 0 \le \theta < 2\pi, \qquad 0 \le \phi \le \pi.
+\]
+
+Let $P$ be a point with spherical coordinates $(\rho,\theta,\phi)$. The projection of $P$ onto the $xy$-plane lies a distance $\rho\sin\phi$ from the origin, while the vertical component of $\overrightarrow{OP}$ has length $\rho\cos\phi$. Applying the polar-coordinate relations to the projection yields
+\[
+x = \rho\sin\phi\cos\theta, \qquad
+y = \rho\sin\phi\sin\theta,
+\]
+and the vertical coordinate is
+\[
+z = \rho\cos\phi.
+\]
+
+\tdplotsetmaincoords{60}{110}
+%
+\pgfmathsetmacro{\rvec}{.8}
+\pgfmathsetmacro{\thetavec}{30}
+\pgfmathsetmacro{\phivec}{60}
+%
+\begin{tikzpicture}[scale=5,tdplot_main_coords]
+    \coordinate (O) at (0,0,0);
+    \draw[thick,->] (0,0,0) -- (1,0,0) node[anchor=north east]{$x$};
+    \draw[thick,->] (0,0,0) -- (0,1,0) node[anchor=north west]{$y$};
+\draw[thick,->] (0,0,0) -- (0,0,1) node[anchor=south]{$z$};
+    \tdplotsetcoord{P}{\rvec}{\thetavec}{\phivec}
+    \draw[-stealth] (O) -- (P) node[above right] {$P$};
+    \draw[dashed] (O) -- (Pxy);
+    \draw[dashed] (P) -- (Pxy);
+    \tdplotdrawarc{(O)}{0.2}{0}{\phivec}{anchor=north}{$\theta$}
+    \tdplotsetthetaplanecoords{\phivec}
+    \tdplotdrawarc[tdplot_rotated_coords]{(0,0,0)}{0.5}{0}%
+        {\thetavec}{anchor=south west}{$\phi$}
+\fill (2,1,1.8) circle (0.3pt);
+
+\end{tikzpicture}
+
+\section{Vector-Valued Functions}
+
+\begin{definition}[Vector-Valued Function]
+
+A \emph{vector-valued function} $\mathbf{r}$ is a function of the form
+\[
+\mathbf{r} : D \subset \mathbb{R} \to \mathbb{R}^n,
+\qquad
+\mathbf{r}(t) = \langle x_1(t), x_2(t), \dots, x_n(t) \rangle,
+\]
+where each component function $x_i(t)$ is a real-valued function defined on the same domain $D$.
+\end{definition}
+
+Such a function may be viewed as describing the motion of a point in $\mathbb{R}^n$ as the parameter $t$ varies. For each value of $t$, the vector $\mathbf{r}(t)$ specifies the position of the point at that parameter value. The image of $\mathbf{r}$ is therefore a curve in $\mathbb{R}^n$.
+
+\subsection*{Domains}
+
+The domain of a vector-valued function is the set of parameter values for which \emph{all} component functions are defined.
+Restrictions on the domain arise from the same considerations as for scalar-valued functions, such as division by zero or undefined expressions. The domain controls which portions of the curve are traced by the function.
+
+\subsection*{Limits and Continuity}
+
+Let $\mathbf{r}(t) = \langle x_1(t), \dots, x_n(t) \rangle$ be a vector-valued function, and let $t_0 \in D$. We say that $\mathbf{r}(t)$ has a limit $\mathbf{L} \in \mathbb{R}^n$ as $t \to t_0$ if
+\[
+\lim_{t \to t_0} \mathbf{r}(t) = \mathbf{L}.
+\]
+
+This limit exists if and only if each component function has a limit, and
+\[
+\lim_{t \to t_0} \mathbf{r}(t)
+=
+\left\langle
+\lim_{t \to t_0} x_1(t),
+\;
+\lim_{t \to t_0} x_2(t),
+\;
+\dots,
+\;
+\lim_{t \to t_0} x_n(t)
+\right\rangle.
+\]
+
+The function $\mathbf{r}$ is said to be \emph{continuous} at $t_0$ if
+\[
+\lim_{t \to t_0} \mathbf{r}(t) = \mathbf{r}(t_0),
+\]
+which again holds if and only if each component function is continuous at $t_0$.
+
+\subsection*{The Derivative of a Vector-Valued Function}
+
+Let $\mathbf{r} : D \subset \mathbb{R} \to \mathbb{R}^n$ be a vector-valued function. The derivative of $\mathbf{r}$ at $t$ is defined by
+\[
+\mathbf{r}'(t)
+=
+\lim_{\Delta t \to 0}
+\frac{\mathbf{r}(t+\Delta t)-\mathbf{r}(t)}{\Delta t},
+\]
+provided this limit exists.
+
+This definition mirrors the derivative of a scalar-valued function, except that the difference quotient is now a vector. As $\Delta t \to 0$, the secant vectors
+\[
+\mathbf{r}(t+\Delta t)-\mathbf{r}(t)
+\]
+approach a limiting vector that is tangent to the curve traced by $\mathbf{r}$ at the point $\mathbf{r}(t)$.
+
+If $\mathbf{r}(t)=\langle f(t), g(t), h(t)\rangle$, then expanding the definition gives
+\[
+\mathbf{r}'(t)
+=
+\lim_{\Delta t\to0}
+\left\langle
+\frac{f(t+\Delta t)-f(t)}{\Delta t},
+\;
+\frac{g(t+\Delta t)-g(t)}{\Delta t},
+\;
+\frac{h(t+\Delta t)-h(t)}{\Delta t}
+\right\rangle,
+\]
+and hence
+\[
+\mathbf{r}'(t)=\langle f'(t), g'(t), h'(t)\rangle,
+\]
+provided each component function is differentiable at $t$.
+
+The derivative function $\mathbf{r}'(t)$ therefore assigns to each parameter value a tangent vector to the curve. As $t$ varies, these vectors describe both the direction and rate at which the curve is traced.
+
+Differentiation of vector-valued functions obeys rules analogous to those for scalar-valued functions. These rules follow directly from the definition of the derivative and the corresponding scalar rules, and their proofs are straightforward.
+
+Let $\mathbf{r}(t)$ and $\mathbf{u}(t)$ be differentiable vector-valued functions, and let $f(t)$ be a differentiable scalar-valued function. Then:
+\[
+\frac{d}{dt}\bigl[\mathbf{r}(t)\bigr] = \mathbf{r}'(t),
+\]
+\[
+\frac{d}{dt}\bigl[\mathbf{r}(t)+\mathbf{u}(t)\bigr]
+=
+\mathbf{r}'(t)+\mathbf{u}'(t),
+\]
+\[
+\frac{d}{dt}\bigl[f(t)\mathbf{u}(t)\bigr]
+=
+f'(t)\mathbf{u}(t)+f(t)\mathbf{u}'(t),
+\]
+\[
+\frac{d}{dt}\bigl[\mathbf{r}(t)\cdot\mathbf{u}(t)\bigr]
+=
+\mathbf{r}'(t)\cdot\mathbf{u}(t)
++
+\mathbf{r}(t)\cdot\mathbf{u}'(t),
+\]
+\[
+\frac{d}{dt}\bigl[\mathbf{r}(t)\times\mathbf{u}(t)\bigr]
+=
+\mathbf{r}'(t)\times\mathbf{u}(t)
++
+\mathbf{r}(t)\times\mathbf{u}'(t),
+\]
+\[
+\frac{d}{dt}\bigl[\mathbf{r}(f(t))\bigr]
+=
+\mathbf{r}'(f(t))\,f'(t).
+\]
+In the context of curves in space, a vector-valued function
+\[
+\mathbf{r} : D \subset \mathbb{R} \to \mathbb{R}^n
+\]
+is said to be \emph{smooth} if $\mathbf{r}'(t)$ exists and
+\[
+\|\mathbf{r}'(t)\| \neq 0
+\quad \text{for all } t \in D.
+\]
+
+This condition ensures that the curve has a well-defined tangent direction at every point.
+
+
+We now derive a formula for the arc length of a smooth curve in space.
+
+Let
+\[
+\mathbf{r} : [a,b] \to \mathbb{R}^n
+\]
+be a smooth vector-valued function. The image of $\mathbf{r}$ traces a curve in $\mathbb{R}^n$ as the parameter $t$ varies from $a$ to $b$.
+
+Partition the interval $[a,b]$ into subintervals
+\[
+a = t_0 < t_1 < \cdots < t_n = b,
+\]
+and approximate the curve by a polygonal path connecting the points
+\[
+\mathbf{r}(t_0), \mathbf{r}(t_1), \dots, \mathbf{r}(t_n).
+\]
+The length of this polygonal path is
+\[
+\sum_{i=1}^n \|\mathbf{r}(t_i) - \mathbf{r}(t_{i-1})\|.
+\]
+
+For sufficiently small $\Delta t_i = t_i - t_{i-1}$, the difference vector
+\[
+\mathbf{r}(t_i) - \mathbf{r}(t_{i-1})
+\]
+is well-approximated by
+\[
+\mathbf{r}'(t_{i-1})\,\Delta t_i,
+\]
+since $\mathbf{r}'(t)$ represents the tangent (velocity) vector of the curve. Taking magnitudes gives
+\[
+\|\mathbf{r}(t_i) - \mathbf{r}(t_{i-1})\|
+\approx
+\|\mathbf{r}'(t_{i-1})\|\,\Delta t_i.
+\]
+
+Substituting into the sum yields the Riemann sum
+\[
+\sum_{i=1}^n \|\mathbf{r}'(t_{i-1})\|\,\Delta t_i.
+\]
+Taking the limit as the partition is refined leads to the arc length formula
+\[
+L
+=
+\int_a^b \|\mathbf{r}'(t)\|\,dt.
+\]
+
+We now define the \emph{arc length function} associated with a smooth curve.
+
+Let
+\[
+\mathbf{r} : [a,b] \to \mathbb{R}^n
+\]
+be a smooth vector-valued function. The arc length function $s(t)$ is defined by
+\[
+s(t)
+=
+\int_a^t \|\mathbf{r}'(u)\|\,du,
+\qquad a \le t \le b.
+\]
+
+For each parameter value $t$, the quantity $s(t)$ represents the length of the curve traced by $\mathbf{r}$ from the starting point $t=a$ up to the point corresponding to $t$. In particular, the arc length of the curve over any subinterval $[a,t]$ is given by $s(t)$.
+
+Since $\|\mathbf{r}'(t)\| > 0$ for a smooth curve, the function $s(t)$ is strictly increasing and hence invertible. Moreover, by the Fundamental Theorem of Calculus,
+\[
+\frac{ds}{dt} = \|\mathbf{r}'(t)\|.
+\]
+
+We now describe \emph{arc length parameterization}.
+
+Let
+\[
+\mathbf{r}(t) = \langle f(t), g(t), h(t) \rangle
+\]
+be a smooth vector-valued function defined on an interval $[a,b]$. Recall that the arc length function associated with $\mathbf{r}$ is
+\[
+s(t) = \int_a^t \|\mathbf{r}'(u)\|\,du.
+\]
+For each $t$, the value $s(t)$ represents the distance traveled along the curve from the point $\mathbf{r}(a)$ to the point $\mathbf{r}(t)$.
+
+Since $\mathbf{r}$ is smooth, we have $\|\mathbf{r}'(t)\| \neq 0$ for all $t$, and hence $s(t)$ is strictly increasing. Therefore, $s(t)$ is invertible, and we may write
+\[
+t = s^{-1}(s).
+\]
+
+Substituting this inverse into the original parameterization defines a new vector-valued function
+\[
+\widetilde{\mathbf{r}}(s)
+=
+\mathbf{r}\bigl(s^{-1}(s)\bigr)
+=
+\langle
+f(s^{-1}(s)),\,
+g(s^{-1}(s)),\,
+h(s^{-1}(s))
+\rangle.
+\]
+This new parameterization describes the same curve, but now the parameter $s$ measures arc length along the curve.
+
+By construction,
+\[
+\left\| \frac{d\widetilde{\mathbf{r}}}{ds}(s) \right\| = 1
+\quad \text{for all } s,
+\]
+so $\widetilde{\mathbf{r}}(s)$ has unit speed. In other words, each increment $\Delta s$ corresponds to traveling $\Delta s$ units of distance along the curve.
+
+A parameterization with this property is called an \emph{arc-length parameterization}.
+
+We now introduce the \emph{principal unit tangent vector}.
+
+Let
+\[
+\mathbf{r} : [a,b] \to \mathbb{R}^n
+\]
+be a smooth (regular) vector-valued function, so that $\mathbf{r}'(t) \neq \mathbf{0}$ for all $t \in [a,b]$. The velocity vector $\mathbf{r}'(t)$ is tangent to the curve but generally does not have unit length. To isolate direction alone, we define the \emph{principal unit tangent vector} by
+\[
+\mathbf{T}(t)
+=
+\frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|}.
+\]
+
+The vector $\mathbf{T}(t)$ has unit length and points in the direction of motion along the curve. As $t$ varies, $\mathbf{T}(t)$ records how the direction of the curve changes.
+
+The curvature measures the rate at which this direction changes with respect to distance traveled along the curve. Let $s$ denote arc length along the curve. The \emph{curvature} $\kappa$ is defined by
+\[
+\kappa
+=
+\left\| \frac{d\mathbf{T}}{ds} \right\|.
+\]
+
+To express curvature in terms of the parameter $t$, we apply the chain rule. Since $\mathbf{T}$ depends on $s$, which in turn depends on $t$, we have
+\[
+\frac{d\mathbf{T}}{dt}
+=
+\frac{d\mathbf{T}}{ds}\,\frac{ds}{dt}.
+\]
+Taking magnitudes gives
+\[
+\left\| \frac{d\mathbf{T}}{dt} \right\|
+=
+\left\| \frac{d\mathbf{T}}{ds} \right\| \frac{ds}{dt}.
+\]
+By the definition of arc length,
+\[
+\frac{ds}{dt} = \|\mathbf{r}'(t)\|.
+\]
+Therefore,
+\[
+\kappa
+=
+\left\| \frac{d\mathbf{T}}{ds} \right\|
+=
+\frac{\left\| \mathbf{T}'(t) \right\|}{\|\mathbf{r}'(t)\|}.
+\]
+
+We now derive an explicit formula for curvature.
+
+Let $\mathbf{r}(t)$ be a smooth regular curve in $\mathbb{R}^3$. Recall that the principal unit tangent vector is defined by
+\[
+\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|}.
+\]
+Since $\|\mathbf{r}'(t)\| > 0$, we may rewrite the velocity vector as
+\[
+\mathbf{r}'(t) = \|\mathbf{r}'(t)\|\,\mathbf{T}(t).
+\]
+
+Differentiate both sides with respect to $t$. Using the product rule, we obtain
+\[
+\mathbf{r}''(t)
+=
+\frac{d}{dt}\bigl(\|\mathbf{r}'(t)\|\bigr)\,\mathbf{T}(t)
++
+\|\mathbf{r}'(t)\|\,\mathbf{T}'(t).
+\]
+
+We now compute the cross product $\mathbf{r}'(t)\times\mathbf{r}''(t)$ directly. Substituting the expressions above gives
+\[
+\mathbf{r}'(t)\times\mathbf{r}''(t)
+=
+\bigl(\|\mathbf{r}'(t)\|\,\mathbf{T}(t)\bigr)
+\times
+\Bigl(
+\frac{d}{dt}\bigl(\|\mathbf{r}'(t)\|\bigr)\,\mathbf{T}(t)
++
+\|\mathbf{r}'(t)\|\,\mathbf{T}'(t)
+\Bigr).
+\]
+
+This expands to
+\[
+\mathbf{r}'(t)\times\mathbf{r}''(t)
+=
+\|\mathbf{r}'(t)\|\,\frac{d}{dt}\bigl(\|\mathbf{r}'(t)\|\bigr)
+\bigl(\mathbf{T}(t)\times\mathbf{T}(t)\bigr)
++
+\|\mathbf{r}'(t)\|^2
+\bigl(\mathbf{T}(t)\times\mathbf{T}'(t)\bigr).
+\]
+
+The first term vanishes because $\mathbf{T}(t)\times\mathbf{T}(t)=\mathbf{0}$. Thus,
+\[
+\mathbf{r}'(t)\times\mathbf{r}''(t)
+=
+\|\mathbf{r}'(t)\|^2
+\bigl(\mathbf{T}(t)\times\mathbf{T}'(t)\bigr).
+\]
+
+Taking magnitudes of both sides yields
+\[
+\|\mathbf{r}'(t)\times\mathbf{r}''(t)\|
+=
+\|\mathbf{r}'(t)\|^2
+\,
+\|\mathbf{T}(t)\times\mathbf{T}'(t)\|.
+\]
+
+To simplify the remaining factor, note that $\|\mathbf{T}(t)\|=1$ for all $t$. Differentiating
+\[
+\mathbf{T}(t)\cdot\mathbf{T}(t)=1
+\]
+with respect to $t$ gives
+\[
+2\,\mathbf{T}(t)\cdot\mathbf{T}'(t)=0,
+\]
+so $\mathbf{T}(t)\cdot\mathbf{T}'(t)=0$. Hence, $\mathbf{T}'(t)$ is orthogonal to $\mathbf{T}(t)$.
+
+For orthogonal vectors $\mathbf{a}$ and $\mathbf{b}$ with $\|\mathbf{a}\|=1$, we have
+\[
+\|\mathbf{a}\times\mathbf{b}\|=\|\mathbf{b}\|.
+\]
+Applying this identity yields
+\[
+\|\mathbf{T}(t)\times\mathbf{T}'(t)\|=\|\mathbf{T}'(t)\|.
+\]
+
+Therefore,
+\[
+\|\mathbf{r}'(t)\times\mathbf{r}''(t)\|
+=
+\|\mathbf{r}'(t)\|^2\,\|\mathbf{T}'(t)\|.
+\]
+
+Recall that curvature is defined by
+\[
+\kappa = \left\|\frac{d\mathbf{T}}{ds}\right\|.
+\]
+Using the chain rule,
+\[
+\frac{d\mathbf{T}}{dt}=\frac{d\mathbf{T}}{ds}\,\frac{ds}{dt},
+\]
+so
+\[
+\|\mathbf{T}'(t)\| = \kappa\,\|\mathbf{r}'(t)\|.
+\]
+
+Substituting into the previous expression gives
+\[
+\|\mathbf{r}'(t)\times\mathbf{r}''(t)\|
+=
+\|\mathbf{r}'(t)\|^3\,\kappa.
+\]
+Solving for $\kappa$, we obtain
+\[
+\boxed{
+\kappa
+=
+\frac{\|\mathbf{r}'(t)\times\mathbf{r}''(t)\|}{\|\mathbf{r}'(t)\|^3}
+}.
+\]
+
+We now derive the curvature formula for a plane curve.
+
+Let a plane curve be given by $y=f(x)$, and parameterize it by
+\[
+\mathbf{r}(x) = \langle x, f(x) \rangle.
+\]
+Then
+\[
+\mathbf{r}'(x) = \langle 1, f'(x) \rangle,
+\qquad
+\mathbf{r}''(x) = \langle 0, f''(x) \rangle.
+\]
+
+Since curvature depends only on the geometry of the curve, we may regard this curve as lying in $\mathbb{R}^3$ by embedding it as
+\[
+\mathbf{r}(x) = \langle x, f(x), 0 \rangle.
+\]
+In this case,
+\[
+\mathbf{r}'(x) = \langle 1, f'(x), 0 \rangle,
+\qquad
+\mathbf{r}''(x) = \langle 0, f''(x), 0 \rangle.
+\]
+
+We compute the cross product directly:
+\[
+\mathbf{r}'(x)\times\mathbf{r}''(x)
+=
+\begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+1 & f'(x) & 0 \\
+0 & f''(x) & 0
+\end{vmatrix}
+=
+f''(x)\,\mathbf{k}.
+\]
+Hence,
+\[
+\|\mathbf{r}'(x)\times\mathbf{r}''(x)\|
+=
+|f''(x)|.
+\]
+
+Next, compute the speed:
+\[
+\|\mathbf{r}'(x)\|
+=
+\sqrt{1+(f'(x))^2}.
+\]
+Substituting into the general curvature formula
+\[
+\kappa
+=
+\frac{\|\mathbf{r}'\times\mathbf{r}''\|}{\|\mathbf{r}'\|^3}
+\]
+gives
+\[
+\boxed{
+\kappa(x)
+=
+\frac{|f''(x)|}{\bigl(1+(f'(x))^2\bigr)^{3/2}}.
+}
+\]
+
+We now introduce the remaining vectors of the Frenet frame: the principal normal vector and the binormal vector.
+
+Let
+\[
+\mathbf{r} : [a,b] \to \mathbb{R}^3
+\]
+be a smooth regular curve with nonzero curvature $\kappa(t)$ on its domain. Recall that the principal unit tangent vector is
+\[
+\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|}.
+\]
+
+
+Since $\|\mathbf{T}(t)\|=1$ for all $t$, the derivative $\mathbf{T}'(t)$ is orthogonal to $\mathbf{T}(t)$. When the curvature is nonzero, $\mathbf{T}'(t)\neq \mathbf{0}$, and we define the \emph{principal unit normal vector} by
+\[
+\mathbf{N}(t)
+=
+\frac{\mathbf{T}'(t)}{\|\mathbf{T}'(t)\|}.
+\]
+The vector $\mathbf{N}(t)$ points in the direction in which the curve is turning and lies in the osculating plane determined by the curve at $\mathbf{r}(t)$.
+
+
+The \emph{binormal vector} is defined by
+\[
+\mathbf{B}(t)
+=
+\mathbf{T}(t)\times\mathbf{N}(t).
+\]
+Since $\mathbf{T}(t)$ and $\mathbf{N}(t)$ are unit vectors and orthogonal, $\mathbf{B}(t)$ is also a unit vector. Moreover, $\mathbf{B}(t)$ is orthogonal to both $\mathbf{T}(t)$ and $\mathbf{N}(t)$.
+
+\paragraph{The Frenet frame.}
+The ordered triple
+\[
+\{\mathbf{T}(t),\,\mathbf{N}(t),\,\mathbf{B}(t)\}
+\]
+is called the \emph{Frenet frame} (or \emph{TNB frame}) of the curve at $\mathbf{r}(t)$. It forms an orthonormal basis for $\mathbb{R}^3$ that moves along the curve as $t$ varies.
+
+Geometrically:
+\begin{itemize}
+\item $\mathbf{T}(t)$ indicates the direction of motion along the curve,
+\item $\mathbf{N}(t)$ indicates the direction in which the curve bends,
+\item $\mathbf{B}(t)$ indicates the orientation of the osculating plane.
+\end{itemize}
+
+\paragraph{Velocity and acceleration.}
+The \emph{velocity} vector is defined by
+\[
+\mathbf{v}(t) = \mathbf{r}'(t),
+\]
+and the \emph{acceleration} vector is
+\[
+\mathbf{a}(t) = \mathbf{v}'(t) = \mathbf{r}''(t).
+\]
+The \emph{speed} of the particle is the magnitude of the velocity:
+\[
+v(t) = \|\mathbf{v}(t)\|.
+\]
+
+\paragraph{Tangential and normal directions.}
+Recall that the principal unit tangent vector is
+\[
+\mathbf{T}(t) = \frac{\mathbf{v}(t)}{\|\mathbf{v}(t)\|}.
+\]
+The unit normal vector $\mathbf{N}(t)$ points in the direction in which the curve bends. Together, $\mathbf{T}(t)$ and $\mathbf{N}(t)$ form an orthonormal basis for the osculating plane of the curve.
+
+\paragraph{Decomposition of acceleration.}
+Since $\mathbf{a}(t)$ lies in the osculating plane, it may be decomposed as
+\[
+\mathbf{a}(t) = a_T(t)\,\mathbf{T}(t) + a_N(t)\,\mathbf{N}(t),
+\]
+where $a_T$ is the \emph{tangential component} of acceleration and $a_N$ is the \emph{normal component}.
+
+To compute these components, write the velocity as
+\[
+\mathbf{v}(t) = v(t)\,\mathbf{T}(t).
+\]
+Differentiating both sides with respect to $t$ gives
+\[
+\mathbf{a}(t)
+=
+\frac{d}{dt}\bigl(v(t)\mathbf{T}(t)\bigr)
+=
+v'(t)\,\mathbf{T}(t) + v(t)\,\mathbf{T}'(t).
+\]
+
+Since $\mathbf{T}'(t)$ points in the normal direction, we may write
+\[
+\mathbf{T}'(t) = \|\mathbf{T}'(t)\|\,\mathbf{N}(t).
+\]
+Substituting yields
+\[
+\mathbf{a}(t)
+=
+v'(t)\,\mathbf{T}(t)
++
+v(t)\,\|\mathbf{T}'(t)\|\,\mathbf{N}(t).
+\]
+
+Comparing with the decomposition
+\[
+\mathbf{a}(t) = a_T(t)\,\mathbf{T}(t) + a_N(t)\,\mathbf{N}(t),
+\]
+we obtain
+\[
+a_T(t) = v'(t),
+\qquad
+a_N(t) = v(t)\,\|\mathbf{T}'(t)\|.
+\]
+
+Recall that curvature is defined by
+\[
+\kappa = \left\|\frac{d\mathbf{T}}{ds}\right\|.
+\]
+Using the chain rule,
+\[
+\mathbf{T}'(t) = \frac{d\mathbf{T}}{ds}\,\frac{ds}{dt},
+\qquad
+\frac{ds}{dt} = v(t).
+\]
+Taking magnitudes gives
+\[
+\|\mathbf{T}'(t)\| = \kappa\,v(t).
+\]
+Substituting into the expression for $a_N$ yields
+\[
+a_N(t) = v(t)^2\,\kappa.
+\]
+
+Recall that
+\[
+\mathbf{v}(t) = \mathbf{r}'(t),
+\qquad
+\mathbf{a}(t) = \mathbf{r}''(t),
+\qquad
+v(t) = \|\mathbf{v}(t)\|.
+\]
+
+From the curvature formula in $\mathbb{R}^3$,
+\[
+\kappa
+=
+\frac{\|\mathbf{r}'(t)\times\mathbf{r}''(t)\|}{\|\mathbf{r}'(t)\|^3},
+\]
+we obtain, in terms of velocity and acceleration,
+\[
+\kappa
+=
+\frac{\|\mathbf{v}(t)\times\mathbf{a}(t)\|}{\|\mathbf{v}(t)\|^3}.
+\]
+
+Substituting this expression into the normal acceleration formula
+\[
+a_N(t) = v(t)^2\,\kappa
+\]
+yields
+\[
+a_N(t)
+=
+\frac{\|\mathbf{v}(t)\times\mathbf{a}(t)\|}{\|\mathbf{v}(t)\|}.
+\]
+
+Thus, the normal component of acceleration depends only on the component of $\mathbf{a}(t)$ perpendicular to $\mathbf{v}(t)$.
+
+The tangential and normal components of acceleration can also be obtained by taking dot products with these unit vectors.
+
+The tangential component is
+\[
+a_T(t)
+=
+\mathbf{a}(t)\cdot\mathbf{T}(t)
+=
+\mathbf{a}(t)\cdot\frac{\mathbf{v}(t)}{\|\mathbf{v}(t)\|}
+=
+\frac{\mathbf{a}(t)\cdot\mathbf{v}(t)}{\|\mathbf{v}(t)\|}.
+\]
+
+The normal component is
+\[
+a_N(t)
+=
+\mathbf{a}(t)\cdot\mathbf{N}(t).
+\]
+
+Since $\mathbf{a}(t)$ lies in the osculating plane spanned by $\mathbf{T}(t)$ and $\mathbf{N}(t)$, we have the decomposition
+\[
+\mathbf{a}(t)
+=
+a_T(t)\,\mathbf{T}(t)
++
+a_N(t)\,\mathbf{N}(t)
+\]
+
+\section{Functions of Several Variables}
+
+We now extend the notion of a function to higher dimensions.
+
+\begin{definition}[Function of Several Variables]
+A \emph{function of several variables} is a rule that assigns a real number to each point in a subset of $\mathbb{R}^n$. In this course, we focus primarily on functions of two and three variables:
+\[
+f:\mathbb{R}^2 \to \mathbb{R},
+\qquad
+f:\mathbb{R}^3 \to \mathbb{R}.
+\]
+\end{definition}
+
+For a function of two variables,
+\[
+f(x,y),
+\]
+the input $(x,y)$ represents a point in the plane, and the output $f(x,y)$ is a real number. Geometrically, the graph of $f$ is the surface
+\[
+z = f(x,y)
+\]
+in $\mathbb{R}^3$.
+
+\paragraph{Domains.}
+The \emph{domain} of a multivariable function consists of all input points for which the formula defining the function makes sense. Domains are typically regions in the plane or in space rather than intervals on the real line.
+
+For example, the domain of
+\[
+f(x,y) = \sqrt{1 - x^2 - y^2}
+\]
+is the disk $x^2 + y^2 \le 1$.
+
+\paragraph{Level curves and level surfaces.}
+Since graphs of multivariable functions are difficult to visualize directly, we often study them using \emph{level sets}.
+
+For a function $f:\mathbb{R}^2 \to \mathbb{R}$, a \emph{level curve} corresponding to the value $c$ is the set
+\[
+f(x,y) = c.
+\]
+Each level curve lies in the $xy$-plane and represents points where the function takes the same value.
+
+For a function $f:\mathbb{R}^3 \to \mathbb{R}$, a \emph{level surface} is defined by
+\[
+f(x,y,z) = c.
+\]
+Level surfaces generalize level curves and provide a way to visualize functions of three variables.
+\paragraph{Limits.}
+Let $f:\mathbb{R}^2 \to \mathbb{R}$. We say that
+\[
+\lim_{(x,y)\to(a,b)} f(x,y) = L
+\]
+if $f(x,y)$ approaches $L$ as $(x,y)$ approaches $(a,b)$.
+
+Unlike single-variable limits, limits in higher dimensions depend on \emph{all possible paths} by which the input can approach the point. Approaching along different curves, lines, or surfaces must yield the same limiting value for the limit to exist.
+
+As a result, limits of multivariable functions are often more subtle than limits of functions of one variable. In practice, limits are frequently shown not to exist by finding two paths that lead to different values.
+
+\paragraph{Continuity.}
+A function $f$ is said to be \emph{continuous} at a point $(a,b)$ if
+\[
+\lim_{(x,y)\to(a,b)} f(x,y) = f(a,b).
+\]
+
+\begin{definition}[Partial Derivative]
+Let $f:\mathbb{R}^2 \to \mathbb{R}$ be a function. The \emph{partial derivative of $f$ with respect to $x$} at the point $(x,y)$ is defined by
+\[
+\frac{\partial f}{\partial x}(x,y)
+=
+\lim_{h\to 0}
+\frac{f(x+h,y)-f(x,y)}{h},
+\]
+provided the limit exists.
+\end{definition}
+
+Similarly, the \emph{partial derivative of $f$ with respect to $y$} is
+\[
+\frac{\partial f}{\partial y}(x,y)
+=
+\lim_{h\to 0}
+\frac{f(x,y+h)-f(x,y)}{h}.
+\]
+
+\paragraph{Interpretation.}
+A partial derivative measures the rate of change of a multivariable function in one coordinate direction, with all other variables held constant.
+
+Geometrically,
+\begin{itemize}
+\item $\partial f/\partial x$ measures the slope of the surface $z=f(x,y)$ in the $x$-direction,
+\item $\partial f/\partial y$ measures the slope in the $y$-direction.
+\end{itemize}
+
+Each partial derivative is computed by treating the remaining variables as constants and applying ordinary single-variable differentiation.
+
+\paragraph{Higher-order partial derivatives.}
+Partial derivatives may be taken repeatedly. For example,
+\[
+\frac{\partial^2 f}{\partial x^2},
+\qquad
+\frac{\partial^2 f}{\partial x \partial y},
+\qquad
+\frac{\partial^2 f}{\partial y^2}
+\]
+denote second-order partial derivatives.
+
+At this stage, it is not obvious whether mixed partial derivatives must agree. The following theorem addresses this question.
+
+\begin{theorem}[Clairaut's Theorem]
+Let $f:\mathbb{R}^2 \to \mathbb{R}$ have second-order partial derivatives defined in a neighborhood of a point $(a,b)$. If the mixed partial derivatives
+\[
+\frac{\partial^2 f}{\partial x \partial y}
+\quad \text{and} \quad
+\frac{\partial^2 f}{\partial y \partial x}
+\]
+are continuous near $(a,b)$, then
+\[
+\frac{\partial^2 f}{\partial x \partial y}(a,b)
+=
+\frac{\partial^2 f}{\partial y \partial x}(a,b).
+\]
+\end{theorem}
+
+\begin{remark}
+The proof of Clairaut's Theorem relies on careful limit arguments and is beyond the scope of this text. In practice, most functions encountered in applications satisfy the hypotheses of the theorem, and mixed partial derivatives may be computed in either order.
+\end{remark}
+
+Let $f:\mathbb{R}^2 \to \mathbb{R}$ be a differentiable function. Its graph
+\[
+z = f(x,y)
+\]
+defines a surface in $\mathbb{R}^3$.
+
+\paragraph{Point of tangency.}
+Fix a point $(x_0,y_0)$ in the domain of $f$. The corresponding point on the surface is
+\[
+P = (x_0,\,y_0,\,f(x_0,y_0)).
+\]
+
+We wish to find the equation of the plane that best approximates the surface near $P$, called the \emph{tangent plane}.
+
+\paragraph{Tangent vectors.}
+Consider curves on the surface obtained by varying one variable at a time.
+
+Holding $y=y_0$ constant gives the curve
+\[
+\mathbf{r}_1(x) = \langle x,\, y_0,\, f(x,y_0)\rangle.
+\]
+Differentiating and evaluating at $x=x_0$ yields the tangent vector
+\[
+\mathbf{a}
+=
+\mathbf{r}_1'(x_0)
+=
+\langle 1,\,0,\,f_x(x_0,y_0)\rangle.
+\]
+
+Similarly, holding $x=x_0$ constant gives
+\[
+\mathbf{r}_2(y) = \langle x_0,\, y,\, f(x_0,y)\rangle,
+\]
+whose tangent vector at $y=y_0$ is
+\[
+\mathbf{b}
+=
+\mathbf{r}_2'(y_0)
+=
+\langle 0,\,1,\,f_y(x_0,y_0)\rangle.
+\]
+
+Both vectors lie in the tangent plane.
+
+\paragraph{Normal vector.}
+A normal vector to the tangent plane is obtained by taking the cross product
+\[
+\mathbf{n}
+=
+\mathbf{a}\times\mathbf{b}
+=
+\begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+1 & 0 & f_x \\
+0 & 1 & f_y
+\end{vmatrix}
+=
+\langle -f_x(x_0,y_0),\, -f_y(x_0,y_0),\, 1\rangle.
+\]
+
+Reversing direction if desired, we may take
+\[
+\mathbf{n} = \langle f_x(x_0,y_0),\, f_y(x_0,y_0),\, -1\rangle
+\]
+as a normal vector.
+
+\paragraph{Equation of the tangent plane.}
+Using the point–normal form of a plane,
+\[
+\mathbf{n}\cdot\langle x-x_0,\,y-y_0,\,z-f(x_0,y_0)\rangle = 0,
+\]
+we obtain
+\[
+f_x(x_0,y_0)(x-x_0)
++
+f_y(x_0,y_0)(y-y_0)
+-
+\bigl(z - f(x_0,y_0)\bigr)
+=
+0.
+\]
+
+Solving for $z$ gives the standard equation of the tangent plane:
+\[
+\boxed{
+z
+=
+f(x_0,y_0)
++
+f_x(x_0,y_0)(x-x_0)
++
+f_y(x_0,y_0)(y-y_0).
+}
+\]
+
+\paragraph{Interpretation.}
+The tangent plane provides the best linear approximation to the surface near $(x_0,y_0)$. Its slopes in the $x$- and $y$-directions are determined by the partial derivatives $f_x$ and $f_y$, respectively.
+
+The chain rule describes how a quantity changes when it depends on other variables that themselves depend on one or more underlying parameters.
+
+Suppose a quantity
+\[
+z = f(x,y)
+\]
+depends on the variables $x$ and $y$, and that these variables depend on a parameter $t$:
+\[
+x = x(t),
+\qquad
+y = y(t).
+\]
+Then $z$ depends on $t$ indirectly through $x$ and $y$. We may write
+\[
+z(t) = f(x(t),y(t)).
+\]
+
+This situation is best understood by a \emph{dependency tree}:
+\[
+t \longrightarrow (x,y) \longrightarrow z.
+\]
+Changes in $t$ propagate through $x$ and $y$ to produce a change in $z$.
+
+\paragraph{Derivation.}
+Over a small change $\Delta t$, the variables $x$ and $y$ change by
+\[
+\Delta x \approx \frac{dx}{dt}\Delta t,
+\qquad
+\Delta y \approx \frac{dy}{dt}\Delta t.
+\]
+The resulting change in $z$ may be approximated using partial derivatives:
+\[
+\Delta z
+\approx
+f_x\,\Delta x + f_y\,\Delta y.
+\]
+Substituting the expressions above gives
+\[
+\Delta z
+\approx
+\left(
+f_x \frac{dx}{dt}
++
+f_y \frac{dy}{dt}
+\right)\Delta t.
+\]
+Dividing by $\Delta t$ and taking the limit as $\Delta t \to 0$ yields
+\[
+\boxed{
+\frac{dz}{dt}
+=
+\frac{\partial f}{\partial x}\frac{dx}{dt}
++
+\frac{\partial f}{\partial y}\frac{dy}{dt}.
+}
+\]
+
+This is the multivariable chain rule in its simplest form.
+
+\paragraph{Multiple intermediate variables.}
+More generally, suppose
+\[
+w = f(x_1,x_2,\dots,x_m),
+\]
+where each intermediate variable depends on parameters $t_1,t_2,\dots,t_n$:
+\[
+x_i = x_i(t_1,t_2,\dots,t_n).
+\]
+
+The dependency tree now has the form
+\[
+(t_1,\dots,t_n)
+\longrightarrow
+(x_1,\dots,x_m)
+\longrightarrow
+w.
+\]
+
+Each path from a parameter $t_j$ to $w$ contributes a term to the derivative. Applying the same reasoning as above gives
+\[
+\boxed{
+\frac{\partial w}{\partial t_j}
+=
+\sum_{i=1}^{m}
+\frac{\partial w}{\partial x_i}
+\frac{\partial x_i}{\partial t_j}.
+}
+\]
+
+\subsection*{Directional Derivatives}
+
+Partial derivatives measure rates of change in coordinate directions only. We now generalize this idea to measure the rate of change of a function in an arbitrary direction.
+
+\begin{definition}[Directional Derivative]
+Let $f:\mathbb{R}^2 \to \mathbb{R}$, and let $(x_0,y_0)$ be a point in its domain. Let $\hat{\mathbf{u}}$ be a unit vector in $\mathbb{R}^2$. The \emph{directional derivative} of $f$ at $(x_0,y_0)$ in the direction $\hat{\mathbf{u}}$ is defined by
+\[
+D_{\hat{\mathbf{u}}} f(x_0,y_0)
+=
+\lim_{h\to 0}
+\frac{f\bigl((x_0,y_0)+h\hat{\mathbf{u}}\bigr)-f(x_0,y_0)}{h},
+\]
+provided the limit exists.
+\end{definition}
+
+Define a path through $(x_0,y_0)$ by
+\[
+\mathbf{r}(t) = (x_0,y_0) + t\hat{\mathbf{u}}.
+\]
+Then
+\[
+f(\mathbf{r}(t)) = f(x(t),y(t)),
+\qquad
+x'(t) = \hat{u}_1,
+\quad
+y'(t) = \hat{u}_2,
+\]
+where $\hat{\mathbf{u}}=\langle \hat{u}_1,\hat{u}_2\rangle$.
+
+Applying the chain rule,
+\[
+\frac{d}{dt}f(\mathbf{r}(t))
+=
+f_x(x_0,y_0)\hat{u}_1 + f_y(x_0,y_0)\hat{u}_2.
+\]
+Evaluating at $t=0$ gives
+\[
+D_{\hat{\mathbf{u}}} f(x_0,y_0)
+=
+f_x(x_0,y_0)\hat{u}_1 + f_y(x_0,y_0)\hat{u}_2.
+\]
+
+\begin{definition}[Gradient]
+The \emph{gradient vector} of $f$ is defined by
+\[
+\nabla f(x,y)
+=
+\langle f_x(x,y),\, f_y(x,y)\rangle.
+\]
+\end{definition}
+With this notation,
+\[
+\boxed{
+D_{\hat{\mathbf{u}}} f(x_0,y_0)
+=
+\nabla f(x_0,y_0)\cdot \hat{\mathbf{u}}.
+}
+\]
+
+The directional derivative measures the rate of change of $f$ in the direction $\hat{\mathbf{u}}$. Among all unit directions, this rate of change is largest when $\hat{\mathbf{u}}$ points in the direction of the gradient.
+
+In particular:
+\begin{itemize}
+\item The maximum directional derivative equals $\|\nabla f(x_0,y_0)\|$,
+\item The direction of steepest ascent is $\nabla f(x_0,y_0)$,
+\item Directions orthogonal to $\nabla f(x_0,y_0)$ yield zero directional derivative.
+\end{itemize}
+
+\subsection*{Optimization}
+\subsubsection*{Lagrange Multipliers}
+
+We now study how to optimize a function subject to a constraint.
+
+\paragraph{The constrained optimization problem.}
+Let
+\[
+f(x,y)
+\]
+be a function whose maximum or minimum we wish to find, subject to a constraint
+\[
+g(x,y) = c.
+\]
+Rather than optimizing over all of $\mathbb{R}^2$, we restrict attention to the level curve defined by the constraint.
+
+\paragraph{Geometric idea.}
+Suppose $(x_0,y_0)$ is a point on the constraint curve $g(x,y)=c$ where $f$ attains a local maximum or minimum subject to the constraint.
+
+At such a point:
+\begin{itemize}
+\item Movement is restricted to directions tangent to the constraint curve.
+\item The directional derivative of $f$ in every tangent direction must be zero.
+\end{itemize}
+
+Since the gradient $\nabla g(x_0,y_0)$ is perpendicular to the level curve $g(x,y)=c$, all tangent directions are orthogonal to $\nabla g(x_0,y_0)$.
+
+For the directional derivative of $f$ to vanish in every tangent direction, the gradient $\nabla f(x_0,y_0)$ must also be perpendicular to the constraint curve. Therefore,
+\[
+\nabla f(x_0,y_0)
+\]
+must be parallel to
+\[
+\nabla g(x_0,y_0).
+\]
+
+\paragraph{Lagrange multiplier condition.}
+If two nonzero vectors are parallel, then one is a scalar multiple of the other. Thus, there exists a real number $\lambda$ such that
+\[
+\boxed{
+\nabla f(x_0,y_0) = \lambda \nabla g(x_0,y_0).
+}
+\]
+The scalar $\lambda$ is called a \emph{Lagrange multiplier}.
+
+Together with the constraint equation
+\[
+g(x_0,y_0) = c,
+\]
+this condition yields a system of equations whose solutions are the candidate points for constrained extrema.
+
+\paragraph{Procedure.}
+To find constrained extrema of $f$ subject to $g(x,y)=c$:
+\begin{enumerate}
+\item Compute $\nabla f$ and $\nabla g$.
+\item Solve the system
+\[
+\nabla f = \lambda \nabla g,
+\qquad
+g(x,y)=c.
+\]
+\item Evaluate $f$ at the resulting points to determine maxima and minima.
+\end{enumerate}
+
+\paragraph{Two constraints.}
+We now consider a constrained optimization problem with two independent constraints.
+
+Let
+\[
+f(x,y,z)
+\]
+be a function to be optimized subject to the constraints
+\[
+g(x,y,z) = c_1,
+\qquad
+h(x,y,z) = c_2.
+\]
+
+Geometrically, each constraint defines a surface in $\mathbb{R}^3$. Their intersection is typically a curve, and we seek points on this curve where $f$ attains a local maximum or minimum.
+
+At such a point:
+\begin{itemize}
+\item Allowed motion is tangent to the curve of intersection.
+\item The directional derivative of $f$ must vanish in every tangent direction.
+\end{itemize}
+
+A vector tangent to the curve must be orthogonal to both
+\[
+\nabla g(x,y,z)
+\quad \text{and} \quad
+\nabla h(x,y,z),
+\]
+since these gradients are normal to their respective constraint surfaces.
+
+For the directional derivative of $f$ to vanish in all allowable directions, the gradient $\nabla f$ must lie in the span of the constraint normals. Thus, there exist scalars $\lambda_1$ and $\lambda_2$ such that
+\[
+\boxed{
+\nabla f
+=
+\lambda_1 \nabla g
++
+\lambda_2 \nabla h.
+}
+\]
+
+Together with the constraint equations
+\[
+g(x,y,z) = c_1,
+\qquad
+h(x,y,z) = c_2,
+\]
+this yields a system of equations whose solutions are the candidate points for constrained extrema.
+
+\paragraph{Extension to higher dimensions.}
+The method of Lagrange multipliers extends naturally to functions of several variables with one or more constraints. For
+\[
+f:\mathbb{R}^n \to \mathbb{R}
+\]
+subject to constraints
+\[
+g_1(\mathbf{x}) = c_1, \quad g_2(\mathbf{x}) = c_2, \quad \dots,
+\]
+the gradients of $f$ and the constraint functions determine the directions in which motion is restricted.
+
+\subsubsection*{Extrema of Functions of Several Variables}
+
+We now study maximum and minimum values of functions of several variables, both locally and globally.
+
+\paragraph{Local extrema and critical points.}
+Let $f:\mathbb{R}^2 \to \mathbb{R}$. A point $(a,b)$ is called a \emph{local maximum} of $f$ if
+\[
+f(a,b) > f(x,y)
+\]
+for all $(x,y)$ sufficiently close to $(a,b)$. A \emph{local minimum} is defined analogously.
+
+A point is called a \emph{local extremum} if it is either a local maximum or a local minimum.
+
+If $f$ has a local extremum at $(a,b)$ and is differentiable there, then
+\[
+\nabla f(a,b) = \mathbf{0}.
+\]
+Such points are called \emph{critical points}. Critical points may also occur where derivatives fail to exist.
+
+\paragraph{The Extreme Value Theorem.}
+Local extrema describe behavior near a point, but do not guarantee the existence of global extrema. The following theorem addresses this question.
+
+\begin{theorem}[Extreme Value Theorem]
+Let $f$ be a continuous function on a closed and bounded set $D \subset \mathbb{R}^n$. Then $f$ attains both an absolute maximum and an absolute minimum on $D$.
+\end{theorem}
+
+\begin{remark}
+The Extreme Value Theorem guarantees existence but does not provide a method for finding extrema. In practice, extrema are found by analyzing critical points in the interior of $D$ and evaluating $f$ on the boundary of $D$.
+\end{remark}
+
+\paragraph{Second partial derivatives.}
+To classify critical points, we examine second-order partial derivatives. For a function $f(x,y)$, define
+\[
+f_{xx}, \quad f_{yy}, \quad f_{xy}.
+\]
+By Clairaut’s Theorem, if these derivatives are continuous, then $f_{xy} = f_{yx}$.
+
+\paragraph{The Second Derivative Test.}
+Let $(a,b)$ be a critical point of $f$, and define
+\[
+D = f_{xx}(a,b)f_{yy}(a,b) - \bigl(f_{xy}(a,b)\bigr)^2.
+\]
+
+\begin{itemize}
+\item If $D > 0$ and $f_{xx}(a,b) > 0$, then $f$ has a local minimum at $(a,b)$.
+\item If $D > 0$ and $f_{xx}(a,b) < 0$, then $f$ has a local maximum at $(a,b)$.
+\item If $D < 0$, then $(a,b)$ is a saddle point.
+\item If $D = 0$, the test is inconclusive.
+\end{itemize}
+
+\paragraph{Interpretation.}
+The Second Derivative Test examines the local curvature of the surface near a critical point:
+\begin{itemize}
+\item Positive curvature in all directions corresponds to a minimum,
+\item Negative curvature corresponds to a maximum,
+\item Mixed curvature corresponds to a saddle point.
+\end{itemize}
+
+\paragraph{Absolute extrema on closed regions.}
+To find absolute extrema of a continuous function on a closed and bounded region $D$:
+\begin{enumerate}
+\item Find all critical points of $f$ in the interior of $D$.
+\item Analyze $f$ on the boundary of $D$ (often by parameterization or constraints).
+\item Compare all resulting function values.
+\end{enumerate}
+
+This procedure follows directly from the Extreme Value Theorem.
+
+\section{Multiple Integrals}
+When integrating with respect to one variable, all remaining variables are held constant.
+
+\subsection*{Double Integrals}
+
+Just as single integrals arise from limits of Riemann sums approximating area, double integrals arise from limits of Riemann sums approximating volume.
+
+Let $f(x,y)$ be a function defined on a region $D \subset \mathbb{R}^2$. Partition $D$ into small subregions $\Delta A_{ij}$, choose a sample point $(x_i^*, y_j^*)$ in each subregion, and form the Riemann sum
+\[
+\sum_i \sum_j f(x_i^*, y_j^*)\,\Delta A_{ij}.
+\]
+If this sum approaches a limit as the partition is refined, we define the \emph{double integral} of $f$ over $D$ by
+\[
+\iint_D f(x,y)\,dA
+=
+\lim_{\max \Delta A_{ij} \to 0}
+\sum_i \sum_j f(x_i^*, y_j^*)\,\Delta A_{ij}.
+\]
+
+When $f(x,y)\ge 0$, the double integral represents the volume under the surface $z=f(x,y)$ above the region $D$.
+
+\subsection*{Rectangular Regions and Iterated Integrals}
+
+Suppose $D$ is a rectangle
+\[
+D = \{(x,y) \mid a \le x \le b,\; c \le y \le d\}.
+\]
+If $f$ is continuous on $D$, then
+\[
+\iint_D f(x,y)\,dA
+=
+\int_a^b \int_c^d f(x,y)\,dy\,dx
+=
+\int_c^d \int_a^b f(x,y)\,dx\,dy.
+\]
+
+This result is a consequence of \textbf{Fubini’s Theorem}.
+
+\begin{theorem}[Fubini's Theorem]
+Let $D = [a,b]\times[c,d] \subset \mathbb{R}^2$, and let $f(x,y)$ be continuous on $D$. Then the double integral of $f$ over $D$ exists, and
+\[
+\iint_D f(x,y)\,dA
+=
+\int_a^b \int_c^d f(x,y)\,dy\,dx
+=
+\int_c^d \int_a^b f(x,y)\,dx\,dy.
+\]
+\end{theorem}
+
+\subsection*{Geometric Interpretation}
+
+If $f(x,y)\ge 0$, the double integral gives volume:
+\[
+V = \iint_D f(x,y)\,dA.
+\]
+
+If the surface lies above and below the $xy$–plane, the integral computes \emph{signed volume}. If $V_1$ is the volume above the plane and $V_2$ is the volume below, then
+\[
+\iint_D f(x,y)\,dA = V_1 - V_2.
+\]
+
+\subsection*{Double Integrals over General Regions}
+
+Many regions are not rectangular. Let $D$ be a region in the plane.
+
+\subsubsection*{Type I Regions}
+A region $D$ is \emph{Type I} if it can be described as
+\[
+D = \{(x,y) \mid a \le x \le b,\; f_1(x) \le y \le f_2(x)\}.
+\]
+For such regions,
+\[
+\iint_D h(x,y)\,dA
+=
+\int_a^b \int_{f_1(x)}^{f_2(x)} h(x,y)\,dy\,dx.
+\]
+
+\subsubsection*{Type II Regions}
+A region $D$ is \emph{Type II} if it can be described as
+\[
+D = \{(x,y) \mid c \le y \le d,\; g_1(y) \le x \le g_2(y)\}.
+\]
+For such regions,
+\[
+\iint_D h(x,y)\,dA
+=
+\int_c^d \int_{g_1(y)}^{g_2(y)} h(x,y)\,dx\,dy.
+\]
+
+\subsection*{Changing the Order of Integration}
+
+If a region $D$ can be described as both Type I and Type II, then
+\[
+\int_a^b \int_{f_1(x)}^{f_2(x)} h(x,y)\,dy\,dx
+=
+\int_c^d \int_{g_1(y)}^{g_2(y)} h(x,y)\,dx\,dy.
+\]
+Changing the order of integration often simplifies evaluation.
+
+\subsection*{Double Integrals in Polar Coordinates}
+
+Some regions are most naturally described in polar coordinates. Recall
+\[
+x = r\cos\theta, \qquad y = r\sin\theta.
+\]
+
+In polar coordinates, an area element satisfies
+\[
+dA = r\,dr\,d\theta.
+\]
+
+If $D$ is described by
+\[
+\alpha \le \theta \le \beta, \qquad
+r_1(\theta) \le r \le r_2(\theta),
+\]
+then
+\[
+\iint_D f(x,y)\,dA
+=
+\int_\alpha^\beta \int_{r_1(\theta)}^{r_2(\theta)}
+f(r\cos\theta, r\sin\theta)\, r\,dr\,d\theta.
+\]
+
+The factor $r$ accounts for the fact that polar coordinate rectangles increase in size as $r$ increases.
+
+\subsection*{Triple Integrals}
+
+Just as double integrals extend single integrals to functions of two variables, triple integrals extend integration to functions of three variables.
+
+Let $f(x,y,z)$ be defined on a region $E \subset \mathbb{R}^3$. Partition $E$ into small rectangular boxes $\Delta V_{ijk}$ and choose a sample point $(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)$ in each box. The \emph{triple integral} of $f$ over $E$ is defined by
+\[
+\iiint_E f(x,y,z)\,dV
+=
+\lim_{\max \Delta V_{ijk} \to 0}
+\sum_{i,j,k}
+f(x_{ijk}^*,y_{ijk}^*,z_{ijk}^*)\,\Delta V_{ijk},
+\]
+provided the limit exists.
+
+If $f(x,y,z)\ge 0$, the triple integral represents the volume under the surface $z=f(x,y,z)$ above the region $E$.
+
+\subsection*{Rectangular Regions and Iterated Integrals}
+
+Suppose $E$ is a rectangular box
+\[
+E = \{(x,y,z) \mid a \le x \le b,\; c \le y \le d,\; e \le z \le f\}.
+\]
+
+\begin{theorem}[Fubini's Theorem for Triple Integrals]
+If $f(x,y,z)$ is continuous on $E$, then
+\[
+\iiint_E f(x,y,z)\,dV
+=
+\int_a^b \int_c^d \int_e^f f(x,y,z)\,dz\,dy\,dx,
+\]
+and the order of integration may be changed without affecting the value of the integral.
+\end{theorem}
+
+\subsection*{Geometric Interpretation}
+
+If $f(x,y,z) \ge 0$, then
+\[
+\iiint_E f(x,y,z)\,dV
+\]
+represents the volume of the solid bounded above by $f$ and below by the region $E$.
+
+If $f$ takes both positive and negative values, the triple integral computes a \emph{signed volume}, equal to the volume above minus the volume below.
+
+\subsection*{Triple Integrals over General Regions}
+
+Many solids are not rectangular. Let $E$ be a solid region in $\mathbb{R}^3$.
+
+If $E$ can be described by
+\[
+a \le x \le b,
+\qquad
+g_1(x) \le y \le g_2(x),
+\qquad
+h_1(x,y) \le z \le h_2(x,y),
+\]
+then
+\[
+\iiint_E f(x,y,z)\,dV
+=
+\int_a^b \int_{g_1(x)}^{g_2(x)} \int_{h_1(x,y)}^{h_2(x,y)}
+f(x,y,z)\,dz\,dy\,dx.
+\]
+
+Similar expressions hold for other orders of integration, provided the bounds describe the region $E$ correctly.
+
+\subsection*{Changing the Order of Integration}
+
+If the region $E$ admits multiple descriptions, the order of integration in the corresponding iterated integral may be changed to simplify computation. Care must be taken to adjust the bounds appropriately to match the chosen order.
+
+\subsection*{Triple Integrals in Cylindrical and Spherical Coordinates}
+
+Some solids are most naturally described using alternative coordinate systems.
+
+\paragraph{Cylindrical coordinates.}
+In cylindrical coordinates, a volume element satisfies
+\[
+dV = r\,dr\,d\theta\,dz.
+\]
+
+If a solid $E$ is described by
+\[
+\alpha \le \theta \le \beta,
+\qquad
+r_1(\theta) \le r \le r_2(\theta),
+\qquad
+z_1(r,\theta) \le z \le z_2(r,\theta),
+\]
+then the triple integral of $f$ over $E$ may be written as
+\[
+\iiint_E f(x,y,z)\,dV
+=
+\int_{\alpha}^{\beta}
+\int_{r_1(\theta)}^{r_2(\theta)}
+\int_{z_1(r,\theta)}^{z_2(r,\theta)}
+f(r\cos\theta, r\sin\theta, z)\, r\,dz\,dr\,d\theta.
+\]
+
+\paragraph{Spherical coordinates.}
+In spherical coordinates, a volume element satisfies
+\[
+dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta.
+\]
+
+If a solid $E$ is described by
+\[
+\alpha \le \theta \le \beta,
+\qquad
+\phi_1 \le \phi \le \phi_2,
+\qquad
+\rho_1(\phi,\theta) \le \rho \le \rho_2(\phi,\theta),
+\]
+then
+\[
+\iiint_E f(x,y,z)\,dV
+=
+\int_{\alpha}^{\beta}
+\int_{\phi_1}^{\phi_2}
+\int_{\rho_1(\phi,\theta)}^{\rho_2(\phi,\theta)}
+f(\rho\sin\phi\cos\theta,\,
+\rho\sin\phi\sin\theta,\,
+\rho\cos\phi)\,
+\rho^2\sin\phi\,d\rho\,d\phi\,d\theta.
+\]
+
+\subsection*{Change of Variables}
+
+In many problems, the region of integration has a complicated shape in standard coordinates but becomes simpler after a suitable change of variables. The method of change of variables formalizes this idea.
+
+\paragraph{Motivation.}
+Consider a double or triple integral over a region $D$ whose boundary is difficult to describe in Cartesian coordinates. By introducing new variables, we may transform $D$ into a simpler region $\widetilde{D}$, at the cost of introducing a correction factor in the integral.
+
+This approach generalizes the use of polar, cylindrical, and spherical coordinates.
+
+\paragraph{Transformations.}
+A \emph{change of variables} is given by a transformation
+\[
+T(u,v) = (x(u,v), y(u,v))
+\]
+in two dimensions, or
+\[
+T(u,v,w) = (x(u,v,w), y(u,v,w), z(u,v,w))
+\]
+in three dimensions.
+
+The transformation maps a region $\widetilde{D}$ in the $uv$-plane (or $uvw$-space) onto a region $D$ in the $xy$-plane (or $xyz$-space).
+
+\paragraph{Area distortion and the Jacobian.}
+Under a transformation, small rectangles in the new variables generally map to parallelograms (or parallelepipeds) in the original variables.
+
+The \emph{Jacobian determinant} measures how area or volume scales under this transformation.
+
+For a transformation
+\[
+x = x(u,v), \qquad y = y(u,v),
+\]
+the Jacobian is defined by
+\[
+J(u,v)
+=
+\frac{\partial(x,y)}{\partial(u,v)}
+=
+\begin{vmatrix}
+\frac{\partial x}{\partial u} & \frac{\partial x}{\partial v} \\
+\frac{\partial y}{\partial u} & \frac{\partial y}{\partial v}
+\end{vmatrix}.
+\]
+
+The absolute value $|J(u,v)|$ represents the factor by which areas are scaled locally under the transformation.
+
+Similarly, for a transformation in three variables,
+\[
+(x,y,z) = T(u,v,w),
+\]
+the Jacobian is
+\[
+\frac{\partial(x,y,z)}{\partial(u,v,w)}
+=
+\begin{vmatrix}
+x_u & x_v & x_w \\
+y_u & y_v & y_w \\
+z_u & z_v & z_w
+\end{vmatrix},
+\]
+and its absolute value gives the local volume scaling factor.
+
+\paragraph{Change of variables formula (two dimensions).}
+Let $T(u,v)$ be a one-to-one transformation with continuous partial derivatives that maps a region $\widetilde{D}$ onto a region $D$. Then
+\[
+\iint_D f(x,y)\,dA
+=
+\iint_{\widetilde{D}}
+f(x(u,v), y(u,v))
+\left|
+\frac{\partial(x,y)}{\partial(u,v)}
+\right|
+\,du\,dv.
+\]
+
+This formula accounts for both the change in the integrand and the change in area induced by the transformation.
+
+\paragraph{Change of variables formula (three dimensions).}
+Similarly, if $T(u,v,w)$ maps a region $\widetilde{E}$ onto a region $E$, then
+\[
+\iiint_E f(x,y,z)\,dV
+=
+\iiint_{\widetilde{E}}
+f(x(u,v,w), y(u,v,w), z(u,v,w))
+\left|
+\frac{\partial(x,y,z)}{\partial(u,v,w)}
+\right|
+\,du\,dv\,dw.
+\]
+

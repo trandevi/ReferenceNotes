@@ -1,0 +1,902 @@
+\chapter{Vector Calculus}
+
+\section{Vector Fields}
+\section*{Vector Fields}
+
+\begin{definition}[Vector Field]
+A \emph{vector field} on a region $D \subset \mathbb{R}^n$ is a function
+\[
+\mathbf{F} : D \to \mathbb{R}^n
+\]
+that assigns a vector to each point in $D$.
+\end{definition}
+
+In two dimensions, a vector field has the form
+\[
+\mathbf{F}(x,y) = \langle P(x,y),\, Q(x,y) \rangle,
+\]
+and in three dimensions,
+\[
+\mathbf{F}(x,y,z) = \langle P(x,y,z),\, Q(x,y,z),\, R(x,y,z) \rangle.
+\]
+
+\paragraph{Gradient fields and potential functions.}
+Let $f:\mathbb{R}^n \to \mathbb{R}$ be a differentiable scalar function. Its gradient $\nabla f$ defines a vector field called a \emph{gradient field}.
+
+A vector field $\mathbf{F}$ is called a \emph{gradient field} if there exists a scalar function $f$ such that
+\[
+\mathbf{F} = \nabla f.
+\]
+The function $f$ is called a \emph{potential function} for $\mathbf{F}$, and the vector field $\mathbf{F}$ is said to be \emph{conservative}.
+
+Thus, every gradient field is conservative, and the terms are often used interchangeably.
+
+\subsection*{Uniqueness of Potential Functions}
+
+\begin{theorem}[Uniqueness of Potentials up to a Constant]
+Let $\mathbf{F}$ be a conservative vector field on a connected open domain $D \subset \mathbb{R}^n$.  
+If $f$ and $g$ are scalar functions such that
+\[
+\nabla f = \mathbf{F}
+\qquad \text{and} \qquad
+\nabla g = \mathbf{F}
+\]
+on $D$, then there exists a constant $C$ such that
+\[
+f = g + C
+\quad \text{on } D.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\nabla f = \nabla g$, we have
+\[
+\nabla(f-g) = \mathbf{0}.
+\]
+Thus all partial derivatives of $f-g$ vanish:
+\[
+\frac{\partial}{\partial x_i}(f-g) = 0
+\quad \text{for all } i.
+\]
+Hence $f-g$ is constant on each connected component of $D$.  
+Because $D$ is connected, this constant is the same throughout $D$, so
+\[
+f = g + C.
+\]
+\end{proof}
+
+\subsection*{Cross-Partial Property of Conservative Fields}
+
+\begin{theorem}[Cross-Partial Property]
+Let $\mathbf{F} = \langle P, Q \rangle$ be a conservative vector field on a region $D \subset \mathbb{R}^2$, where $P$ and $Q$ have continuous first partial derivatives. Then
+\[
+\frac{\partial P}{\partial y}
+=
+\frac{\partial Q}{\partial x}
+\quad \text{on } D.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\mathbf{F}$ is conservative, there exists a potential function $f$ such that
+\[
+\mathbf{F} = \nabla f = \langle f_x, f_y \rangle.
+\]
+Thus
+\[
+P = f_x,
+\qquad
+Q = f_y.
+\]
+Taking mixed partial derivatives,
+\[
+\frac{\partial P}{\partial y} = f_{xy},
+\qquad
+\frac{\partial Q}{\partial x} = f_{yx}.
+\]
+By Clairaut’s Theorem (equality of mixed partials),
+\[
+f_{xy} = f_{yx},
+\]
+and therefore
+\[
+\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}.
+\]
+\end{proof}
+
+\subsection*{Extension to Three Dimensions}
+
+If $\mathbf{F} = \langle P, Q, R \rangle$ is a conservative vector field on a region $D \subset \mathbb{R}^3$, with $\mathbf{F} = \nabla f$, then
+\[
+P = f_x, \qquad Q = f_y, \qquad R = f_z.
+\]
+Applying Clairaut’s Theorem to all mixed partial derivatives yields
+\[
+\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x},
+\qquad
+\frac{\partial P}{\partial z} = \frac{\partial R}{\partial x},
+\qquad
+\frac{\partial Q}{\partial z} = \frac{\partial R}{\partial y}.
+\]
+
+\begin{remark}
+The cross-partial equalities are a \emph{necessary} condition for a vector field to be conservative. However, they are not \emph{sufficient} to guarantee that a vector field is conservative; additional conditions on the domain are required.
+\end{remark}
+
+\subsection*{Finding a Potential Function}
+
+Let $\mathbf F=\langle P,Q,R\rangle$ be a vector field defined on a region $D\subset\mathbb{R}^3$.  
+If $\mathbf F$ is conservative, then there exists a scalar function $f$ such that
+\[
+\nabla f = \mathbf F
+\]
+
+We describe a systematic method for determining $f$.
+
+\subsubsection*{Method in $\mathbb{R}^3$}
+
+\begin{enumerate}
+\item Integrate one component of $\mathbf F$ with respect to its corresponding variable.  
+For example, integrating $P(x,y,z)$ with respect to $x$ gives
+\[
+f(x,y,z)
+=
+\int P(x,y,z)\,dx
++
+g(y,z),
+\]
+where $g(y,z)$ is an unknown function of the remaining variables.
+
+\item Differentiate this expression with respect to $y$:
+\[
+f_y(x,y,z)
+=
+\frac{\partial}{\partial y}
+\!\left(
+\int P(x,y,z)\,dx
+\right)
++
+\frac{\partial g}{\partial y}(y,z).
+\]
+Since $f_y = Q$, we obtain
+\[
+\frac{\partial g}{\partial y}(y,z)
+=
+Q(x,y,z)
+-
+\frac{\partial}{\partial y}
+\!\left(
+\int P(x,y,z)\,dx
+\right).
+\]
+
+\item Integrate with respect to $y$:
+\[
+g(y,z)
+=
+\int
+\left[
+Q(x,y,z)
+-
+\frac{\partial}{\partial y}
+\!\left(
+\int P(x,y,z)\,dx
+\right)
+\right]
+dy
++
+h(z),
+\]
+where $h(z)$ is an unknown function of $z$.
+
+\item Substitute $g(y,z)$ back into $f(x,y,z)$ and differentiate with respect to $z$:
+\[
+f_z(x,y,z)
+=
+\frac{\partial}{\partial z}
+\!\left(
+\int P(x,y,z)\,dx
+\right)
++
+\frac{\partial g}{\partial z}(y,z).
+\]
+Since $f_z = R$, this yields an equation determining $h'(z)$.
+
+\item Integrate $h'(z)$ to obtain $h(z)$ and substitute into $f(x,y,z)$.
+\end{enumerate}
+
+The resulting function $f$ satisfies $\nabla f=\mathbf F$ and is unique up to an additive constant.
+
+\subsubsection*{Reduction to $\mathbb{R}^2$}
+
+In $\mathbb{R}^2$, where $\mathbf F=\langle P,Q\rangle$, the same procedure applies with fewer variables. One integrates $P$ with respect to $x$, introduces an unknown function of $y$, and determines it by comparison with $Q$. The method is otherwise unchanged.
+
+\section{Line Integrals}
+
+Line integrals extend the idea of integration from intervals and regions to curves. Depending on the integrand, a line integral may represent quantities such as mass, work, circulation, or flux along a curve.
+
+\subsection*{Line Integrals of Scalar Functions}
+
+Let $C$ be a smooth curve in the plane or in space, and let $f$ be a scalar-valued function defined along $C$.
+
+\begin{definition}[Line Integral of a Scalar Function]
+The line integral of $f$ along $C$ is defined by
+\[
+\int_C f\,ds,
+\]
+where $ds$ denotes an infinitesimal element of arc length along the curve.
+\end{definition}
+
+If $C$ is parameterized by $\mathbf{r}(t)$ for $a \le t \le b$, then
+\[
+ds = \|\mathbf{r}'(t)\|\,dt,
+\]
+and the line integral may be computed as
+\[
+\int_C f\,ds
+=
+\int_a^b f(\mathbf{r}(t))\,\|\mathbf{r}'(t)\|\,dt.
+\]
+
+Geometrically, if $f \ge 0$, this integral represents the area of a ``curtain'' above the curve $C$ with height $f$.
+
+\subsection*{Additivity of Line Integrals}
+
+If a curve $C$ is composed of two smooth subcurves $C_1$ and $C_2$ that meet at a point, then
+\[
+\int_C f\,ds
+=
+\int_{C_1} f\,ds
++
+\int_{C_2} f\,ds.
+\]
+
+This property reflects the additivity of arc length and will be used frequently in computations.
+
+\subsection*{Line Integrals of Vector Fields (Work Integrals)}
+
+We now consider line integrals in which the integrand is a vector field.
+
+Let $\mathbf{F}$ be a vector field and let $C$ be an oriented smooth curve with unit tangent vector $\mathbf{T}$.
+
+\begin{definition}[Line Integral of a Vector Field]
+The line integral of $\mathbf{F}$ along $C$ is defined by
+\[
+\int_C \mathbf{F}\cdot d\mathbf{r}
+=
+\int_C \mathbf{F}\cdot \mathbf{T}\,ds.
+\]
+\end{definition}
+
+If $\mathbf{r}(t)$ parameterizes $C$, then
+\[
+d\mathbf{r} = \mathbf{r}'(t)\,dt,
+\]
+and the line integral becomes
+\[
+\int_C \mathbf{F}\cdot d\mathbf{r}
+=
+\int_a^b \mathbf{F}(\mathbf{r}(t))\cdot \mathbf{r}'(t)\,dt.
+\]
+
+\subsection*{Interpretation: Work}
+
+In physics, if $\mathbf{F}$ represents a force field and a particle moves along $C$, then
+\[
+W = \int_C \mathbf{F}\cdot d\mathbf{r}
+\]
+represents the work done by the force.
+
+At each point, the quantity $\mathbf{F}\cdot \mathbf{T}$ measures the component of the force in the direction of motion:
+\begin{itemize}
+\item Work is large when $\mathbf{F}$ is aligned with the curve.
+\item Work is zero when $\mathbf{F}$ is perpendicular to the curve.
+\item Work is negative when $\mathbf{F}$ opposes the motion.
+\end{itemize}
+
+\subsection*{Orientation of Curves}
+
+The value of a vector line integral depends on the orientation of the curve.
+
+If $-C$ denotes the curve $C$ traversed in the opposite direction, then
+\[
+\int_{-C} \mathbf{F}\cdot d\mathbf{r}
+=
+-\int_C \mathbf{F}\cdot d\mathbf{r}.
+\]
+
+For a closed curve $C$, the line integral
+\[
+\oint_C \mathbf{F}\cdot d\mathbf{r}
+\]
+is called the \emph{circulation} of $\mathbf{F}$ around $C$.
+
+\subsection*{Component Form}
+
+If $\mathbf{F} = \langle P, Q \rangle$ in $\mathbb{R}^2$ and $C$ is a plane curve, then
+\[
+\int_C \mathbf{F}\cdot d\mathbf{r}
+=
+\int_C P\,dx + Q\,dy.
+\]
+
+If $\mathbf{r}(t) = \langle x(t), y(t) \rangle$, this becomes
+\[
+\int_a^b
+\left[
+P(x(t),y(t))\,x'(t)
++
+Q(x(t),y(t))\,y'(t)
+\right]dt.
+\]
+
+\subsection*{Flux Across a Curve}
+
+Let $C$ be a smooth, oriented curve in the plane, and let $\mathbf{F}$ be a vector field defined along $C$.
+
+At each point on $C$, let $\mathbf{T}$ denote the unit tangent vector, and define a unit normal vector $\mathbf{N}$ by rotating $\mathbf{T}$ counterclockwise by $90^\circ$. Then $\mathbf{N}$ is perpendicular to the curve and points outward relative to the chosen orientation.
+
+\begin{definition}[Flux Across a Curve]
+The \emph{flux} of $\mathbf{F}$ across $C$ is defined by
+\[
+\int_C \mathbf{F}\cdot \mathbf{N}\,ds.
+\]
+\end{definition}
+
+If $\mathbf{r}(t)$ parameterizes $C$, then
+\[
+ds = \|\mathbf{r}'(t)\|\,dt,
+\qquad
+\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|},
+\]
+and a corresponding normal vector may be chosen as
+\[
+\mathbf{N}(t) = \langle y'(t),\, -x'(t) \rangle \big/ \|\mathbf{r}'(t)\|.
+\]
+
+Thus the flux may be computed as
+\[
+\int_C \mathbf{F}\cdot \mathbf{N}\,ds
+=
+\int_a^b
+\mathbf{F}(\mathbf{r}(t)) \cdot \langle y'(t),\, -x'(t) \rangle \, dt.
+\]
+
+\paragraph{Interpretation.}
+The flux measures how much of the vector field $\mathbf{F}$ passes \emph{across} the curve $C$:
+\begin{itemize}
+\item Flux is large when $\mathbf{F}$ points in the normal direction.
+\item Flux is zero when $\mathbf{F}$ is tangent to the curve.
+\item Flux is negative when $\mathbf{F}$ points opposite the normal direction.
+\end{itemize}
+
+Flux depends on the orientation of the curve, since reversing the orientation reverses the direction of the normal vector.
+
+\subsection*{Curves and Regions}
+
+\begin{definition}[Curve]
+A \emph{curve} $C$ in $\mathbb{R}^n$ is the image of a continuous function
+\[
+\mathbf{r}:[a,b]\to\mathbb{R}^n.
+\]
+If $\mathbf{r}$ is differentiable and $\mathbf{r}'(t)\neq \mathbf{0}$ for all $t\in(a,b)$, the curve is said to be \emph{smooth}.
+\end{definition}
+
+\begin{definition}[Open and Closed Curves]
+A curve $C$ parameterized by $\mathbf{r}:[a,b]\to\mathbb{R}^n$ is:
+\begin{itemize}
+\item \emph{closed} if $\mathbf{r}(a)=\mathbf{r}(b)$,
+\item \emph{open} if $\mathbf{r}(a)\neq\mathbf{r}(b)$.
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Simple Curve]
+A curve $C$ is \emph{simple} if it does not intersect itself, meaning
+\[
+\mathbf{r}(t_1)=\mathbf{r}(t_2)
+\quad \text{implies} \quad
+t_1=t_2,
+\]
+except possibly at the endpoints if the curve is closed.
+\end{definition}
+
+\subsection*{Regions in the Plane}
+
+\begin{definition}[Region]
+A \emph{region} $D\subset\mathbb{R}^2$ is a set of points in the plane.
+\end{definition}
+
+\begin{definition}[Open and Closed Regions]
+A region $D$ is:
+\begin{itemize}
+\item \emph{open} if for every point in $D$, there exists a small disk centered at that point entirely contained in $D$,
+\item \emph{closed} if it contains all of its boundary points.
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Connected Region]
+A region $D$ is \emph{connected} if any two points in $D$ can be joined by a continuous curve lying entirely within $D$.
+\end{definition}
+
+\begin{definition}[Simply Connected Region]
+A region $D$ is \emph{simply connected} if:
+\begin{itemize}
+\item $D$ is connected, and
+\item every closed curve in $D$ can be continuously contracted to a single point while remaining entirely within $D$.
+\end{itemize}
+Equivalently, $D$ has no ``holes.''
+\end{definition}
+
+\begin{theorem}[Fundamental Theorem for Line Integrals]
+Let $\mathbf{F}$ be a conservative vector field on a domain $D$, so that
+\[
+\mathbf{F} = \nabla f
+\]
+for some scalar potential function $f$.  
+If $C$ is a smooth curve in $D$ with parametrization $\mathbf{r}(t)=\langle x(t),y(t)\rangle$, 
+$t\in[a,b]$, then
+\[
+\int_C \mathbf{F}\cdot d\mathbf{r}
+= f(\mathbf{r}(b)) - f(\mathbf{r}(a)).
+\]
+\end{theorem}
+
+\begin{proof}
+Assume $\mathbf{F}$ is conservative, so $\mathbf{F}=\nabla f$.  
+Let $\mathbf{r}(t)=\langle x(t),y(t)\rangle$ be a parametrization of the curve $C$.
+
+By the chain rule,
+\[
+\nabla f(\mathbf{r}(t)) \cdot \mathbf{r'}(t)
+= \langle f_x(\mathbf{r}(t)), f_y(\mathbf{r}(t)) \rangle \cdot \langle x'(t),y'(t)\rangle
+= \frac{\partial{f}}{\partial{x}}\frac{dx}{dt} + \frac{\partial{f}}{\partial{y}}\frac{dy}{dt}
+= \frac{d}{dt}\bigl(f(\mathbf{r}(t))\bigr)
+\]
+
+Since $\mathbf{F}=\nabla f$, we have
+\[
+\mathbf{F}(\mathbf{r}(t))\cdot \mathbf{r}'(t)
+= \frac{d}{dt}\bigl(f(\mathbf{r}(t))\bigr).
+\]
+
+Therefore,
+\[
+\int_C \mathbf{F}\cdot d\mathbf{r}
+= \int_a^b \mathbf{F}(\mathbf{r}(t))\cdot \mathbf{r}'(t)\,dt
+= \int_a^b \frac{d}{dt}\bigl(f(\mathbf{r}(t))\bigr)\,dt.
+\]
+
+By the Fundamental Theorem of Calculus,
+\[
+\int_a^b \frac{d}{dt}\bigl(f(\mathbf{r}(t))\bigr)\,dt
+= f(\mathbf{r}(b)) - f(\mathbf{r}(a)).
+\]
+
+Hence,
+\[
+\int_C \mathbf{F}\cdot d\mathbf{r}
+= f(\mathbf{r}(b)) - f(\mathbf{r}(a)).
+\]
+\end{proof}
+
+
+\begin{theorem}[Conservative $\Rightarrow$ Path Independent]
+If $\mathbf{F}$ is a conservative vector field on a domain $D$, then $\mathbf{F}$ is path independent.
+\end{theorem}
+
+\begin{proof}
+Since $\mathbf{F}$ is conservative, there exists a potential function $f$ such that
+\[
+\mathbf{F} = \nabla f.
+\]
+Let $C_1$ and $C_2$ be two paths in $D$ with the same initial point $P_1$ and terminal point $P_2$. By the Fundamental Theorem for Line Integrals,
+\[
+\int_{C_1} \mathbf{F}\cdot d\mathbf{r}
+= f(P_2) - f(P_1)
+= \int_{C_2} \mathbf{F}\cdot d\mathbf{r}.
+\]
+Hence, the line integral of $\mathbf{F}$ depends only on the endpoints, and $\mathbf{F}$ is path independent.
+\end{proof}
+
+\begin{theorem}[Path Independent $\Rightarrow$ Conservative]
+Let $\mathbf{F}$ be a continuous vector field on an open, connected domain $D$.  
+If $\mathbf{F}$ is path independent, then $\mathbf{F}$ is conservative.
+\end{theorem}
+
+\begin{proof}
+Fix a point $X \in D$. For any point $(x,y)\in D$, define
+\[
+f(x,y) = \int_C \mathbf{F}\cdot d\mathbf{r},
+\]
+where $C$ is any path in $D$ from $X$ to $(x,y)$. This definition is well-defined since $\mathbf{F}$ is path independent.
+
+To compute partial derivatives, choose paths that move only in coordinate directions. Let $C_2$ be the horizontal line segment from $(a,y)$ to $(x,y)$, parameterized by
+\[
+\mathbf{r}(t) = \langle t,y\rangle, \quad a \le t \le x.
+\]
+Then
+\[
+f_x(x,y)
+= \frac{\partial}{\partial x} \int_{C_2} \mathbf{F}\cdot d\mathbf{r}
+= \frac{\partial}{\partial x} \int_a^x P(t,y)\,dt
+= P(x,y).
+\]
+A similar argument using a vertical line segment shows
+\[
+f_y(x,y) = Q(x,y).
+\]
+Thus,
+\[
+\nabla f = \langle f_x, f_y\rangle = \langle P,Q\rangle = \mathbf{F},
+\]
+so $\mathbf{F}$ is conservative.
+\end{proof}
+
+\begin{theorem}[Cross-Partial Test for Conservativity]
+Let $\mathbf{F}=\langle P,Q\rangle$ be a continuously differentiable vector field on a simply connected domain $D\subset\mathbb{R}^2$.  
+Then $\mathbf{F}$ is conservative if and only if
+\[
+\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}
+\quad \text{on } D.
+\]
+\end{theorem}
+
+\subsection*{Green's Theorem}
+
+Let $\mathbf F=\langle P(x,y),Q(x,y)\rangle$ be a vector field whose components have continuous partial derivatives on an open region containing a simple, closed, positively oriented curve $C$. Let $D$ denote the region enclosed by $C$.
+
+\begin{theorem}[Green's Theorem — Circulation Form]
+\[
+\oint_C \mathbf F\cdot d\mathbf r
+=
+\oint_C P\,dx+Q\,dy
+=
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dA.
+\]
+\end{theorem}
+
+
+\begin{proof}
+
+We proceed in steps.
+
+\subsubsection*{Step 1: Type I Regions}
+
+Assume $D$ is a Type I region of the form
+\[
+D=\{(x,y)\mid a\le x\le b,\; g_1(x)\le y\le g_2(x)\},
+\]
+where $g_1$ and $g_2$ are continuous functions.
+
+The boundary $C$ consists of four curves:
+\begin{itemize}
+\item $C_1$: $y=g_1(x)$, $a\le x\le b$
+\item $C_2$: $x=b$, $g_1(b)\le y\le g_2(b)$
+\item $C_3$: $y=g_2(x)$, $b\ge x\ge a$
+\item $C_4$: $x=a$, $g_2(a)\ge y\ge g_1(a)$
+\end{itemize}
+
+Compute the line integral:
+\[
+\oint_C P\,dx+Q\,dy
+=
+\sum_{i=1}^4 \int_{C_i} P\,dx+Q\,dy.
+\]
+
+On $C_1$ and $C_3$, $dx\neq 0$ and $dy=g_i'(x)\,dx$.  
+On $C_2$ and $C_4$, $dx=0$.
+
+After evaluating each integral and combining terms, the contributions from vertical edges cancel, yielding
+\[
+\oint_C P\,dx+Q\,dy
+=
+\int_a^b \left[ Q(x,g_2(x))-Q(x,g_1(x)) \right]dx
+-
+\int_a^b \left[ P(x,g_2(x))g_2'(x)-P(x,g_1(x))g_1'(x) \right]dx.
+\]
+
+Applying the Fundamental Theorem of Calculus in the $y$–direction,
+\[
+Q(x,g_2(x))-Q(x,g_1(x))
+=
+\int_{g_1(x)}^{g_2(x)} \frac{\partial Q}{\partial x}(x,y)\,dy,
+\]
+and similarly,
+\[
+P(x,g_2(x))g_2'(x)-P(x,g_1(x))g_1'(x)
+=
+\int_{g_1(x)}^{g_2(x)} \frac{\partial P}{\partial y}(x,y)\,dy.
+\]
+
+Substituting gives
+\[
+\oint_C P\,dx+Q\,dy
+=
+\int_a^b \int_{g_1(x)}^{g_2(x)}
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dy\,dx
+=
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dA.
+\]
+
+\subsubsection*{Step 2: Type II Regions}
+
+Assume $D$ is a Type II region of the form
+\[
+D=\{(x,y)\mid c\le y\le d,\; h_1(y)\le x\le h_2(y)\}.
+\]
+
+Repeating the above argument, but integrating first with respect to $x$, yields the same identity:
+\[
+\oint_C P\,dx+Q\,dy
+=
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dA.
+\]
+
+\subsubsection*{Step 3: General Regions}
+
+Any region $D$ that can be expressed as a finite union of Type I and Type II regions satisfies Green’s Theorem.
+
+Partition $D$ into finitely many such regions.  
+Applying the result to each subregion and summing, line integrals along interior boundaries cancel due to opposite orientations.
+
+Thus the result holds for $D$.
+
+\end{proof}
+
+\begin{theorem}[Green's Theorem — Flux Form]
+\[
+\oint_C \mathbf F\cdot \mathbf n\,ds
+=
+\oint_C \bigl(P\,dy - Q\,dx\bigr)
+=
+\iint_D
+\left(
+\frac{\partial P}{\partial x}
++
+\frac{\partial Q}{\partial y}
+\right)\,dA.
+\]
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+The proof proceeds analogously to the circulation form of Green’s Theorem by first verifying the identity for Type I and Type II regions and then extending the result to general regions by decomposition. \qedhere
+\end{proof}
+
+\begin{remark}
+Green’s Theorem may be used to compute the area of a region $D \subset \mathbb{R}^2$ enclosed by a positively oriented, simple, closed curve $C$.
+
+Choosing vector fields appropriately, one obtains
+\[
+\text{Area}(D)
+=
+\iint_D 1\,dA
+=
+\oint_C \mathbf F\cdot d\mathbf r.
+\]
+where $\mathbf F$ is chosen such that $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y} = 1$
+\end{remark}
+
+\section{Curl and Divergence}
+
+The integral theorems of vector calculus suggest the existence of local differential operators that measure circulation and flux at a point. These operators are expressed compactly using the nabla operator.
+
+\subsection*{The Nabla Operator}
+
+In $\mathbb{R}^3$, the \emph{nabla operator} is defined by
+\[
+\nabla
+=
+\left\langle
+\frac{\partial}{\partial x},
+\frac{\partial}{\partial y},
+\frac{\partial}{\partial z}
+\right\rangle.
+\]
+
+It is a differential operator that acts on scalar and vector fields componentwise, rather than an ordinary vector.
+
+\subsection*{Divergence}
+
+Let $\mathbf F=\langle P,Q,R\rangle$ be a continuously differentiable vector field on $\mathbb{R}^3$.
+
+\begin{definition}[Divergence]
+The \emph{divergence} of $\mathbf F$ is the scalar field obtained by applying the differential operator $\nabla\cdot(\,\cdot\,)$ to $\mathbf F$:
+\[
+\emph{div}\,\mathbf F
+\;:=\;
+\nabla\cdot\mathbf F
+=
+\frac{\partial P}{\partial x}
++
+\frac{\partial Q}{\partial y}
++
+\frac{\partial R}{\partial z},
+\]
+where the partial derivatives act on the component functions of $\mathbf F$.
+\end{definition}
+
+\subsection*{Curl}
+
+\begin{definition}[Curl]
+The \emph{curl} of $\mathbf F$ is the vector field obtained by applying the differential operator $\nabla\times(\,\cdot\,)$ to $\mathbf F$:
+\[
+\emph{curl}\,\mathbf F
+\;:=\;
+\nabla\times\mathbf F
+=
+\begin{vmatrix}
+\mathbf i & \mathbf j & \mathbf k \\
+\frac{\partial}{\partial x} &
+\frac{\partial}{\partial y} &
+\frac{\partial}{\partial z} \\
+P & Q & R
+\end{vmatrix}
+=
+\left\langle
+\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z},
+\;
+\frac{\partial P}{\partial z} - \frac{\partial R}{\partial x},
+\;
+\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}
+\right\rangle.,
+\]
+where the derivatives act on the component functions $P,Q,R$.
+\end{definition}
+
+\subsection*{Remarks}
+
+\begin{itemize}
+\item The divergence measures the local tendency of a vector field to act as a source or sink.
+\item The curl measures the local tendency of a vector field to induce rotation.
+\end{itemize}
+
+\section{Surfaces and Surface Integrals}
+
+\subsection*{Parametric Surfaces}
+
+\begin{definition}[Parametric Surface]
+A \emph{parametric surface} $S$ in $\mathbb{R}^3$ is given by a vector-valued function
+\[
+\mathbf r(u,v)=\langle x(u,v),\,y(u,v),\,z(u,v)\rangle,
+\]
+defined on a region $D$ in the $uv$-plane.
+\end{definition}
+
+The vectors
+\[
+\mathbf r_u=\frac{\partial \mathbf r}{\partial u},
+\qquad
+\mathbf r_v=\frac{\partial \mathbf r}{\partial v}
+\]
+span the tangent plane to the surface, and their cross product
+\[
+\mathbf r_u\times\mathbf r_v
+\]
+is normal to the surface.
+
+\subsection*{Surface Area Element}
+
+The magnitude of the cross product
+\[
+\|\mathbf r_u\times\mathbf r_v\|
+\]
+represents the area scaling factor between the parameter domain and the surface. Thus the differential surface area element is
+\[
+dS = \|\mathbf r_u\times\mathbf r_v\|\,du\,dv.
+\]
+
+\subsection*{Surface Integrals of Scalar Fields}
+
+Let $f(x,y,z)$ be a scalar field defined on a surface $S$.
+
+\begin{definition}[Surface Integral of a Scalar Field]
+The surface integral of $f$ over $S$ is defined by
+\[
+\iint_S f\,dS
+=
+\iint_D
+f(\mathbf r(u,v))\,\|\mathbf r_u\times\mathbf r_v\|\,du\,dv,
+\]
+where $\mathbf r(u,v)$ parameterizes $S$.
+\end{definition}
+
+This integral depends only on the geometry of the surface and does not involve orientation.
+
+\subsection*{Orientation of a Surface}
+
+A surface $S$ is said to be \emph{orientable} if a continuous choice of normal vector can be made across the entire surface.
+
+Choosing an orientation corresponds to choosing one of the two possible directions for the normal vector:
+\[
+\hat{\mathbf n}
+=
+\frac{\mathbf r_u\times\mathbf r_v}{\|\mathbf r_u\times\mathbf r_v\|}
+\quad \text{or} \quad
+-\hat{\mathbf n}.
+\]
+
+Reversing the orientation reverses the sign of the normal vector.
+
+\subsection*{Surface Integrals of Vector Fields}
+
+Let $\mathbf F$ be a vector field defined on a surface $S$.
+
+\begin{definition}[Flux of a Vector Field Across a Surface]
+The surface integral of $\mathbf F$ across $S$ is defined by
+\[
+\iint_S \mathbf F\cdot \hat{\mathbf n}\,dS,
+\]
+where $\hat{\mathbf n}$ is a unit normal vector consistent with the chosen orientation.
+\end{definition}
+
+If $S$ is parameterized by $\mathbf r(u,v)$, then
+\[
+\hat{\mathbf n}\,dS
+=
+\pm (\mathbf r_u\times\mathbf r_v)\,du\,dv,
+\]
+and the flux integral may be computed as
+\[
+\iint_S \mathbf F\cdot d\mathbf S
+=
+\iint_D
+\mathbf F(\mathbf r(u,v))\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv,
+\]
+where the sign is determined by the orientation of $S$.
+
+\begin{theorem}[Stokes' Theorem]
+Let $S$ be an oriented, smooth surface in $\mathbb{R}^3$ with boundary curve $\partial S = C$, and let $\mathbf F$ be a vector field whose components have continuous partial derivatives on an open region containing $S$.
+
+If the orientation of $C$ is consistent with the orientation of $S$ (via the right-hand rule), then
+\[
+\oint_C \mathbf F\cdot d\mathbf r
+=
+\iint_S (\nabla\times\mathbf F)\cdot \hat{\mathbf n}\,dS.
+\]
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+The proof proceeds by approximating the surface $S$ with many small planar patches.  
+On each patch, the circulation around its boundary is approximated by the flux of $\nabla\times\mathbf F$ through the patch.
+
+When summing over all patches, line integrals along interior edges cancel due to opposite orientations, leaving only the line integral along the boundary curve $C$.  
+Taking the limit yields the stated equality.
+\end{proof}
+
+\begin{theorem}[Divergence Theorem]
+Let $E$ be a solid region in $\mathbb{R}^3$ with boundary surface $\partial E = S$, oriented outward, and let $\mathbf F$ be a vector field whose components have continuous partial derivatives on an open region containing $E$.
+
+Then
+\[
+\iiint_E (\nabla\cdot\mathbf F)\,dV
+=
+\iint_S \mathbf F\cdot \hat{\mathbf n}\,dS.
+\]
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+The proof begins by verifying the result for a rectangular box, where the flux through opposite faces combines via the Fundamental Theorem of Calculus to produce a volume integral of $\nabla\cdot\mathbf F$.
+
+A general region $E$ is then partitioned into small boxes.  
+Fluxes across interior faces cancel due to opposite orientations, leaving only the flux across the boundary surface $S$.  
+Taking the limit establishes the theorem.
+\end{proof}

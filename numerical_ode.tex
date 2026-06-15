@@ -1,0 +1,712 @@
+\chapter{Numerical Solutions to ODEs}
+\section{Finite Difference Approximations}
+\begin{definition}[Big-O Notation]
+    Let \( f \) and \( g \) be functions of $x$. We say that $f(x) = O(g(x))$ as $x \to 0$ if there is some constant $C$ such that
+    \[
+        \left|\frac{f(x)}{g(x)}\right| \leq C
+    \]  
+    for all \( x \) sufficiently small.
+\end{definition}
+
+\begin{remark}
+    One can think of \( f(x) = O(g(x)) \) as meaning that $f$ decays to zero at least as fast as $g$ as $x \to 0$.
+\end{remark}
+
+If we have a smooth function \( f: \mathbb{R} \to \mathbb{R} \), we can use Taylor's Theorem to approximate the derivative of \( f \) at a point \( x \) using finite differences. 
+For example, using the Taylor expansion about \( x \), we have
+$$
+f(x+h) = f(x) + hf'(x) + O(h^2).
+$$
+Rearranging this, we get
+$$
+D_+ := \frac{f(x+h) - f(x)}{h} = f'(x) + O(h)
+$$
+as \( h \to 0 \). This is called the \textit{forward difference} approximation of the derivative of \( f \) at \( x \).
+Similarly, we can use the Taylor expansion about \( x \) to get
+$$
+f(x-h) = f(x) - hf'(x) + O(h^2).
+$$
+Rearranging this, we get
+$$
+ D_- := \frac{f(x) - f(x-h)}{h} = f'(x) + O(h)
+$$
+as \( h \to 0 \). This is called the \textit{backward difference} approximation of the derivative of \( f \) at \( x \).
+
+Finally, we can use the Taylor expansions about \( x \) to get
+\begin{align*}
+    f(x+h) &= f(x) + hf'(x) + \frac{h^2}{2}f''(x) + O(h^3), \\
+    f(x-h) &= f(x) - hf'(x) + \frac{h^2}{2}f''(x) + O(h^3). 
+\end{align*}
+Subtracting these two equations, we get
+$$
+f(x+h) - f(x-h) = 2hf'(x) + O(h^3).
+$$
+Rearranging this, we get
+$$
+D_0 :=\frac{f(x+h) - f(x-h)}{2h} = f'(x) + O(h^2)
+$$
+as \( h \to 0 \). This is called the \textit{central difference} approximation of the derivative of \( f \) at \( x \).
+
+We can see that the central difference approximation is more accurate than the forward and backward difference approximations, since the error term is \( O(h^2) \) instead of \( O(h) \). 
+This error term is called the \textit{truncation error} of the approximation. We can construct higher-order finite difference approximations by using more terms in the Taylor expansion.
+Furthermore, we can extend these finite difference approximations to higher-order derivatives using similar techniques.
+
+\section{Initial Value Problems for ODEs}
+Any order ordinary differential equation (ODE) can be rewritten as a system of first-order ODEs. For example, consider the IVP for the ODE
+$$
+v'''(t) = v'(t)v(t) - 2t(v''(t))^2, \quad v(0) = \eta_1, v'(0) = \eta_2, v''() = \eta_3.
+$$
+We can define new variables \( u_1(t) = v(t) \), \( u_2(t) = v'(t) \), and \( u_3(t) = v''(t) \). Then, we can rewrite the original ODE as the following system of first-order ODEs:
+\begin{align*}
+    u_1'(t) &= u_2(t), \quad u_1(0) = \eta_1, \\
+    u_2'(t) &= u_3(t), \quad u_2(0) = \eta_2, \\
+    u_3'(t) &= u_2(t)u_1(t) - 2tu_3(t)^2, \quad u_3(0) = \eta_3.
+\end{align*}
+Any system can further be written autonomously by defining an additional variable \( u_{m+1}'(t) = 1 \) with $u_{m+1}(t_0) = t_0$ if the system has \( m \) equations.
+Thus, we need only consider first-order autonomous systems of the form 
+$$
+    u'(t) = f(u(t)), \quad u(t_0) = \eta,
+$$
+
+\begin{theorem}[Taylor's Theorem with Lagrange remainder]
+Let $f$ be a real-valued function that is $n$ times continuously differentiable
+in $[a,b]$ and $(n+1)$-times differentiable in $(a,b)$. Then, for all $x,x_0 \in
+[a,b]$
+$$
+f(x) = f(x_0) + \sum_{k=1}^n \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k +
+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x - x_0)^{n+1},
+$$
+for some $\xi = \xi(x,x_0)$ in the open interval whose end points are $x,x_0$.  
+\end{theorem}
+
+\begin{proof}
+Let $f$ be a real-valued function that is $n$ times continuously differentiable in $[a,b]$ and $(n+1)$-times differentiable
+in $(a,b)$. Fix $x,x_0 \in [a,b]$. There exists a solution to the equation 
+$$
+f(x) = f(x_0) + \sum_{k=1}^n \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k + \frac{c}{(n+1)!}(x-x_0)^{n+1}.
+$$
+Let us assume $x \neq x_0$, otherwise any real number $c$ solves the equation and the theorem is trivial. Then $c$ is given by
+$$c = c(x,x_0) = (f(x) - f(x_0) - \sum_{k=1}^n \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k)(\frac{(n+1)!}{(x-x_0)^{n+1}})$$.
+
+Define the function 
+$$
+g(y) := f(y) + \sum\limits_{k=1}^n \frac{f^{(k)}(y)}{k!}(x-y)^k + \frac{c}{(n+1)!}(x-y)^{n+1}.
+$$
+Then $g(x_0) = g(x) = f(x)$. Further, by the differentiability assumptions on $f$, $g$ must be continuous on  $[a,b]$ and differentiable on $(a,b)$. Then by Rolle's Theorem, there exists $\xi$ in the open interval whose end points are $x, x_0$ such that $g'(\xi) = 0$. Note that
+\begin{align*}
+g'(y) &= f'(y) + \sum\limits_{k=1}^n\left( \frac{f^{(k+1)}(y)}{k!}(x-y)^k - \frac{f^{(k)}(y)}{(k-1)!}(x-y)^{k-1}\right) - \frac{c}{n!}(x-y)^n \\
+&= f'(y) + \frac{f^{(n+1)}(y)}{n!}(x-y)^n - \frac{f'(y)}{0!}(x-y)^0 - \frac{c}{n!}(x-y)^n \\
+&= \frac{f^{(n+1)}(y)}{n!}(x-y)^n - \frac{c}{n!}(x-y)^n \\
+&= \frac{f^{(n+1)}(y) - c}{n!}(x-y)^n.
+\end{align*}
+Since $\xi \neq x$, it follows that $f^{(n+1)}(\xi) = c$. Hence, 
+$$
+f(x) = f(x_0) + \sum_{k=1}^n \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k + \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}
+$$
+for some $\xi = \xi(x, x_0)$ in the open interval whose end points are $x, x_0$.
+\end{proof}
+
+\begin{definition}[Lipschitz Continuity]
+    We say $f(u, t)$ is \emph{Lipschitz continuous} in $u$ over a region
+    $D = \{u, t \mid |u - \eta| < a, t_0 < t < t_1 \}$ if there exists a constant $L > 0$ such that
+    $$
+        |f(u,t) - f(u^*,t)| \leq L|u - u^*| \; \forall (u, t), (u^*, t) \in D.
+    $$
+    If $f$ is differentiable with respect to $u$, then $L = \max\limits_{(u,t) \in D} \left|f_u(u,t)\right|$ is a valid Lipschitz constant.
+\end{definition}
+\begin{theorem}[Existence and Uniqueness]
+    If $f$ is Lipschitz continuous over some region $D$ then there is a unique solution the initial value problem 
+    $$
+        u'(t) = f(u,t), \quad u(0) = \eta
+    $$
+    for $t$ in some interval $[t_0, t_0 + h] \subset (t_0, t_1)$.
+\end{theorem}
+
+Given the initial value problem 
+$$
+    u'(t) = f(u(t)), \quad u(t_0) = \eta,
+$$
+we would like to compute numerical approximations $U^n$ that satisfy $$U^n \approx u(t_n)$$ at discrete time steps.
+Our initial data is $U^0 = \eta$ at time $t_0$. We will let $t_0 = 0$ for simplicity. We will use $k$ to denote the time step,
+so $t_n = nk$ for $n = 0, 1, 2, \dots$.
+\subsection*{Forward Euler Method}
+Using this method, we replace $u'(t_n)$ with the forward difference approximation $D_+U^n=\frac{U^{n+1} - U^n}{k}$. Rearranging, we have
+$$
+    U^{n+1} = U^n + kf(U^n), \quad U^0 = \eta.
+$$
+This is an explicit method, since we can compute $U^{n+1}$ directly from $U^n$.
+
+To find the local truncation error $\tau^n$ at time step $n$, we define
+$$
+    \tau^n = \frac{u(t_{n+1}) - u(t_n)}{k} - f(u(t_n)).
+$$
+This is simply the difference between the finite difference approximation and the true derivative at time step $n$. Using Taylor's Theorem,
+we have
+$$
+    u(t_{n+1}) = u(t_n) + ku'(t_n) + \frac{k^2}{2}u''(t_n) + O(k^3).
+$$
+Since $t_{n+1} = t_n + k$, substituting this into the expression for $\tau^n$, we get
+\begin{align*}
+    \tau^n &= \frac{u(t_n) + ku'(t_n) + \frac{k^2}{2}u''(t_n) + O(k^3) - u(t_n)}{k} - f(u(t_n)) \\
+    &= u'(t_n) + \frac{k}{2}u''(t_n) + O(k^2) - f(u(t_n)) \\
+    &= \frac{k}{2}u''(t_n) + O(k^2),
+\end{align*}
+since $u'(t_n) = f(u(t_n))$. Thus, the local truncation error is $O(k)$ as $k \to 0$.
+
+\subsection*{Backward Euler Method}
+Instead of using the forward difference approximation, we can use the backward difference approximation $D_-U^n=\frac{U^n - U^{n-1}}{k}$. Rearranging, we have
+$$
+    U^{n} = U^{n-1} + kf(U^{n}), \quad U^0 = \eta.
+$$
+This is an implicit method, since we need to solve for $U^n$ in terms of itself. 
+
+The local truncation error can be found similarly to the forward Euler method. We have
+$$
+    \tau^n = \frac{u(t_{n}) - u(t_{n-1})}{k} - f(u(t_n)).
+$$
+Using Taylor's Theorem, we have
+$$
+    u(t_{n-1}) = u(t_n) - ku'(t_n) + \frac{k^2}{2}u''(t_n) + O(k^3).
+$$
+Substituting this into the expression for $\tau^n$, we get
+\begin{align*}
+    \tau^n &= \frac{u(t_n) - \left(u(t_n) - ku'(t_n) + \frac{k^2}{2}u''(t_n) + O(k^3)\right)}{k} - f(u(t_n)) \\
+    &= u'(t_n) - \frac{k}{2}u''(t_n) + O(k^2) - f(u(t_n)) \\
+    &= -\frac{k}{2}u''(t_n) + O(k^2),
+\end{align*}
+since $u'(t_n) = f(u(t_n))$. Thus, the local truncation error is also $O(k)$ as $k \to 0$.
+
+\subsection*{Trapezoidal Method}
+We can average the forward and backward Euler methods to get the trapezoidal method. This gives
+$$
+    U^{n+1} = U^{n} + \frac{k}{2}\left(f(U^{n}) + f(U^{n+1})\right), \quad U^0 = \eta.
+$$
+This is also an implicit method, since we need to solve for $U^{n+1}$ in terms of itself.
+
+To find the local truncation error, we have
+$$  \tau^n = \frac{u(t_{n+1}) - u(t_n)}{k} - \frac{1}{2}\left(f(u(t_n)) + f(u(t_{n+1}))\right). $$
+Using Taylor's Theorem, we have
+$$
+    u(t_{n+1}) = u(t_n) + ku'(t_n) + \frac{k^2}{2}u''(t_n) + O(k^3)
+$$
+Substituting this into the expression for $\tau^n$, we get
+\begin{align*}
+    \tau^n &= \frac{u(t_n) + ku'(t_n) + \frac{k^2}{2}u''(t_n) + O(k^3) - u(t_n)}{k} - \frac{1}{2}\left(f(u(t_n)) + f(u(t_{n+1}))\right) \\
+    &= u'(t_n) + \frac{k}{2}u''(t_n) + O(k^2)- \frac{1}{2}\left(f(u(t_n)) + f(u(t_{n+1}))\right).
+\end{align*}
+Using the Taylor expansion for \( f(u(t_{n+1})) \) about \( u(t_n) \), we have
+$$
+    f(u(t_{n+1})) = f(u(t_n)) + f'(u(t_n))(u(t_{n+1}) - u(t_n)) + O((u(t_{n+1}) - u(t_n))^2).
+$$
+Substituting this into the expression for \( \tau^n \), we get
+$$
+    \tau^n = u'(t_n) + \frac{k}{2}u''(t_n) + O(k^2) - f(u(t_n)) - \frac{1}{2}f'(u(t_n))(u(t_{n+1}) - u(t_n)) + O(k^2).
+$$
+Since \( u'(t_n) = f(u(t_n)) \) and \( u(t_{n+1}) - u(t_n) = ku'(t_n) + O(k^2) \), we can simplify this to
+\begin{align*}
+    \tau^n &= \frac{k}{2}u''(t_n) + O(k^2) - \frac{1}{2}f'(u(t_n))(ku'(t_n) + O(k^2)) \\
+    &= \frac{k}{2}u''(t_n) + O(k^2) - \frac{k}{2}f'(u(t_n))u'(t_n).
+\end{align*}
+Using the fact that \( u''(t_n) = f'(u(t_n))u'(t_n) \), we find that the \( O(k) \) terms cancel out, leaving us with
+$$
+    \tau^n = O(k^2).
+$$
+Thus, the local truncation error is \( O(k^2) \) as \( k \to 0 \).
+
+\subsection*{Midpoint Method}
+The midpoint method is obtained by replacing the derivative with the central difference approximation. This gives
+$$
+    U^{n+1} = U^{n-1} + 2kf(U^n), \quad U^0 = \eta.
+$$
+To start the method, we can use the forward Euler method to compute \( U^1 \):
+$$
+    U^1 = U^0 + kf(U^0).
+$$
+To find the local truncation error, we have
+$$
+    \tau^n = \frac{u(t_{n+1}) - u(t_{n-1})}{2k} - f(u(t_n)).
+$$
+Using Taylor's Theorem, we have
+\begin{align*}
+    u(t_{n+1}) &= u(t_n) + ku'(t_n) + \frac{k^2}{2}u''(t_n) + \frac{k^3}{6}u'''(t_n) + O(k^4), \\
+    u(t_{n-1}) &= u(t_n) - ku'(t_n) + \frac{k^2}{2}u''(t_n) - \frac{k^3}{6}u'''(t_n) + O(k^4).
+\end{align*}
+Subtracting these two equations, we get
+$$
+    u(t_{n+1}) - u(t_{n-1}) = 2ku'(t_n) + \frac{k^3}{3}u'''(t_n) + O(k^4).
+$$
+Substituting this into the expression for \( \tau^n \), we get
+\begin{align*}
+    \tau^n &= \frac{2ku'(t_n) + \frac{k^3}{3}u'''(t_n) + O(k^4)}{2k} - f(u(t_n)) \\
+    &= u'(t_n) + \frac{k^2}{6}u'''(t_n) + O(k^3) - f(u(t_n)) \\
+    &= \frac{k^2}{6}u'''(t_n) + O(k^3),
+\end{align*}
+since \( u'(t_n) = f(u(t_n)) \). Thus, the local truncation error is \( O(k^2) \) as \( k \to 0 \).
+
+\subsection*{Taylor Series Methods}
+The Taylor series methods involves explicitly computing the higher-order derivatives of $u$ and using theorem
+to improve the accuracy of an expansion about $t_n$. For example, the second-order Taylor series method is given by
+$$
+    U^{n+1} = U^n + ku'(t_n) + \frac{k^2}{2}u''(t_n), \quad U^0 = \eta.
+$$
+To implement this method, we need to compute \( u''(t_n) \). Using the chain rule, we have
+$$
+    u''(t) = \frac{d}{dt}f(u(t)) = f'(u(t))u'(t) = f'(u(t))f(u(t)).
+$$
+Thus, we can rewrite the second-order Taylor series method as
+$$
+    U^{n+1} = U^n + kf(U^n) + \frac{k^2}{2}f'(U^n)f(U^n), \quad U^0 = \eta.
+$$
+
+\subsection*{Runge-Kutta Methods}
+The Runge-Kutta methods are a family of iterative methods that provide higher-order accuracy without requiring the computation of higher-order derivatives.
+These methods are said to be multistage, as they involve multiple evaluations of the function $u$ at each time step.
+
+The second-order Runge-Kutta method (RK2) is given by the following equations:
+\[
+\begin{cases}
+u^* = u^n + \frac{1}{2}kf(u^n), \\
+u^{n+1} = u^n + kf(u^*).
+\end{cases}
+\]
+
+To compute the local truncation error, we write the method in a single equation:
+$$
+    u^{n+1} = u^n + kf\left(u^n + \frac{1}{2}kf(u^n)\right).
+$$
+We rearrange this to get
+$$
+    \tau^n = \frac{u(t_{n+1}) - u(t_n)}{k} - f\left(u(t_n) + \frac{1}{2}kf(u(t_n))\right).
+$$
+Using Taylor's Theorem, we have
+$$
+    u(t_{n+1}) = u(t_n) + ku'(t_n) + \frac{k^2}{2}u''(t_n) + O(k^3).
+$$
+Substituting this into the expression for \( \tau^n \), we get
+\begin{align*}
+    \tau^n &= \frac{u(t_n) + ku'(t_n) + \frac{k^2}{2}u''(t_n) + O(k^3) - u(t_n)}{k} - f\left(u(t_n) + \frac{1}{2}kf(u(t_n))\right) \\
+    &= u'(t_n) + \frac{k}{2}u''(t_n) + O(k^2) - f\left(u(t_n) + \frac{1}{2}kf(u(t_n))\right).
+\end{align*}
+Using the Taylor expansion for \( f\left(u(t_n) + \frac{1}{2}kf(u(t_n))\right) \) about \( u(t_n) \), we have
+$$
+    f\left(u(t_n) + \frac{1}{2}kf(u(t_n))\right) = f(u(t_n)) + f'(u(t_n))\left(\frac{1}{2}kf(u(t_n))\right) + O(k^2).
+$$
+Substituting this into the expression for \( \tau^n \), we get
+\begin{align*}
+    \tau^n &= u'(t_n) + \frac{k}{2}u''(t_n) + O(k^2) - f(u(t_n)) - \frac{1}{2}kf'(u(t_n))f(u(t_n)) + O(k^2).
+\end{align*}
+Since \( u'(t_n) = f(u(t_n)) \) and \( u''(t_n) = f'(u(t_n))f(u(t_n)) \), we can simplify this to
+\begin{align*}
+    \tau^n &= O(k^2).
+\end{align*}
+Thus, the local truncation error is \( O(k^2) \) as \( k \to 0 \).
+
+\subsection*{Solving Implicit Methods}
+Implicit methods, such as the backward Euler and trapezoidal methods, require solving an equation involving the unknown future value \( U^{n+1} \).
+\subsubsection*{Newton's Method}
+One common method for solving these equations is Newton's method. Given an equation of the form
+$$
+    f(x) = 0,
+$$
+we can use Newton's method to iteratively approximate the solution. Starting with an initial guess \( x_0 \), we compute successive approximations using the formula
+$$
+    x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.
+$$
+We repeat this process until the approximations converge to a desired level of accuracy.
+
+\subsubsection*{Bisection Method}
+Another method for solving equations is the bisection method. This method is applicable when we have a continuous function \( f(x) \) and an interval \( [a, b] \) such that \( f(a) \) and \( f(b) \) have opposite signs.
+The bisection method works by repeatedly bisecting the interval and selecting the subinterval where the sign change occurs. The steps are as follows:
+\begin{enumerate}   
+    \item Compute the midpoint \( c = \frac{a + b}{2} \).
+    \item Evaluate \( f(c) \).
+    \item If \( f(c) = 0 \), then \( c \) is the root.
+    \item If \( f(a)f(c) < 0 \), set \( b = c \); otherwise, set \( a = c \).
+    \item Repeat steps 1-4 until the interval \( [a, b] \) is sufficiently small.
+    \item The root is approximated by \( \frac{a + b}{2} \).
+\end{enumerate}
+The bisection method is guaranteed to converge to a root if the initial interval \( [a, b] \) contains a root, but it may converge more slowly than other methods like Newton's method.
+A benefit of the bisection method is that we can guarantee a certain level of accuracy after a fixed number of iterations, with the accuracy being given by \( \frac{b - a}{2^n} \) after \( n \) iterations.   
+
+\subsection*{Linear Multistep Methods}
+In general, an $r$-step linear multistep method (LMM) has the form 
+$$\sum\limits_{j=0}^r \alpha_j U^{n+j} = k\sum\limits_{j=0}^r \beta_j f(U^{n+j}, t_{n+j}).$$
+As before, the equation can be written autonomously to eliminate the dependence on $t$. If $\beta_r = 0$, then the 
+method is explicit. Otherwise, it is implicit. We assume the normalization $\alpha_r = 1$ to get rid of any differences 
+due to a multiplication by a constant.
+
+\subsubsection*{Adams Methods}
+The Adams methods have the form
+$$U^{n+r} = U^{n+r-1} + k \sum\limits_{j=0}^r \beta_j f(U^{n+j})$$
+If we require $\beta_r = 0$, then the method is explicit. Then the $r$ coefficients $\beta_0, \dots, \beta_{r - 1}$ can be chosen
+so that the method has order $r$. This is done by using Taylor series expansion of the local truncation error and then 
+choosing the $\beta_j$ to eliminate as many terms as possible. The collection of these explicit methods is known as the \emph{Adams-Bashforth} methods, givne below.
+
+\begin{align*}
+\text{1-step:}\quad
+U^{n+1} &= U^n + k\,f(U^n)
+\qquad\text{(forward Euler)} \\[1ex]
+\text{2-step:}\quad
+U^{n+2} &= U^{n+1}
++ \frac{k}{2}\big(-f(U^n) + 3f(U^{n+1})\big) \\[1ex]
+\text{3-step:}\quad
+U^{n+3} &= U^{n+2}
++ \frac{k}{12}\big(5f(U^n) - 16f(U^{n+1}) + 23f(U^{n+2})\big) \\[1ex]
+\text{4-step:}\quad
+U^{n+4} &= U^{n+3}
++ \frac{k}{24}\big(-9f(U^n) + 37f(U^{n+1}) - 59f(U^{n+2}) + 55f(U^{n+3})\big).
+\end{align*}
+
+If we allow $beta_r$ to be nonzero, then we have one more free parameter and so we can eliminate an additional term in the LTE. This gives an implicit method
+of order $r + 1$ called the $r$-step \emph{Adams-Moulton}. These can be derived the same as the Adams-Bashforth methods, and are given below.
+
+\begin{align*}
+\text{1-step:}\quad
+U^{n+1}
+&= U^n
++ \frac{k}{2}\big(f(U^n) + f(U^{n+1})\big)
+\qquad\text{(trapezoidal method)} \\[1ex]
+\text{2-step:}\quad
+U^{n+2}
+&= U^{n+1}
++ \frac{k}{12}\big(-f(U^n) + 8f(U^{n+1}) + 5f(U^{n+2})\big) \\[1ex]
+\text{3-step:}\quad
+U^{n+3}
+&= U^{n+2}
++ \frac{k}{24}\big(f(U^n) - 5f(U^{n+1}) + 19f(U^{n+2}) + 9f(U^{n+3})\big) \\[1ex]
+\text{4-step:}\quad
+U^{n+4}
+&= U^{n+3}
++ \frac{k}{720}\big(-19f(U^n) + 106f(U^{n+1}) - 264f(U^{n+2}) \\
+&\hspace{4.5em} + 646f(U^{n+3}) + 251f(U^{n+4})\big).
+\end{align*}
+
+\subsubsection*{Nystr\"{o}m Methods}
+The explicit Nyrstr\"{o}m methods have the form
+$$U^{n+r} = U^{n+r-2} + k\sum\limits_{j = 0}^{r-1} \beta_j f(U^{n+j})$$
+with $\beta_j$ chosen to give order $r$. The midpoint method is a two-step explicit Nyrstr\"{o}m method. 
+
+
+
+To find the general local truncation error of an LMM, we have
+\[
+\tau^n
+=
+\frac{1}{k}
+\left(
+\sum_{j=0}^r \alpha_j u(t_{n+j})
+-
+k \sum_{j=0}^r \beta_j f(u(t_{n+j}))
+\right).
+\]
+Since $u'(t)=f(u(t))$, we may write
+\[
+\tau^n
+=
+\frac{1}{k}
+\left(
+\sum_{j=0}^r \alpha_j u(t_{n+j})
+-
+k \sum_{j=0}^r \beta_j u'(t_{n+j})
+\right).
+\]
+
+Assuming $u$ is sufficiently smooth, Taylor expansion about $t_n$ gives
+\[
+u(t_{n+j})
+=
+u(t_n)
++ jk\,u'(t_n)
++ \frac{(jk)^2}{2}u''(t_n)
++ \cdots,
+\]
+\[
+u'(t_{n+j})
+=
+u'(t_n)
++ jk\,u''(t_n)
++ \cdots.
+\]
+Substituting and collecting like powers of $k$, we obtain
+\[
+\begin{aligned}
+\tau^n
+&=
+\frac{1}{k}
+\Bigg[
+\left(\sum_{j=0}^r \alpha_j\right)u(t_n)
++
+k\left(\sum_{j=0}^r j\alpha_j - \sum_{j=0}^r \beta_j\right)u'(t_n)
+\\
+&\qquad
++
+k^2\left(\sum_{j=0}^r \frac{j^2}{2}\alpha_j - \sum_{j=0}^r j\beta_j\right)u''(t_n)
++ \cdots
+\Bigg].
+\end{aligned}
+\]
+
+The method is \emph{consistent} if $\tau^n \to 0$ as $k \to 0$, which requires
+\[
+\sum_{j=0}^r \alpha_j = 0,
+\qquad
+\sum_{j=0}^r j\alpha_j = \sum_{j=0}^r \beta_j.
+\]
+If the first $p+1$ coefficients in the expansion vanish, then $\tau^n = O(k^p)$ and the method is order $p$.
+
+The characteristic polynomials $\rho(\zeta)$ and $\sigma(\zeta)$ of a LMM is defined by 
+$$\rho(\zeta) = \sum\limits_{j = 0}^r \alpha_j \zeta^j \quad \text{and} \quad \sigma(\zeta) = \sum\limits_{j=0}^{r} \beta_j \zeta^j$$
+The first of these is a polynomial of degree $r$. $\sigma(\zeta)$ is of degree $r$ if the method is implicit. Otherwise, it is of degree less than $r$. 
+Note that $\rho(1) = \sum \alpha_j$ and $\rho'(\zeta) = \sum j\alpha_j \zeta^{j-1}$. Then the consistency conditions can be written concisely as
+$$ \rho(1) = 0 \quad \text{and} \quad \rho'(1) = \sigma(1).$$
+
+\section{Zero-Stability and Convergence for IVPs}
+
+\begin{definition}[Convergence]
+    Let $T > 0$ be a fixed time. A numerical method is said to converge if
+    \[
+    \lim_{\substack{k \to 0 \\ Nk = T}} U^N = u(T)
+    \]
+    with $k$ being the time step and $N$ is the number of time steps needed to reach time $T$. That is, $N = \frac{T}{k}$.
+\end{definition}
+
+We begin by analyzing the global error of the forward Euler using a linear IVP:
+\[
+\begin{cases}
+u'(t) = \lambda u(t), \\
+u(0) = \eta.
+\end{cases}
+\]
+Recall that the Forward eulers is $U^{n+1} = U^n + k\lambda U^n$. Further, the local truncation error
+is given by $\tau^n = \frac{u(t_{n+1}) - u(t_n)}{k} - \lambda u(t_n)$. We can can rearrange the local truncation error formula
+to solve for $u(t_{n+1})$ and subtract from the former equation to get
+$$U^{n+1} - u(t_{n+1}) = U^n - u(t_n) + k\lambda U^n - k\lambda u(t_n) - k\tau^n.$$
+If we define $E^{n+1} = U^{n+1} - u(t_{n+1})$, then we have 
+$$E^{n+1} = (1 + k\lambda)E^n - k\tau^n.$$
+This gives an equation for the global error. 
+\begin{align*}
+    E^n &= (1+k\lambda)E^{n-1} - k\tau^{n-1} \\
+    &= (1 + k\lambda)[(1 + k\lambda)E^{n-2} - k\tau^{n-2}] - k\tau^{n-1} \\
+    &= \cdots.
+\end{align*}
+By induction, we can easily prove that in general,
+$$E^n = (1 + k\lambda)^nE^0 - k \sum\limits_{m=1}^n ( 1 + k \lambda)^{n-m} \tau^{m-1}.$$
+Observe that $|1 + k\lambda| \leq e^{k|\lambda|}$, so $(1 + k\lambda)^{n-m} \leq e^{(n-m)k|\lambda|} \leq e^{nk|\lambda|} \leq e^{|\lambda|T}$ provided
+we restrict our time interval to $0 \leq t \leq T$, so that $t_n = nk \leq T$. Then it follows that
+\begin{align*}
+    |E^n| &\leq e^{|\lambda|T} \left( |E^0| + k \sum\limits_{m=1}^n |\tau^{m-1}| \right) \\
+    &\leq e^{|\lambda|T} \left(|E^0| + nk \max\limits_{1 \leq m \leq n} |\tau^{m-1}| \right).
+\end{align*}
+Note that $nk = t$ and $t \leq T$, so if we set $\| \tau \| _\infty = \max\limits_{0 \leq n \leq N-1}|\tau^n|$, then
+$$|E^n| \leq e^{|\lambda|T}(|E^0| + T\|\tau\|_\infty).$$
+Since we are using the forward Euler, we take $U^0 = u(0) = \eta$, so $E^0 = 0$. Since $\tau^n = O(k)$ for the 
+forward Euler, we have
+$$|E^n| \leq e^{|\lambda|T}T\|\tau\|_\infty = O(k).$$
+Thus we have shown that the forward Euler converges on thsi IVP. In a similar fashion, it is easy to show
+that the forward Euler converges if the IVP takes the form
+$$\begin{cases} u'(t) = f(u(t)), \\ u(0) = \eta \end{cases}$$
+where $f(u)$ is Lipschitz continuous. In this case, we have that
+$U^{n+1} = U^n + kf(U^n)$ and $u(t_{n+1}) = u(t_n) + kf(u(t_n)) + k\tau^n$. Subtracting the
+latter from the former, we have
+$$E^{n+1} = E^n + k(f(U^n) - f(u(t_n))) - k\tau^n.$$
+Using the Lipschitz continuity of $f$, we can find a constant $L$ such that
+$|f(U^n) - f(u(t_n))| \leq L|U^n - u(t_n)| = L|E^n|.$
+Hence we have
+$$|E^{n+1}| \leq |E^n| + kL|E^n| + k|\tau^n| = (1 + kL)|E^n| + k|\tau^n|.$$
+From this, we can show by induction that
+$$|E^n| \leq (1 + kL)^n|E^0| + k\sum\limits_{m=1}^n (1 + kL)^{n-m}|\tau^{m-1}|.$$
+Using the same steps as in the linear test case, we can obtain
+$$|E^n| \leq e^{LT} T \|\tau\|_\infty = O(k).$$
+So the forward Euler converges on any Lipschitz IVP.
+
+\subsection*{Linear Difference Equations}
+Consider the general homogeneous linear difference equation
+$$\sum\limits_{j = 0}^r \alpha_j U^{n+j} = 0.$$
+The characteristic polynomial is given by $\displaystyle \sum\limits_{j = 0}^r \alpha_j \zeta^j$. Notice that this is just
+the first characteristic polynomial of an LMM $\rho(\zeta)$. In general, $\rho(\zeta)$ has $r$ roots
+$\zeta_1, \zeta_2, \dots, \zeta_r$ and can be factored as $\rho(\zeta) = \alpha_r(\zeta - \zeta_1)(\zeta - \zeta_2) \cdots (\zeta - \zeta_r)$.
+Then the general solution to the homogeneous linear difference equation has the form
+$$U^n = c_1 \zeta_1^n + \cdots + c_r \zeta_r^n$$
+where $c_1, \dots, c_r$ are determined by the initial conditions. If the roots are not distinct,
+say $\zeta_1 = \zeta_2$ for simplicity, then the general solution has the form
+$$U^n = c_1 \zeta_1^n + c_2 n \zeta_1^n + \cdots + c_r\zeta_r^n.$$
+
+\begin{definition}[Zero-Stable]
+    An r-step LMM is said to be \emph{zero-stable} if the roots of the charactersitic polynomial $\rho(\zeta)$
+    satisfy the following conditions:
+    \begin{enumerate}
+        \item $|\zeta_j| \leq 1$ for $j = 1, 2, \dots, r$.
+        \item If $\zeta_j$ is a repeated root, then $|\zeta_j| < 1$.
+    \end{enumerate}
+    If the conditions are satisfied for all roots of $\rho$, then the polynomial is said to satisfy
+    the \emph{root condition}.
+\end{definition}
+
+\begin{theorem}[Dahlquist Equivalence Theorem]
+    For LMMs applied to the initial value problem for $u'(t) = f(u(t),t)$, the LMM
+    converges as $h \to 0$ if and only if it is consistent and zero-stable.
+\end{theorem}
+
+\section{Absolute Stability}
+\begin{definition}[Stability Polynomial]
+    The \emph{stability polynomial} of an LMM is defined as
+    $$\pi(\zeta;z) = \rho(\zeta) - z\sigma(\zeta).$$
+\end{definition}
+
+\begin{definition}[Region of Absolute Stability]
+    The \emph{region of absolute stability} for a LMM is the set of points $z$ in 
+    the complex plane for which the polynomial $\pi(\zeta;z)$ satisfies the root 
+    condition
+\end{definition}
+
+We can use this definition to analyze the region sof absolute stability of the forward Euler and the
+backward Euler. 
+
+For the forward Euler method, we have $\pi(\zeta;z) = \zeta - (1 + z)$. This has one root,
+which occurs at $\zeta_1 = 1 + z$. Thus our region of absolute stability is
+$$\{ z \in \mathbb{C} \mid |1 + z| \leq 1 \}.$$
+This is just a unit disk centered at $z = -1$. For the backward Euler method, we have
+$\pi(\zeta;z) = (1-z)\zeta - 1$, with the root $\zeta_1 = (1-z)^{-1}$. Thus our region of absolute
+stability is $$\{ z \in \mathbb{C} \mid |(1-z)^{-1}| \leq 1 \} = \{z \in \mathbb{C} \mid |1-z| \geq 1 \}.$$
+This is the exterior of the unit disk centered at $z = 1$.
+
+In general, if we apply a one-step method to the test problem $u' = \lambda u$, we typically obtain an expression of the form
+$U^{n+1} = R(z)U^n$ where $R(z)$ is a function of $z = k\lambda$ (which is usually a polynomial for an explicit method or
+a rational function for an implicit method). The region of absolute stability of a one-step method is simply
+$$\{ z \in \mathbb{C} \mid |R(z)| \leq 1 \}.$$
+
+\subsection*{Boundary Locus Method}
+A point $z \in \mathbb{C}$ is in the stability region of an LMM if the stability polynomial 
+satisfies the root condition for this value of $z$. It follows that if $z$ is on the boundary of the
+stability ergion, then $\pi(\zeta;z)$ mus have at least one root $\zeta_j$ with magnitude exactl equal to $1$. Hence this
+$\zeta_j$ is of the form $\zeta_j = e^{i\theta}$ for some value of $\theta$ in the interval $[0, 2\pi]$.
+Since $\zeta_j$ is a root of $\pi(\zeta;z)$, we have $\pi(e^{i\theta};z) = 0$. Solcing for $z$, we have
+$$z = \frac{\rho(e^{i\theta})}{\sigma(e^{i\theta})}.$$
+Since every point $z$ on the boundary of the region of absolute stability must be of this form for some value of
+$\theta$ in $[0, 2\pi]$, we simply plot the curve
+$$\tilde{z}(\theta) = \frac{\rho(e^{i\theta})}{\sigma(e^{i\theta})}$$
+for $0 \leq \theta \leq 2\pi$ to find the locus of all points which are potentially on the boundary of the region.
+To determine which side of the curve is the interior of $S$, we simply need to evaluate the roots of
+$\pi(\zeta;z)$ at some random point $z$ on one side to see if the polynomial statisfies the root condition. In some cases,
+the boundary locus may cross itself, so we determine which regions are part of the stability region by picking a convenient point
+$z$ within each region to evaluate the roots of the stability polynomial.
+
+\section{Stiff Ordinary Differential Equations}
+There is no formal definition for a \emph{stiff} ordinary differential equation, but roughly speaking,
+an ODE is stiff if a slight perturbation in the solution at any time will cause the resulting solution curve
+through the perturbed data to have rapid variation.
+Consider the ODE $$u'(t) = \lambda(u - \cos(t)) - \sin(t)$$ with $u(t_0) = \eta.$ It is easy to verify that the
+solution to this ODE is
+$$u(t) = e^{\lambda(t - t_0)}(\eta - \cos(t_0)) + \cos(t).$$
+When $\lambda \ll 0$, the solution decays exponentially to $\cos(t)$.
+
+\begin{definition}[A-stable]
+    An ODE method is said to be \emph{A-stable} if its region of absolute stability contains the entire left half-plane
+    $\{z \in \mathbb{C} \mid Re(z) \leq 0 \}$.
+\end{definition}
+
+\begin{theorem}[Dahlquist's Second Barrier Theorem]
+    Any A-stable LMM is at most second order accurate.
+\end{theorem}
+
+\begin{definition}[A($\alpha$)-stable]
+    If $\arg(z)$ represents the argument of $z$ with $arg(z) = \pi$ on the negative real axis, then
+    an LMM is said to be \emph{A($\alpha$)-stable} if its region of absolute stability includes the wedge
+    $\pi - \alpha \leq \arg(z) \leq \pi + \alpha$.
+\end{definition}
+
+\begin{definition}[L-stable]
+    A one-step method is L-stable if it is A-stable and $\lim\limits_{z \to \infty} |R(z)| = 0$
+    where $R(z)$ is defined in the previous section.
+\end{definition}
+
+\section{Boundary Value Problems}
+In contrast to the initial value problem, instead of giving initial values on various derivatives, 
+the boundary value problems gives values on the boundary of the region. In this section, we will focus
+on the steady state heat equation:
+$$\begin{cases} u''(x) = f(x), \\ u(a) = \alpha, \\ u(b) = \beta. \end{cases}$$
+We can use the centered difference approximation for the second derivative:
+$$D^2 U_j = \frac{1}{h^2}(U_{j-1} - 2U_j + U_{j+1}).$$
+Then we have a set of algebraic equations
+$$\frac{1}{h^2}(U_{j-1} - 2U_j + U_{j+1}) = f(x_j) \quad \text{for} \quad j = 1, 2, \dots, m.$$
+So we have a linaer system of $m$ equation $m$ unknowns, which can be written in the form
+$$AU = F,$$ where $U$ is the vector of unknows $U = [U_1, U_2, \dots, U_m]^T$ and
+\[
+A=\frac{1}{h^2}
+\begin{bmatrix}
+-2 & 1 \\
+1 & -2 & 1 \\
+  & 1 & -2 & 1 \\
+  &   & \ddots & \ddots & \ddots \\
+  &   &        & 1 & -2 & 1 \\
+  &   &        &   & 1 & -2
+\end{bmatrix},
+\qquad
+F=
+\begin{bmatrix}
+f(x_1)-\alpha/h^2 \\
+f(x_2) \\
+f(x_3) \\
+\vdots \\
+f(x_{m-1}) \\
+f(x_m)-\beta/h^2
+\end{bmatrix}.
+\]
+
+Note that this tridiagonal linear system is nonsingular and can be easily solved for
+$U$ from any RHS $F$. To analyze the error of this method, define the error vector
+$E$ by $E = U - \hat{U}$ where $\hat{U} = \begin{bmatrix}u(x_1)\\u(x_2)\\\vdots \\ u(x_m) \end{bmatrix}$ is the
+vector of true values.
+
+The LTE is defined as follows:
+
+$$\tau_j = \frac{1}{h^2}(u(x_{j-1}) - 2u(x_j) + u(x_{j+1})) - f(x_j).$$ Using Taylor series
+expansions, we have
+$$\tau_j = \left[ u''(x_j) + \frac{1}{12}h^2 u''''(x_j) + O(h^4) \right] - f(x_j).$$
+Since $u''(x_j) = f(x_j)$, we have
+$$\tau_j = \frac{1}{12}h^2u''''(x_j) + O(h^4).$$ So $\tau_j = O(h^2)$ as $h \to 0$. If we define
+$\tau$ to be the vector with components $\tau_j$, then
+$$\tau = A\hat{U} - F.$$
+Then $A\hat{U} = F + \tau.$ Subtracting this equation from $AU = F$, we get 
+$AU - A\hat{U} = A(U - \hat{U}) = AE = F - (F + \tau) = -\tau$. This is simply the matrix
+form of the system of equations
+$$\frac{1}{h^2}(E_{j-1} - 2E_j + E_{j+1}) = -\tau(x_j) \quad \text{for} \quad j = 1, 2, \dots, m$$
+with boundary conditions $E_0 = E_{m+1} = 0$ since we are using exact boundary data $U_0 = \alpha$ and $U_{m+1} = \beta.$
+We can interpret this system as a discretization of the ODE $e''(x) = -\tau(x)$ with boundary conditions
+$e(0) = 0$ and $e(1) = 0$. Since $\tau(x) \approx \frac{1}{12}h^2u''''(x)$, integrating twice
+shows that the global error should be roughly
+$$e(x) \approx -\frac{1}{12}h^2u''(x) + \frac{1}{12}h^2(u''(0) + x(u''(1) - u''(0)))$$
+and hence the error should be $O(h^2).$
+
+\begin{definition}
+Suppose a finite difference method for a linear BVP gives a sequence of matrix equations
+of the form $A^hU^h = F^h$, where $h$ is the mesh width. We say that the method is \emph{stable}
+if $(A^h)^{-1}$ exists for all $h$ sufficiently small and if there is a constant $C$, independent of $h$, such that
+$$\| (A^h)^{-1} \| \leq C. $$
+\end{definition}
+
+We will analyze the stability in the 2-norm of the method discussed earlier. Since
+the matrix $A$ is symmetric, the 2-norm of $A$ is equal to its spectral radius:
+$$\| A \|_2 = \rho(A) = \max\limits_{1 \leq p \leq m} |\lambda_p|$$
+where $\lambda_p$ is the $p$th eigenvalue of the matrix. Also note that $A^{-1}$ is symmetric,
+and the eigenvalues of $A^{-1}$ are simply the inverses of the eigenvalues of $A$. So it suffices to show that
+the eigenvalues of $A$ are bounded away from zero as $h \to 0$. 
+
+Let $A \in \mathbb{R}^{m \times m}$ be the matrix defined at the beginning of this section,
+so $h = \frac{1}{m+1}$ as the mesh width. We claim that the eigenvalues of $A$ are
+$\lambda_p = \frac{2}{h^2}(\cos(p\pi h) - 1)$ for $p = 1, \dots, m$, and the corresponding eigenvectors
+$u^p$ are $u_j^p = \sin(p\pi jh)$ for $j = 1, \dots, m$. To see this, write
+$u_0^p = u_{m+1}^p = 0$ for simplicity. Then let $u^p_j = \sin(p\pi j h)$.
+Then
+\begin{align*}
+(Au^p)_j &= \frac{1}{h^2}(u^p_{j-1} - 2u^p_j + u^p_{j+1}) \\
+&= \frac{1}{h^2}(\sin(p \pi (j-1) h) - 2\sin(p \pi j h) + \sin(p \pi (j+1) h)) \\
+&= \frac{2}{h^2}(\cos(p \pi h) - 1)\sin(p \pi jh) \\
+&= \lambda_p u^p_j,
+\end{align*}
+proving the claim. Note that the smallest eigenvalue in magnitude occurs at $p = 1$, and using Taylor expansions, we have
+\begin{align*}
+\lambda_1 &= \frac{2}{h^2}(1 - \frac{\pi^2h^2}{2} + O(h^4) - 1) \\
+&= -\pi^2 + O(h^2).
+\end{align*}
+This is clearly bounded away from zero as $h \to 0$, so we see that the method is stable in the 2-norm.

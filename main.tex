@@ -1,0 +1,59 @@
+\documentclass[12pt,oneside]{book}
+
+% ===============================
+% Packages
+% ===============================
+\usepackage{amsmath,amscd,amssymb,amsthm,enumitem, faktor,tikz,tikz-3dplot,pgfplots,float,tikz-cd}
+
+\pgfplotsset{compat=1.18}
+
+% ===============================
+% Theorem Environments
+% ===============================
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{axiom}[theorem]{Axiom}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{claim}[theorem]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+
+
+% ===============================
+% Document
+% ===============================
+\begin{document}
+
+\frontmatter
+\title{Reference Notes}
+\author{Devin Tran}
+\maketitle
+\tableofcontents
+
+\mainmatter
+
+% ===============================
+% Chapters
+% ===============================
+\include{multivariable_calculus}
+\include{vector_calculus}
+\include{differential_equations}
+\include{fom}
+\include{linear_algebra}
+\include{linear_algebra_ii}
+\include{intro_modern_algebra}
+\include{non_euclidean_geometry}
+\include{numerical_ode}
+\include{advanced_calculus}
+\include{adv_calc_2}
+\include{metrictop}
+\include{complexvariables}
+\include{absalg}
+
+\end{document}

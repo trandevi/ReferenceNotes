@@ -1,0 +1,985 @@
+\chapter{Complex Variables}
+\section{Complex Numbers}
+\begin{definition}[Complex Numbers]
+    The \emph{complex numbers} are vectors $(x, y) \in \mathbb{R}^2$ equipped with addition given by
+    $(x_1, y_1) + (x_2, y_2) = (x_1 + x_2, y_1 + y_2)$ and multiplication given by $(x_1, y_1) \cdot (x_2, y_2) = 
+    (x_1x_2 - y_1y_2, x_1y_2 + x_2y_1)$. The set of all complex numbers is a field denoted $\mathbb{C}$.
+    We can also define $\mathbb{C}$ in terms of an ordered basis over $\mathbb{R}^2$: $\{1, i\}$. If we suppose
+    $i^2 = -1$, then our multiplication translates exactly.
+\end{definition}
+
+\begin{theorem}[Fundamental Theorem of Algebra]
+    Every polynomial of degree $n$ with real coefficients has exactly $n$ roots counting multiplicity over $\mathbb{C}$.
+\end{theorem}
+
+\begin{definition}[Modulus and Argument]
+    The \emph{modulus} of $z = a + bi$ is $|z| = \sqrt{a^2 + b^2}$. An \emph{argument} of $z = a + bi$, denoted
+    $\arg (z)$,
+    is the angle between the vector and the positive real axis. The \emph{principal argument} is the argument
+    that is contained in the interval $(-\pi, \pi]$, denoted $\mathrm{Arg}(z)$.
+\end{definition}
+
+\begin{definition}[Polar Form]
+    The \emph{polar form} of a complex number is $z = (|z|, \theta = \arg(z))$. In this case, we can write
+    $z = |z|e^{i\theta}$.
+\end{definition}
+
+\begin{remark}
+In polar form, it is easy to see how complex numbers act when multiplied. If $z_1 = r_1 e^{i\theta_1}$ and
+$z_2 = r_2 e^{i\theta_2}$, then $z_1z_2 = (r_1r_2)e^{i(\theta_1 + \theta_2)}$. That is, their product is the vector whos magnitude
+is the product of the magnitudes of the multiplicands, and the argument is the sum of the arguments of the multiplicands. In particular,
+multiplication by $i$ corresponds to a rotation by $\frac{\pi}{2}$ radians counter-clockwise.
+\end{remark}
+
+\begin{definition}[Roots of Unity]
+    For $n = 1, 2, \dots, $ an $n$th root of unity is $z \in \mathbb{C}$ such that 
+    $z^n = 1$. A root of unity is \emph{primitve} if $n$ is the smallest exponent such that $z^n = 1$.
+\end{definition}
+
+\begin{definition}[Real and Imaginary Parts]
+    Given $z = a + bi$, we denote the \emph{real part} of $z$ by $\mathrm{Re}(z) = a$, and
+    the \emph{imaginary part} of $z$ by $\mathrm{Im}(z) = b$.
+\end{definition}
+
+\begin{proposition}
+    The following properties hold for $z = re^{i\theta}, z_1, z_2 \in \mathbb{C}$:
+    \begin{enumerate}
+        \item $|z|^2 = z\overline{z}$
+        \item $|z| = |\overline{z}|$
+        \item $\dfrac{z + \overline{z}}{2} = \mathrm{Re}(z)$
+        \item $\dfrac{z - \overline{z}}{2i} = \mathrm{Im}(z)$
+        \item $\overline{e^{i\theta}} = e^{-i\theta}$
+        \item $\overline{z_1 + z_2} = \overline{z_1} + \overline{z_2}$
+        \item $\overline{z_1z_2} = \overline{z_1}\overline{z_2}$
+        \item $z^{-1} = \dfrac{\overline{z}}{|z|^2}$
+        \item $\left| \displaystyle \sum\limits_{i = 1}^n z_i \right| = \displaystyle \sum\limits_{i = 1}^n |z_i|$
+    \end{enumerate}
+\end{proposition}
+
+\begin{definition}[Circle and Open Disk]
+    The \emph{circle} of radius $r$ and center $z$ is
+    $$C[z,r] = \{ w \in \mathbb{C} \mid |w - z| = r \}.$$
+    The \emph{open disc} of radius $r$ and center $z$ is
+    $$D[z, r] = \{ w \in \mathbb{C} \mid |w - z| < r \}.$$
+\end{definition}
+
+\begin{definition}[Interior Point]
+    Let $G \subseteq \mathbb{C}$. $a \in G$ is an \emph{interior point} of $G$ if $\exists r > 0 \;\; D[a, r] \subseteq G$.
+\end{definition}
+
+\begin{definition}[Boundary Point]
+    Let $G \subseteq \mathbb{C}$. $b \in \mathbb{C}$ is a \emph{boundary point} of $G$ if $\forall r > 0 \;\; D[b,r] \cap G \neq \varnothing \land D[a, r] \cap G^c \neq \varnothing$.
+\end{definition}
+
+\begin{definition}[Accumulation Point]
+    Let $G \subseteq \mathbb{C}$. $c \in \mathbb{C}$ is an \emph{accumulation point} of $G$ if $\forall r > 0 \;\; D[c, r] \cap (G \setminus \{ b \}) \neq \varnothing$.
+\end{definition}
+
+\begin{definition}[Isolated Point]
+    Let $G \subseteq \mathbb{C}$. $d \in \mathbb{C}$ is an \emph{isolated point} of $G$ if $\exists r > 0 \;\; D[d, r] \cap (G \setminus \{d \}) = \varnothing$.
+\end{definition}
+
+\begin{definition}[Open and Closed Sets]
+    Let $G \subseteq \mathbb{C}$. $G$ is \emph{open} if all points of $G$ are interior points. $G$ is \emph{closed}
+    if it contains all of its accumulation points. We write $\partial G$ for the set of boundary points of $G$, 
+    $\mathring{G}$ for the interior of $G$, and $\overline{G} = G \cup \partial G$ for the closure of $G$.
+\end{definition}
+
+\begin{proposition}
+    Let $G \subseteq \mathbb{C}$. Then $\overline{G}$ is closed.
+\end{proposition}
+
+\begin{definition}[Bounded]
+    $G \subseteq \mathbb{C}$ is bounded if $\exists r > 0 \;\; G \subseteq D[0, r]$.
+\end{definition}
+
+\begin{definition}[Separated and Connected]
+    Two sets $G, H \subseteq \mathbb{C}$ are \emph{separated} if there exist nonempty open disjoint sets $U, V \subseteq \mathbb{C}$
+    such that $G \subseteq U$ and $H \subseteq V$. A set $J \subseteq \mathbb{C}$ is \emph{connected} if it is not the union of two separated
+    subsets.
+\end{definition}
+
+\begin{definition}[Path/Curve]
+    A \emph{path/curve} in $\mathbb{C}$ is a continuous function $\gamma: [a, b] \to \mathbb{C}$ where
+    $[a, b]$ is a real interval. $\gamma$ is \emph{smooth} if $\gamma$ is infinitely differentiable on $[a, b]$, and 
+    $\gamma'$ is nonzero everywhere.
+\end{definition}
+
+\begin{theorem}
+    Let $G \subseteq \mathbb{C}$. If any two points of $G$ can be connected by a path with image in $G$, then $G$ is connected.
+    If $G$ is open, the converse holds.
+\end{theorem}
+
+\begin{definition}[Region]
+    A connected open subset $G \subseteq \mathbb{C}$ is a \emph{region}.
+\end{definition}
+
+\begin{definition}[Limit]
+    Let $G \subseteq \mathbb{C}$, and $f: G \to \mathbb{C}$ be a function. Suppoe $z_0$ is an accumulation point of $G$.
+    We say $\lim\limits_{z \to z_0} f(z) = w$ if
+    $$\forall \varepsilon > 0 \; \exists \delta > 0 \;\; |z - z_0| < \delta \implies |f(z) - w| < \varepsilon.$$
+\end{definition}
+
+\begin{proposition}
+    Let $G \subseteq \mathbb{C}$, $f: G \to \mathbb{C}$ be a function, $z_0$ be an accumulation point of $G$, and $\lim\limits_{z \to z_0} f(z) = w$. Also suppose that
+    $G' \subseteq G$ such that $z_0$ is also an accumulation point of $G'$. Then $\lim\limits_{z \to z_0} f\Big|_{G'}(z) = w$.
+\end{proposition}
+
+\begin{definition}[Continuous]
+    Let $f: G \to \mathbb{C}$, and $z_0 \in G$. If $z_0$ is isolated in $G$ or
+    $\lim\limits_{z \to z_0} f(z) = f(z_0)$, then $f$ is \emph{continuous} at $z_0$. We say $f$ is \emph{continuous} on $H \subseteq G$
+    if $f$ is continuous at all $z_0 \in H$.
+\end{definition}
+
+\begin{theorem}[Chain Rule]
+    Let $f: G \to \mathbb{C}$ and $g: H \to \mathbb{C}$ where $f(G) \subseteq H$. Suppose
+    $z_0$ is an accumulation point of $G$, $\lim\limits_{z \to z_0} f(z) = w_0$, and $g$ is continuous at $w_0$. Then
+    $\lim\limits_{z \to z_0} (g \circ f)(z) = g(w_0)$.
+\end{theorem}
+
+\begin{definition}[Derivative]
+    Let $f: G \to \mathbb{C}$ be a complex function, $z_0 \in \mathring{G}$. The \emph{derivative} of $f$ at $z_0$ is defined
+    $$f'(z_0) = \lim\limits_{z \to z_0} \dfrac{f(z) - f(z_0)}{z - z_0}$$
+    if the limit exists.
+\end{definition}
+
+\begin{definition}[Holomorphic]
+    Let $f: G \to \mathbb{C}$ be a complex function. If there exists $r > 0$ such that $f'$ exists for all $w \in D[z_0, r]$, then $f$
+    is \emph{holomorphic} at $z_0$. If $f$ is holomoprhic for all $z_0 \in E \subseteq G$, then $f$ is \emph{holomorphic} on $E$. If $f$ is holomorphic
+    on $\mathbb{C}$, $f$ is called \emph{entire}.
+\end{definition}
+
+\begin{proposition}
+    Suppose $f$ is holomorphic at $a \in \mathbb{C}$, and $f'(a) \neq 0$. If two smooth curves intersect at $a$ at an angle
+    $\theta$, their images under $f$ intersect at $f(a)$ at the same angle $\theta$.
+\end{proposition}
+
+\begin{theorem}[Cauchy--Riemann Equations]
+    Let $G \subseteq \mathbb{C}$. Write $f(z) = f(x, y) = (u(x, y), v(x,y)) = u(x, y) + iv(x,y)$.
+    \begin{enumerate}
+        \item If $f$ is differentiable at $z_0 \in \mathring{G}$, then $f_x, f_y$ exist and satisfy $f_x(z_0) = -if_y(z_0)$. In particular, this means that $u_x = v_y$ and $u_y = -v_x$. Further, $f'(z_0) = f_x(z_0)$.
+        \item If $f$ has partial derivatives $f_x, f_y$ that exist everywhere on some $D[z_0, r]$ and are continuous at $z_0$, then $f_x(z_0) = -if_y(z_0)$ implies that $f$ is differentiable at $z_0$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proposition}
+    Suppose $G \subseteq \mathbb{C}$ is a region, $f: G \to \mathbb{C}$ is differentiable on $G$. Then if $f'(z) = 0$ for all $z \in G$, $f$ must be constant.
+\end{proposition}
+\begin{proof}
+TODO
+\end{proof}
+
+\begin{corollary}
+If $f, g$ are holomorphic on $G$ and $f'(z) = g'(z)$ on $G$, then  $f - g$ is constant on $G$.
+\end{corollary}
+
+\begin{definition}[Riemann Sphere]
+    The \emph{Riemann sphere} or \emph{extended complex plane}
+    is defined as $$\widehat{\mathbb{C}} = \mathbb{C} \cup \{ \infty \}.$$ 
+    Arithmetic in $\widehat{\mathbb{C}}$ is defined with $a + \infty = \infty$,
+    $a \cdot \infty = \infty$, $\frac{a}{\infty} = 0$, $\frac{a}{0} = \infty$. 
+    $\infty \pm \infty$, $0 \cdot \infty$, $\frac{\infty}{\infty}$, and $\frac{0}{0}$
+    remain undefined.
+\end{definition}
+
+\begin{definition}[Linear Fractional Transformation and M\"{o}bius Transformation]
+    A \emph{linear fractional transformation} is a function of the form
+    $$f(z) = \dfrac{az + b}{cz + d}$$
+    where $a, b, c, d \in \mathbb{C}$. If $ad - bc \neq 0$, then $f$ is a \emph{M\"{o}bius transformation}.
+\end{definition}
+
+\begin{remark}
+The M\"{o}bius transformation extends uniquely to a bijection
+$$\hat{f}: \widehat{\mathbb{C}} \to \widehat{\mathbb{C}}$$
+by $\hat{f}(\frac{-d}{c}) = \infty$ and $\hat{f}(\infty) = \frac{a}{c}$ if
+$c \neq 0$, otherwise $\hat{f}(\infty) = \infty$.
+\end{remark}
+
+\begin{definition}[Stereographic Projection]
+Let $N = (0, 0, 1)$. The\emph{stereographic
+projection map} $\phi: S^2 \ \{ N \} \to \mathbb{C}$ is defined where $\phi(P)$ is calculated by
+finding the intersection of the $xy$-plane with the line through $P$ and $N$. In particular,
+$\phi(x_1, x_2, x_3) = \dfrac{x_1 + ix_2}{1 - x_3}$. We can extend $\phi$ to a bijection
+$\hat{\phi}: S^2 \to \widehat{\mathbb{C}}$ by $\hat{\phi}(N) = \infty$. The inverse function is
+$\phi^{-1}(w) = \left( \dfrac{2\mathrm{Re}(w)}{|w|^2+1}, \dfrac{2\mathrm{Im}(w)}{|w|^2 + 1}, \dfrac{|w|^2 - 1}{|w|^2+1} \right).$
+\end{definition}
+
+\begin{definition}[Cross-Ratio]
+Given distinct $z_1, z_2, z_3 \in \widehat{\mathbb{C}}$, the \emph{cross-ratio} of 
+$(z_1, z_2, z_3)$ is $[z, z_1, z_2, z_3] = \dfrac{(z - z_1)(z_2 - z_3)}{(z - z_3)(z_2 - z_1)}$.
+If any of the $z_i$ are $\infty$, simply take the limit as $z_i \to \infty$. 
+\end{definition}
+
+\begin{proposition}
+    For distinct $z_1, z_2, z_3 \in \widehat{\mathbb{C}}$, the cross-ratio $[z, z_1, z_2, z_3]$ is the unique
+    M\"{o}bius transformation such that $z_i \mapsto 0, 1, \infty$ for $i = 1, 2, 3$ respectively.
+\end{proposition}
+
+\begin{corollary}
+    Given distinct $z_1, z_2, z_3 \in \widehat{\mathbb{C}}$ and
+    distinct $w_1, w_2, w_3 \in \widehat{\mathbb{C}}$ such that
+    $z_i \mapsto w_i$ for $i = 1, 2, 3$.
+\end{corollary}
+\begin{proof}
+    $[w, w_1, w_2, w_3]^{-1} \circ [z, z_1, z_2, z_3]$ gives the desired transformation.
+\end{proof}
+
+\begin{remark}
+M\"{o}bius transformations factor as a composite of translation, 
+scaling, and inversion.
+\end{remark}
+
+\begin{definition}[Complex Exponential Function]
+    The \emph{complex exponential function} is $\exp: \mathbb{C} \to \mathbb{C}$, defined for $z = x = iy$ as
+    $$\exp(z) := e^x(\cos y + i \sin y) = e^x e^{iy}.$$
+\end{definition}
+\begin{remark}
+    We write $e^z$ instead of $\exp(z)$ for convenience.
+\end{remark}
+\begin{proposition}[Properties of the Complex Exponential]
+    For all $z, z_1, z_2 \in \mathbb{C}$,
+    \begin{enumerate}
+        \item $\exp(z_1)\exp(z_2) = \exp(z_1 + z_2)$
+        \item $\dfrac{1}{\exp(z)} = \exp(-z)$
+        \item $\exp(z + 2\pi i) = \exp(z)$
+        \item $|\exp(z)| = \exp(\mathrm{Re}(z))$
+        \item $\exp(z) \neq 0$
+        \item $\dfrac{d}{dz} \exp (z) = \exp (z)$.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    We prove the sixth property. The partial derivatives of $f(z) = \exp(z)$ are
+    $\dfrac{\partial f}{\partial x} = e^x(\cos y + i \sin y)$ and $\dfrac{\partial f}{\partial y} = e^x(-\sin y + i \cos y)$.
+    These are continuous in $\mathbb{C}$ and satisfy the Cauchy--Riemann equations for all $z \in \mathbb{Z}$. So
+    $f(z) = \exp(z)$ is entire with derivative $f'(z) = \dfrac{\partial f}{\partial x} = \exp (z)$. 
+\end{proof}
+
+\begin{definition}[Complex Sine and Cosine Functions]
+    The complex sine and cosine functions are defined as $\sin(z) := \dfrac{e^{iz} - e^{-iz}}{2i}$ and
+    $\cos(z) := \dfrac{e^{iz} + e^{-iz}}{2}$. Cosecant, secant, tangent, and cotangent are all defined in the usual way.
+\end{definition}
+\begin{remark}
+    Since $\exp(z)$ is entire, so are $\sin(z)$ and $\cos(z)$.
+\end{remark}
+\begin{proposition}[Properties of Complex Trigonometric Functions]
+    For all $z, z_1, z_2 \in \mathbb{C}$,
+    \begin{enumerate}
+        \item $\sin(-z) = -\sin(z)$
+        \item $\cos(-z) = \cos(z)$
+        \item $\sin(z + 2\pi) = \sin (z)$
+        \item $\cos(z + 2\pi) = \cos(z)$
+        \item $\tan(z + \pi) = \tan(z)$
+        \item $\cot(z + \pi) = \cot(z)$
+        \item $\sin\left( z + \dfrac{\pi}{2} \right) = \cos(z)$
+        \item $\cos\left( z + \dfrac{\pi}{2} \right) = -\sin(z)$
+        \item $\sin(z_1 + z_2) = \sin(z_1)\cos(z_2) + \cos(z_1)\sin(z_2)$
+        \item $\cos(z_1 + z_2) = \cos(z_1)\cos(z_2) - \sin(z_1)\sin(z_2)$
+        \item $\cos^2(z) + \sin^2(z) = 1$
+        \item $\cos^2(z) - \sin^2(z) = \cos(2z)$
+        \item $\dfrac{d}{dz} \sin(z) = \cos(z)$
+        \item $\dfrac{d}{dz} \cos(z) = -\sin(z)$.
+    \end{enumerate}
+\end{proposition}
+\begin{remark}
+    Unlike the real case, the complex sine and cosine functions are not bounded.
+\end{remark}
+
+\begin{definition}[Complex Hyperbolic Sine and Cosine Functions]
+    The complex hyperbolic sine and cosine functions are defined as $\sinh(z) := \dfrac{e^z - e^{-z}}{2}$
+    and $\cosh(z) := \dfrac{e^z + e^{-z}}{2}$. Hyperbolic cosecant, secant, tangent, and cotangent are all defined in the
+    usual way.
+\end{definition}
+
+\begin{definition}[Branch of Logarithm]
+    Given a region $G$, any continuous function $f: G \to \mathbb{C}$ that satisfies
+    $\exp(f(z)) = z$ for all $z \in G$ is a \emph{branch of the logarithm} on $G$.
+\end{definition}
+
+\begin{definition}[Principal Logarithm]
+    The \emph{principal logarithm} $$\mathrm{Log}(z) = \ln |z| + i\mathrm{Arg}(z)$$
+\end{definition}
+
+\begin{definition}[Principal Exponential]
+    The \emph{principal value} of $a^b$ where $a, b \in \mathbb{C}$ and $a \neq 0$ is defined as
+    $a^b := \exp (b \mathrm{Log}(a))$.
+\end{definition}
+
+\section{Path/Contour Integrals}
+
+\begin{definition}[Path/Contour Integral]
+$\gamma: [a, b] \to \mathbb{C}$ piecewise smooth,
+$f: U \to \mathbb{C}$ where $U \subseteq \mathbb{C}$ is open, $\gamma([a,b]) \subseteq U$,
+and $f$ continuous. Then the \emph{contour integral} of $f$ along $\gamma$
+is
+$$\int_\gamma f = \int_\gamma f(z)dz = \int_a^b f(\gamma(t))\gamma'(t)dt.$$
+\end{definition}
+
+\begin{remark}
+Write $f(x,y) = u(x,y) + iv(x,y)$ and $\gamma(t) = x(t) + iy(t)$.
+So the integral is equivalent to 
+\begin{align*}
+& \quad \int_a^b (u(x(t), y(t)) + iv(x(t),y(t)))(x(t)+iy(t))'dt \\
+&= \int_a^b (u(x(t),y(t))x'(t) - v(x(t),y(t))y'(t)) + i(u(x(t),y(t))y'(t) + v(x(t),y(t))x'(t))dt      \\
+&= \int_a^b ux' - vy' dt + i \int_a^b uy' + vx' dt.
+\end{align*}
+\end{remark}
+
+
+\begin{proposition}
+    If $\gamma(t)$, $a \leq t \leq b$ is a piecewise smooth parametrization of a curve and $\sigma(t)$, $c \leq t \leq d$ is a 
+    reparametrization of $\gamma$, then
+    $$\displaystyle \int_c^d f(\sigma(t)) \sigma'(t) dt = \displaystyle \int_a^b f(\gamma(t)) \gamma'(t) dt.$$
+    In other words, contour integrals are reparametrization invariant.
+\end{proposition}
+
+\begin{definition}[Length]
+The \emph{length} of a smooth path $\gamma: [a, b] \to \mathbb{C}$ is defined as
+$$L(\gamma) = \int_a^b |\gamma'(t)| dt.$$
+for any parametrization $\gamma(t), a \leq t \leq b$ of the curve.
+\end{definition}
+
+\begin{proposition}
+    Suppose $\gamma$ is a piecewise smooth path, $f$ and $g$ are complex functions which are continuous on $\gamma$, and $c \in \mathbb{C}$.
+    \begin{enumerate}
+        \item $\displaystyle \int_\gamma (f + cg) = \int_\gamma f + c\int_\gamma g$
+        \item $\displaystyle \int_{-\gamma} f = -\int_\gamma f$ where $-\gamma(t) = \gamma(a + b - t)$
+        \item If $\gamma_1$ and $\gamma_2$ are piecweise smooth paths so that $\gamma_2$ starts where $\gamma_1$ ends, we define the path $\gamma_1 \gamma_2$ by following $\gamma_1$ to its end and then continuing on $\gamma_2$ to its end. Then $\displaystyle \int_{\gamma_1 \gamma_2} f = \int_{\gamma_1} f + \int_{\gamma_2} f$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proposition}[ML-Inequality]
+Let $M = \max\limits_{z \in \gamma([a, b])} |f(z)|$. Then
+$$\left| \int_\gamma f \right| \leq ML(\gamma).$$
+\end{proposition}
+
+\begin{example}
+Let $\gamma$ be a circle of radius $R$ centered at $w \in \mathbb{C}$ oriented counter-clockwise. Consider the integral
+$\displaystyle \int_\gamma \dfrac{dz}{z - w}$. We can parametrize $\gamma$ by $\gamma(t) = w + Re^{it}$, $0 \leq t \leq 2\pi$. Then the integral
+is equivalent to $\displaystyle \int_0^{2\pi} \dfrac{i Re^{it}}{Re^{it} + w - w} dt = \int_0^{2\pi} i dt = 2\pi i$.
+\end{example}
+
+\begin{definition}[Antiderivative]
+Let $f: G \to \mathbb{C}$ be continuous where $G \subseteq \mathbb{C}$ is open. A function $F: G \to \mathbb{C}$
+is an \emph{antiderivative} of $f$ or a \emph{primitive} of $f$ on $G$ if $F$ is holomorphic on $G$ and $F'(z) = f(z)$ for all
+$z \in G$.
+\end{definition}
+\begin{remark}
+Antiderivatives are unique up to additive constants on connected open sets $G$.
+\end{remark}
+
+\begin{theorem}[Fundamental Theorem of Calculus for Contour Integrals]
+    Let $F$ be an antiderivative of of $f$ on an open set $G \subseteq \mathbb{C}$. Let 
+    $\gamma: [a, b] \to G$ be piecewise smooth. Then 
+    $$\displaystyle \int_\gamma f = F(\gamma(b)) - F(\gamma(a)).$$
+    In particular, on $G$, contour integrals are path independent depending only on endpoints.
+\end{theorem}
+\begin{proof}
+    \begin{align*}
+        \displaystyle \int_\gamma f &= \int_a^b f(\gamma(t))\gamma(t) dt \\
+        &= \int_a^b \dfrac{d}{dt}(F(\gamma(t)))dt \\
+        &= F(\gamma(t)) \Big|_a^b \quad \text{by the Real Fundamental Theorem of Calculus}
+    \end{align*}
+\end{proof}
+\begin{corollary}
+    Let $F$ be an antiderivative for $f$ on $G$. Then
+    $$\displaystyle \int_\gamma f = 0$$
+    for every piecewise smooth cloesd contour
+    $\gamma: [a, b] \to G$.
+\end{corollary}
+\begin{proof}
+    $\gamma(a) = \gamma(b)$, so $F(\gamma(b)) - F(\gamma(a)) = 0$.
+\end{proof}
+
+\begin{example}
+    $f(z) = \dfrac{1}{z}$ has no antiderivative on $\mathbb{C} \setminus \{ 0 \}$. Recall
+    $\gamma(t) = e^{it}$ yields $\displaystyle \int_\gamma \dfrac{1}{z} = 2\pi i \neq 0$.
+\end{example}
+
+\begin{theorem}
+    Let $G \subseteq \mathbb{C}$ be open and connected and $f: G \to \mathbb{C}$ be continuous.
+    If $\displaystyle \int_\gamma f = 0$ for all piecewise smooth closed contours $\gamma: [a, b] \to G$, then $f$ has an
+    antiderivative.
+\end{theorem}
+\begin{proof}
+    Fix $z_0 \in G$. For $z \in G$, select a piecewise smooth contour $\gamma: [a, b] \to G$ with
+    $\gamma(a) = z_0$ and $\gamma(b) = z$. Define $F(z) = \displaystyle \int_\gamma f$.
+\end{proof}
+
+\begin{theorem}
+Let $G \subseteq \mathbb{C}$ be open, connected, and $f: G \to \mathbb{C}$ continuous. Then following are equivalent:
+\begin{enumerate}
+    \item $f$ has an antiderivative on $G$
+    \item $\displaystyle \int_\gamma f = 0$ for all piecewise closed contours $\gamma$ in $G$
+    \item $\displaystyle \int_\gamma f$ depends only on endpoints of $\gamma$ for all $\gamma$ as above.
+\end{enumerate}
+\end{theorem}
+
+\begin{definition}[Homotopic]
+    Suppose $\gamma_0$ and $\gamma_1$ are closed paths in a region $G \subseteq \mathbb{C}$. Then $\lambda_0$ is
+    \emph{$G$-homotopic} to $\gamma_1$, written $\gamma_0 \sim_G \gamma_1$, if there exists a continuous function
+    $H:[0, 1] \times [0, 1] \to G$, where the first $[0,1]$ is the \emph{homotopy parameter} and the second $[0,1]$
+    is the \emph{path parameter}, such that for all $(t, s) \in [0, 1] \times [0, 1]$:
+    \begin{enumerate}
+        \item $H(0,s) = \gamma_0(s)$,
+        \item $H(1,s) = \gamma_1(s)$,
+        \item $H(t,0) = H(t,1)$.
+    \end{enumerate}
+\end{definition}
+
+\begin{definition}
+    If we can find a homotopy from $\gamma_0$ to $c_{z_0}(s) = z_0$, we say $\gamma_0$ is \emph{null-homotopic}, and we write
+    $\gamma_0 \sim_G 0$.
+\end{definition}
+
+\begin{theorem}[Cauchy's Theorem]
+    Let $G \subseteq \mathbb{C}$ be a region, $f$ be holomorphic in $G$, and $\gamma_0, \gamma_1$ piecewise smooth closed contours in $G$. If
+    $\gamma_0 \sim_G \gamma_1$, then $\displaystyle \int_{\gamma_0} f = \int_{\gamma_1} f$.
+\end{theorem}
+\begin{lemma}
+    Suppose $f'$ is continuous on $G$, and homotopy $H$ from $\gamma_0$ to $\gamma_1$ has piecewise continuous second partials.
+\end{lemma}
+\begin{proof}
+Note we can break the homotopy parameter into subintervals $0 = t_0 < t_1 < \cdots < t_n = 1$ so that on
+$[t_i, t_{i+1}] \times [0, 1]$, $H$ has continuous second partials. So we can concatenate homotopies so we will further simplify
+to assume $H$ has continuous second partials on $[0, 1]$. Define $I(t) = \displaystyle \int_{\gamma_t}f$. We want to show that
+$I(t)$ is constant. Expanding, $I(t) = \displaystyle \int_0^1 f(H(t,s))\dfrac{\partial}{\partial s}H(t,s)ds$. So
+$\dfrac{d}{dt}I(t) = \displaystyle \int_0^1 \dfrac{\partial}{\partial t}\left(f(H(t,s))\dfrac{\partial H}{\partial s}(t,s)\right)ds
+= \newline \displaystyle \int_0^1 \left[\dfrac{\partial f}{\partial t}(H(t,s)) \dfrac{\partial H}{\partial t}(t,s) \dfrac{\partial H}{\partial s}(t,s)f(H(t,s))\dfrac{\partial H^2}{\partial d \partial s}(t,s)\right]ds
+= \displaystyle \int_0^1 \dfrac{\partial}{\partial s}\left(f(H(t,s)) \dfrac{\partial H}{\partial t}(t,s)\right)ds \newline = 
+f(H(t,1))\dfrac{\partial H}{\partial t}(t, 1) - f(H(t,0))\dfrac{\partial H}{\partial t}(t, 0) = 0$ because $H(t,s)$ is a closed loop for all $t$.
+Thus $I(0) = I(1)$.
+\end{proof}
+
+\begin{corollary}
+    If $G \subseteq \mathbb{C}$ is a region, $f$ holomorphic in $G$, and $\gamma \sim_G 0$, then
+    $\displaystyle \int_\gamma f = 0$.
+\end{corollary}
+
+\begin{definition}[Winding Number]
+For a piecewise smooth closed path $\gamma: [0, 1] \to \mathbb{C}$ and $\omega_0 \in \mathbb{C}$ such that
+$\gamma(s) \neq \omega_0$ for all $s$, the \emph{winding number} of $\gamma$ about $\omega_0$ is
+$$N(\gamma, \omega_0) = \dfrac{1}{2\pi i}\int_\gamma \dfrac{dz}{z - \omega_0}.$$
+\end{definition}
+
+\begin{definition}[Simply Connected]
+Let $G \subseteq \mathbb{C}$ be a region. $G$ is \emph{simply connected} if for all closed curves $\gamma:[0, 1] \to \mathbb{C}$, 
+$\gamma \sim_G 0$.
+\end{definition}
+
+\begin{proposition}
+    If $G \subseteq \mathbb{C}$ is simply connected, $f: G \to \mathbb{C}$ is holomorphic and $\gamma: [0, 1] \to G$ is any 
+    piecewise smooth closed contour, then $\displaystyle \int_\gamma f = 0$. In particular, if $f$ is entire, $\displaystyle \int_\gamma f = 0$ for any closed piecewise
+    smooth contour in $\mathbb{C}$. In these cases, $f$ has an antiderivative on $\mathbb{C}$.
+\end{proposition}
+
+Let $\gamma$ be a piecewise smooth path in $\mathbb{C}$, $f$ is holomorphic on $G$ and $\omega_0 \in G \setminus \{ \gamma(t) : t \in [0, 1] \}$, if we consider
+$\displaystyle \int_\gamma \dfrac{f(z)dz}{z-\omega_0}$, this need not vanish if $\omega_0$ is "inside" $\gamma$.
+
+\begin{theorem}[Cauchy's Integral Formula (for Circles)]
+    If $f$ is holomorphic on an set $G \subseteq \mathbb{C}$ containing $D[r, \omega_0]$, then for every $\omega \in D[r, w_0]$, 
+    $$f(\omega) = \dfrac{1}{2\pi i} \int_{C[r, \omega_0]} \dfrac{f(z)dz}{z - \omega_0}$$
+    where $C[r, \omega_0]$ is $\gamma(s) = re^{i(2\pi s)} + \omega_0$.
+\end{theorem}
+\begin{proof}
+    By Cauchy's Theorem,
+    \begin{align*}
+    \int_{C[r, \omega_0]} \dfrac{f(z)}{z-\omega} dz &= \int_{C[\varepsilon, \omega]} \dfrac{f(z)}{z - \omega}dz \\
+    &=\int_{C[\varepsilon, \omega]} \dfrac{f(z) -  f(\omega)}{z - \omega} dz + f(\omega) \int_{C[\varepsilon, \omega]} \dfrac{dz}{z - \omega}.
+    \end{align*}
+    Since $f$ is holomorphic at $\omega$, it must be continuous at $\omega$, so for all $\rho > 0$, there exists
+    $\delta > 0$ such that $|z - \omega| < \delta \implies |f(z) - f(w)| < \rho$. So by the ML-inequality,
+    \begin{align*}
+    \quad &\left| \int_{C[\varepsilon, \omega]} \dfrac{f(z) - f(\omega)}{z - \omega}dz \right| \leq \max\limits_{z \in C[\varepsilon, \omega]} \left(\left| \dfrac{f(z) - f(\omega)}{z - \omega} \right|\right) \cdot 2 \pi \varepsilon \\
+    <& \dfrac{\rho}{\varepsilon} \cdot 2 \pi \varepsilon \\
+    =& \rho 2 \pi
+    \end{align*}
+    We can freely choose $\rho \to 0$. Thus the integral is equal to $f(\omega) 2 \pi i$, yielding the result.
+\end{proof}
+
+\begin{corollary}
+    With $\omega = \omega_0$,
+    $$f(w_0) = \dfrac{1}{2\pi} \int_0^{2 \pi} f(\omega_0 + re^{i\theta}) d\theta.$$
+\end{corollary}
+
+\begin{definition}[Orientation]
+    A \emph{simple closed path} $\gamma \in \mathbb{C}$ is \emph{positively oriented}
+    if it is traversed anticlockwise. That is, the interior region is "on the left" of the curve.
+\end{definition}
+
+\begin{proposition}
+    Let $G \subseteq \mathbb{C}$ be open and $\gamma$ be a positively oriented piecewise smooth simple closed curve in $G$. Then
+    $\gamma \sim_G 0$ if and only if the interior of $\gamma$ is contained in $G$.
+\end{proposition}
+
+\begin{theorem}[Cauchy's Integral Formula]
+    Let $G \subseteq \mathbb{C}$ be open and $\gamma$ be a positively oriented piecewise smooth simple cloesd curve in $G$ such that the interior
+    of $\gamma$ is contained in $G$. Suppose $f : G \to \mathbb{C}$ is holomorphic. Then for any $\omega$ in the interior of $\gamma$,
+    $$f(\omega) = \dfrac{1}{2 \pi i} \int_\gamma \dfrac{f(z)}{z - w} dz.$$
+\end{theorem}
+
+\begin{remark}
+    In general,
+    $$f^{(n)}(\omega) = \dfrac{n!}{2\pi i} \int_\gamma \dfrac{f(z)}{(z - \omega)^{n+1}} dz.$$
+    This implies that if $G$ is simply connected, then $f$ has infinitely many derivatives if it is continuous at $G$.
+\end{remark}
+
+\begin{theorem}[Morera's Theorem]
+    Let $G \subseteq \mathbb{C}$ be open and $f: G \to \mathbb{C}$ be continuous.
+    If $\int_\gamma f = 0$ for all piecewise smooth closed contours in $G$, then
+    $f$ is holomorphic on $G$.
+\end{theorem}
+\begin{proof}
+    These conditions guarantee that $f$ has an antiderivative $F: G \to \mathbb{C}$.
+    Then $F$ is holomorphic on $G$. Applying Cauchy's Formula for Derivatives twice, we get a 
+    derivative for $f$, so $f$ is holomorphic on $G$.
+\end{proof}
+
+\begin{corollary}
+    If $G \subseteq \mathbb{C}$ is simply connected, $f: G \to \mathbb{C}$ is continuous, then $f$ is holomorphic on $G$.
+    Further, if $\gamma_1$ and $\gamma_2$ are contours in $G$ with the same endpoints,
+    then $\displaystyle \int_{\gamma_1} f = \int_{\gamma_2} f$.
+\end{corollary}
+
+\begin{proposition}[Cauchy's Estimate]
+    If $f$ is holomorphic in $G$ where $G \subseteq \mathbb{C}$ is open containing
+    $D[\omega_0, R]$, and $|f(z)| \leq M$ for all $z \in C[\omega_0, R]$,  then
+    $$|f^{(n)}(\omega_0)| \leq \dfrac{n!M}{R^n}.$$
+\end{proposition}
+\begin{proof}
+    \begin{align*}
+        |f^{(n)}(\omega_0)| &= \left| \dfrac{n!}{2\pi i} \int_{C[\omega_0, R]} \dfrac{f(z)}{(z - \omega_0)^{n+1}}dz \right| \\
+        &\leq \dfrac{n!}{2\pi}\dfrac{M}{R^{n+1}} 2\pi R \\
+        &= \dfrac{n!M}{R^n}
+    \end{align*}
+\end{proof}
+\begin{theorem}[Liouville's Theorem]
+    If $f: \mathbb{C} \to \mathbb{C}$ is entire and bounded, then $f$ is constant.
+\end{theorem}
+\begin{proof}
+    $f$ being bounded implies there exists $M > 0$ such that $|f(z)| \leq M$ for all $z \in \mathbb{C}$,
+    For any $\omega_0$, $R > 0$, we have $|f'(\omega_0)| \leq \dfrac{M}{R} \to 0$ as $R \to 0$.
+    So $f'(\omega_0) = 0$, implying that $f$ is constant.
+\end{proof}
+
+\begin{theorem}
+    Every non-constant polynomial with complex coefficients has at least one complex root.
+\end{theorem}
+\begin{proof}
+    Let $p(z)$ be a non-constant polynomial with complex coefficients.
+    Suppose $p$ has no roots in $\mathbb{C}$. Then $f = \dfrac{1}{p(z)}$ is entire.
+    As $|z| \to \infty$, $|f(z)| \to 0$, so $f$ is bounded. But then by Liouville's Theorem,
+    this implies that $f$ is constant, which is a contradiction. Thus there exists a root
+    $z_0 \in \mathbb{C}$ such that $p(z_0) = 0$. 
+\end{proof}
+\begin{remark}
+    By dividing $p(x)$ by $(z - z_0)$, this implies that all $\deg p$ roots of $p$ are contained within $\mathbb{C}$.
+\end{remark}
+
+\section{Harmonic Functions}
+\begin{definition}[Harmonic Function]
+    Let $G \subseteq \mathbb{C}$ be a region. A function $u: G \to \mathbb{R}$ is \emph{harmonic} in $G$ if it has
+    continuous second partials in $G$ and satisfies the \emph{Laplace equation}
+    $$u_{xx} + u_{yy} = 0.$$
+\end{definition}
+
+
+
+\begin{proposition}
+    Suppose $f = u + iv$ is holomorphic in the region $G$. Then $u$ and $v$ are harmonic in $G$.
+\end{proposition}
+\begin{proof}
+    Suppose $f = u + iv$ is holomorphic in a region $G$. Then $u$ and $v$ have continuous second partials in $G$. Further,
+    by the Cauchy--Riemann equations, $u_x = v_y$ and $u_y = -v_x$ in $G$. Then taking second partials,
+    $u_{xx} = v_{yx}$ and $u_{yy} = -v{xy}$. Since $v$ has continuous second partials, we can apply Clairaut's Theorem to get
+    $u_{xx} = v_{yx} = v_{xy} = -u_{yy}$. So $u_{xx} + u_{yy} = 0$, so $u$ is harmonic. Similarly, $v_{xx} = -u_{yx}
+    = u_{xy} = -v_{yy}$, so $v_{xx} + v_{yy} = 0$, so $v$ is harmonic.
+\end{proof}
+
+\begin{theorem}
+    Suppose $u$ is harmonic on a simply connected region $G$. Then there exists a harmonic function $v$ in $G$
+    such that $f = u + iv$ is holomorphic in $G$. The function $v$ is called a \emph{harmonic conjugate} of $u$.
+\end{theorem}
+\begin{proof}
+    Let $g = u_x - iu_y$. Since $u$ is harmonic, $\mathrm{Re}(g) = u_x$ and $\mathrm{Im}(g) = -u_y$ have continuous
+    partials. Moreover, since $u$ is harmonic, $\mathrm{Re} (g)$ and $\mathrm{Im}(g)$ satisfy the Cauchy--Riemann equations:
+    $(\mathrm{Re}(g))_x = u_{xx} = -u_{yy} = (\mathrm{Im}(g))_y$ and $(\mathrm{Re}(g))_y = u_{xy} = u_{yx} = -(\mathrm{Im}(g))_x$.
+    Then $g$ is holomorphic on $G$. Since $G$ is simply connected, $g$ has an antiderivative
+    $h$ of $g$ on $G$. Write $h = a + ib$. Since $g$ was holomorphic, $h$ is holomorphic, and so we have
+    $g = h' = a_x + ib_x = a_x - ia_y$. But the real part of $g$ is $u_x$, so $a_x = u_x$ and thus $u(x, y) = a(x, y) + c(y)$ for some function
+    $c$. On the other hand, the imaginary part of $g$ is $-u_y$, so $-u_y = -a_y$ and so $u(x, y) = a(x, y) + d(x)$.
+    So $c(y) = d(x)$, implying that $c$ and $d$ are constant functions. But then $f(z) := h(z) + C$ is a function holomoprhic in $G$
+    whose real part is $u$. So $v := \mathrm{Im}(f)$ is a harmonic conjugate for $u$.
+\end{proof}
+
+\begin{theorem}
+    Suppose $u$ is harmonic on $\mathbb{C}$. Then
+    $$v(x, y) := \int_0^y u_x(x, t)dt - \int_0^x u_y(t, 0)dt$$
+    is a harmonic conjugate for $u$.
+\end{theorem}
+\begin{corollary}
+    If $u: G \to \mathbb{R}$ is harmonic, then $u$ is infinitely differentiable on $G$.
+\end{corollary}
+\begin{proof}
+    Suppose $u$ is harmonic on $G$ and $z_0 \in G$. Let $r > 0$ such that $D[z_0, r] \subseteq G$. 
+    Since $D[z_0, r]$ is simply connected, there exists a holomorphic function $f$ in $D[z_0, r]$ such that $\mathrm{Re}(f) = u$ on
+    $D[z_0, r]$. But then $f$ is infinitely differentiable on $D[z_0, r]$, so $u$ must also be infinitely differentiable
+    on $D[z_0, r]$.
+\end{proof}
+
+\begin{proposition}
+    Suppose $u$ is harmonic in the region $G$ and $\overline{D}[w, r] \subset G$. Then
+    $$u(w) = \dfrac{1}{2\pi} \int_0^{2\pi} u(w + re^{i\theta}) d\theta.$$
+\end{proposition}
+
+\begin{definition}[Weak Relative Maximum and Minimum]
+    Let $G \subset \mathbb{C}$ be a region. The function $u: G \to \mathbb{R}$ has a \emph{strong relative maximum}
+    at $w \in G$ if there exists a disk $D[w, r] \subseteq G$ such that $u(z) \leq u(w)$ for all $z \in \overline{D}[w, r]$ and
+    $u(z_0) < u(w)$ for some $z_0 \in \overline{D}[w, r]$. The definition of a \emph{strong relative minimum} is analogous.
+\end{definition}
+
+\begin{theorem}
+    If $u$ is harmonic in the region $G$, then it does not have a strong relative maximum or minimum in $G$.
+\end{theorem}
+\begin{proof}
+    Assume for contradiction that $w$ is a strong relative maximum. Then there is a disk in $G$ centered at $w$ containing a point
+    $z_0$ with $u(z_0) < u(w)$. Let $r := |x_0 - w|$. Suppose $z_0 = w + re^{it_0}$ for some $0 \leq t_0 < 2\pi$. Since
+    $u(z_0) < u(w)$ and $u$ is continuous, there is a whole interval of paramters $[t_0, t_1] \subseteq [0, 2\pi]$
+    such that $u(w + re^{it}) < u(w)$ for $t_0 \leq t \leq t_1$. Then
+    \begin{align*}
+        u(w) &= \dfrac{1}{2\pi} \displaystyle \int_0^{2\pi} u(w + re^{it}) dt \\
+        &= \dfrac{1}{2\pi} \left( \int_0^{t_0} u(w + re^{it})dt + \int_{t_0}^{t_1} u(w + re^{it}) dt + \int_{t_1}^{2\pi}u(w + re^{it}) dt \right).
+    \end{align*}
+    All the integrands can be bounded by $u(w)$; in particular, for the middle integral we get a strict inequality. Then
+    $$u(w) < \dfrac{1}{2\pi} \left( \displaystyle \int_0^{t_0} u(w) dt + \int_{t_0}^{t_1} u(w) dt + \int_{t_1}^{2\pi} u(w)dt \right) = u(w),$$
+    a contradiction. The case of a strong relative minimum is analogous.
+\end{proof}
+\begin{corollary}
+    If $f$ is holomorphic and nonzero in the region $G$, then $|f|$ does not have a strong relative maximum or minimum in $G$.
+\end{corollary}
+\begin{proof}
+    It can be shown that the function $\ln |f(z)|$ is harmonic on $G$, and so, by the above, does not have a strong relative maximum or 
+    minimum in $G$. But then, neither does $|f(x)|$ because $\ln$ is monotonic.
+\end{proof}
+
+\begin{remark}
+    Many PDEs are of the form $\Delta u = 0$ on $G$ with boundary condition $u \big|_{\partial G} = f$.
+    A corollary to the above is if $G \subseteq \mathbb{C}$ is a bounded region,
+    $u, v : \overline{G} \to \mathbb{R}$ are harmonic on $G$ and continuous on $\overline{G}$, and
+    $u \big|_{\partial G} = v \big|_{\partial G}$ then $u = v$ on $G$. Equivalently, the Dirichlet problem has unique solutions.
+    To see this, let $w = u - v$. Then $w \big|_{\partial G} = 0$. Since $\overline{G}$ is closed
+    and bounded, $|w|$ attains its max on $\overline{G}$. Two options are premitted by the maximum principle. If $|w|$ is constant on $\overline{G}$, then
+    $|w| = 0$. If $|w|$ attains its maximum or minimum, then $\partial G = 0$, which means $u = v$ on $\overline{G}$.
+\end{remark}
+
+\begin{corollary}
+    Let $G$ be bounded, $u, v: \overline{G} \to \mathbb{R}$ harmonic on $G$ and continuous on $\overline{G}$.
+    If $U \leq v$ on $\partial G$, then $u \leq v$ on $G$.
+\end{corollary}
+
+\begin{corollary}
+    If $f: G \to \mathbb{R}$ is holomorphic and $|f| \cong 0$ on $\partial G$, then
+    $f = 0$ on $G$.
+\end{corollary}
+
+\section{Laurent Series}
+\begin{definition}[Power Series]
+    A \emph{power series} centered at $z_0$ is a series of the form
+    $$\displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k$$ 
+    where $c_0, c_1, \dots, \in \mathbb{C}$.
+\end{definition}
+
+\begin{proposition}
+    $\displaystyle \sum\limits_{k \geq 0} z^k = \dfrac{1}{1 - z}$ if and only if $|z| < 1$.
+\end{proposition}
+
+\begin{theorem}
+    Given a power series $\displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k$, there exists a real number $R \geq 0$
+    or $R = \infty$ such that
+    \begin{enumerate}[label=(\alph*)]
+        \item $\displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k$ converges absolutely for $|z - z_0| < R$;
+        \item $\displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k$ converges absolutely and uniformly for $|z - z_0| \leq r$, for any $r < R$;
+        \item $\displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k$ diverges for $|z - z_0| > R$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{definition}[Radius of Convergence]
+    The number $R$ in the above theorem is called the \emph{radius of convergence} of the power serise. The open disk
+    $D[z_0, R]$ in which the power series converges absolutely is the \emph{region of convergence}. If $R = \infty$, this region is
+    $\mathbb{C}$.
+\end{definition}
+
+\begin{corollary}
+    If $\lim\limits_{k \to \infty} \sqrt[k]{|c_k|}$ exists then the radius of convergence of
+    $\displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k$ is equal to
+    $$R = \begin{cases} \infty & \lim\limits_{k \to \infty} \sqrt[k]{|c_k|} = 0 \\ \dfrac{1}{\lim\limits_{k \to \infty} \sqrt[k]{|c_k|}} & \text{otherwise.} \end{cases}$$
+\end{corollary}
+\begin{corollary}
+    If $\lim\limits_{k \to \infty} \left| \dfrac{c_{k+1}}{c_k} \right|$ exists, then the radius of convergence of
+    $\displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k$ is equal to
+    $$R = \begin{cases} \infty & \lim\limits_{k \to \infty} \left| \dfrac{c_{k+1}}{c_k} \right| = 0 \\ \dfrac{1}{\lim\limits_{k \to \infty} \left| \dfrac{c_{k+1}}{c_k} \right|} & \text{otherwise.} \end{cases}$$
+\end{corollary}
+
+\begin{corollary}
+    Suppose the power series $\displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k$ has a radius of convergence $R > 0$.
+    Then the series represents a function that is continuous on $D[z_0, R]$.
+\end{corollary}
+\begin{proof}
+    Given any point $w \in D[z_0, R]$, we can find $r < R$ such that $w \in D[z_0, r]$. Then $\displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k$
+    converges uniformly on $D[z_0, r]$, and so the power series is continuous in $D[z_0, r]$, and so particularly at $w$.
+\end{proof}
+
+\begin{corollary}
+    Suppose the power series $\displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k$ has a radius of convergence $R > 0$ and 
+    $\gamma$ is a piecewise smooth path in $D[z_0, R]$. Then
+    $$\displaystyle \int_\gamma \displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k dz = \sum\limits_{k \geq 0} c_k \int_\gamma (z - z_0)^k dz.$$
+    In particular, if $\gamma$ is closed, then $\displaystyle \int_\gamma \displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k dz = 0$.
+\end{corollary}
+
+\begin{theorem}
+    Suppose $f(x) = \displaystyle \sum\limits_{k = 0}^\infty c_k(z - z_0)^k$ has radius of convergence
+    $R > 0$. Then $f$ is holomorphic on $D[z_0, R]$.
+\end{theorem}
+\begin{proof}
+    We already have that $f$ is continuous on $D[z_0, R]$. Given any closed piecewise smooth path
+    $\gamma$ in $D[z_0, R]$, we haver $\int_\gamma f = 0$. Then we can apply Morera's Theorem to conclude
+    that $f$ is holomorphic on $D[z_0, R]$.
+\end{proof}
+
+\begin{theorem}
+    Suppose $f(z) = \displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k$ has radius of convergence $R > 0$. Then
+    $$f'(z) = \displaystyle \sum\limits_{k \geq 1} kc_k(z - z_0)^{k - 1}$$
+    for any $z \in D[z_0, R]$, and the radius of convergence of this power series is also $R$.
+\end{theorem}
+
+\begin{theorem}
+    Suppose $f(z) = \displaystyle \sum\limits_{k = 0}^\infty c_k(z - z_0)^k$ has a positive radius of convergence.
+    Then $c_k = \dfrac{f^{(k)}(z_0)}{k!}$.
+\end{theorem}
+
+\begin{proposition}
+    If $\displaystyle \sum\limits_{k = 0}^\infty c_k(z - z_0)^k$ and $\displaystyle \sum\limits_{k = 0}^\infty d_k(z -z_0)^k$ are two poser
+    series that both converge to the same function on an open disk centered at $z_0$, then $c_k = d_k$ for all $k \geq 0$.
+\end{proposition}
+
+\begin{theorem}\label{thm:psr}
+    Suppose $f$ is a function holomorphic on $D[z_0, R]$. Then $f$ can be represented as a power series centered
+    at $z_0$, with a radius of convergence greater than or equal to $R$:
+    $$f(z) = \displaystyle \sum\limits_{k = 0}^\infty c_k(z - z_0)^k \quad \text{with} \quad c_k = \dfrac{1}{2\pi i} \int_\gamma \dfrac{f(w)}{(w - z_0)^{k+1}}dw$$
+    where $\gamma$ is any positively oriented simple closed piecewise smooth path in $D[z_0, R]$ for which $z_0$ is inside $\gamma$.
+\end{theorem}
+
+\begin{definition}[Distance]
+    For a region $G \subseteq \mathbb{C}$ and a point $z_0 \in G$, we define the \emph{distance}
+    of $z_0$ to $\partial G$ as $\inf \{ |z - z_0| : z \in \partial G \}$. If the set is empty,
+    we define the distance of $z_0$ to $\partial G$ as $\infty$.
+\end{definition}
+
+\begin{proposition}
+    If $f: G \to \mathbb{C}$ is holomorphic and $z_0 \in G$, then $f$ can be expanded into a power series
+    centered at $z_0$ whose radius of convergence is at  least the distance of $z_0$ to $\partial G$.
+\end{proposition}
+
+\begin{definition}[Analytic]
+    Let $f: G \to \mathbb{C}$ and $z_0 \in G$. If there exist $R > 0$ and 
+    $c_0, c_1, \dots \in \mathbb{C}$ such that the power series $\displaystyle \sum\limits_{k = 0}^\infty c_k(z - z_0)^k$ converges
+    in $D[z_0, R]$ and agrees with $f(z)$ in $D[z_0, R]$, then $f$ is \emph{analytic} at $z_0$. We call $f$ \emph{analytic in $G$} if $f$ is
+    analytic at each point in $G$.
+\end{definition}
+
+\begin{theorem}
+    For any region $G$, the class of all analytic functions on $G$ coincides with the class of all holomorphic functions in $G$.
+\end{theorem}
+
+\begin{theorem}[Classification of Zeros]
+    Let $f: G \to \mathbb{C}$ be a holomorphic function and suppose $f$ has a zero at $a \in G$. Then either
+    \begin{enumerate}[label=(\alph*)]
+        \item $f$ is identically zero on some open disk $D$ centered at $a$
+        \item there exist a positive integer $m$ and a holomorphic function $g: G \to \mathbb{C}$ such that $g(a) \neq 0$ and $f(z) = (z - a)^mg(z)$ for all $z \in G$. In this case, the zero $a$ is isolated: there is a disk $D[a, r]$ which contains no other zero of $f$.
+    \end{enumerate}
+    The integer $m$ in the second case is uniqueley determined by $f$ and $a$ and is called the \emph{multiplicity} of the zero at $a$.
+\end{theorem}
+\begin{proof}
+    By Theorem \ref{thm:psr}, there exists $R > 0$ such that we can expand $f(z) = \displaystyle \sum\limits_{k = 0}^\infty c_k(z - a)^k$ for
+    $z \in D[a, R]$ and $c_0 = f(a) = 0$. There are now exactly two possibilities: either $c_k = 0$ for all $k \geq 0$, or there is some positive integer
+    $m$ so that $c_k = 0$ for all $k < m$, but $c_m \neq 0$. The first case gives $f(z) = 0$ for all $z \in D[a, R]$. So now consider the second case.
+    We note that for all $z \in D[a, R]$, $f(z) = c_m(z - a)^m + c_{m+1}(z - a)^{m+1} + \cdots = (z - a)^m (c_m + c_{m+1}(z - a) + \cdots) = (z - a)^m \displaystyle \sum\limits_{k = 0}^\infty c_{k + m}(z - a)^k$.
+    Thus we can define a function $g: G \to \mathbb{C}$ through $g(z) := \begin{cases} \displaystyle \sum\limits_{k \geq 0} c_{k + m}(z - a)^k & z \in D[a, R] \\ \dfrac{f(z)}{(z - a)^m} & z \in G \setminus \{ a \} \end{cases}$.
+    The two definitions of $g$ give the same value when $z \in D[a, R] \setminus \{ a \}$. The function $g$ is holomorphic in $D[a, R]$ by the
+    first definition, and holomorphic in $G \setminus \{ a \}$ by the second definition. Note that $g(a) = c_m \neq 0$, and by construction,
+    $f(z) = (z - a)^m g(z)$ for all $z \in G$. Since $g(a) \neq 0$, there is, by continuity, $r > 0$ so that $g(z) \neq 0$ for all $z \in D[a, r]$, so
+    $D[a, r]$ contains no other zero of $f$. The integer $m$ is unique since it is defined in terms of the power series expansion of $f$ 
+    at $a$, which is unique.
+\end{proof}
+
+\begin{theorem}
+    Suppose $G$ is a region, $f: G \to \mathbb{C}$ is holomorphic, and $f(a_n) = 0$ where $(a_n)$ is a sequence of distinct numbers that converges in $G$.
+    Then $f$ is identically zero on $G$.
+\end{theorem}
+\begin{corollary}
+    Suppose $f$ and $g$ are holomorphic in a region $G$ and $f(a_k) = g(a_k)$ at a sequence that converges to $w \in G$ with $a_k \neq w$ for all $k$. Then
+    $f(z) = g(z)$ for all $z \in G$.
+\end{corollary}
+\begin{proof}
+    Consider the following two subsets of $G$:
+    $$X := \{ a \in G : \exists r > 0 \; \forall z \in D[a, r] \;\; f(z) = 0 \},$$
+    $$Y := \{ a \in G : \exists r > 0 \; \forall z \in D[a, r] \setminus \{ a \} \;\; f(z) \neq 0 \}.$$
+    If $f(a) \neq 0$, then, by continuity of $f$, there exists a disk centered at $a$ in which $f$ is nonzero, and so $a \in Y$.
+    If $f(a) = 0$, then either $a \in X$ or $a$ is an isolated zero of $f$, so $a \in Y$. We have thus proved that $G$ is the
+    disjoint union of $X$ and $Y$. Then $X$ and $Y$ are both open, and since $G$ is a region, either $X$ or $Y$ has to be empty.
+    The condition of the previous theorem implies that $\lim\limits_{n \to \infty} a_n$ is not in $Y$, and thus it has to be in $X$.
+    Thus $G = X$, and the statement follows.
+\end{proof}
+
+\begin{theorem}[Maximum-Modulus Theorem]
+    Suppose $f$ is holomorphic and nonconstant in a region $G$. Then $|f|$ does not attain a weak relative maximum in $G$.
+\end{theorem}
+\begin{proof}
+    Suppose $\omega \in \mathbb{C}$ is a weak relative maximum for $|f|$. WLOG, suppose $f(\omega) \neq 0$.
+    Then $\text{Re}\left(\dfrac{f(z)}{f(\omega)}\right) \leq \left| \dfrac{f(z)}{f(\omega)} \right| \leq 1 = \text{Re}\left(\dfrac{f(\omega)}{f(\omega)}\right)$.
+    Then $\text{Re}\left(\dfrac{f(z)}{f(\omega)}\right)$ has a weak relative maximum at $\omega$. 
+    Since $\dfrac{f(z)}{f(\omega)}$ is holomorphic and nonconstant, then
+    $\text{Re}\left(\dfrac{f(z)}{f(\omega)}\right)$ is holomorphic and non-constant, which means it cannot have a weak relative maximum, contradiction.
+\end{proof}
+\begin{corollary}
+    Suppose $f$ is holomorphic in a bounded region $G$ and continuous on its closure. Then
+    $$\sup\limits_{z \in G} |f(z)| = \max\limits_{z \in \partial G} |f(z)|.$$
+\end{corollary}
+\begin{proof}
+    This is trivial if $f$ is constant, so we assume $f$ is non-constant. By the Extreme Value Theorem, there exists a point
+    $z_0 \in \overline{G}$ such that $\max\limits_{z \in \overline{G}} |f(z)| = |f(z_0)|$. Clearly
+    $\sup\limits_{z \in G} |f(z)| \leq \max\limits_{z \in \overline{G}} |f(z)|$, and this is easily seen to be an equality
+    using continuity at $z_0$, since there are points of $G$ arbitrarily close to $z_0$. Then the maximum-modulus theorem
+    implies that $z_0 \notin G$, so $z_0$ must be in $\partial G$.
+\end{proof}
+\begin{corollary}[Minimum-Modulus Theorem]
+    Suppose $f$ is holomorphic and nonconstant in a region $G$. Then $|f|$ does not attain a weak relative minimum at a point $a \in G$ unless
+    $f(a) = 0$.
+\end{corollary}
+\begin{corollary}
+    If $u$ is harmonic and nonconstant in a region $G$, then it does not have a weak relative maximum or minimum in $G$.
+\end{corollary}
+\begin{proof}
+    Suppose there exist $a \in G$ and $R > 0$ such that $|f(z)| \geq |f(z)|$ for all $z \in D[z, R]$. If $f(a) = 0$, then $f(z) = 0$ for all $z \in D[a, R]$,
+    so $f$ is identically zero on $G$ since we have a sequence of distinct zeros of $f$ that converge to $a$.
+    Now assume $f(a) \neq 0$, which allows us to define the holomorphic function $g: G \to \mathbb{C}$ by $g(z) := \dfrac{f(z)}{f(a)}$. This function satisfies
+    $|g(z)| \leq |g(a)| = 1$ for all $z \in D[a, R]$, and since $g(a) = 1$, we can find $r \leq R$ such that 
+    $\mathrm{Re}(g(z)) > 0$ for $z \in D[a, r]$ by continuity of $g$. This allows us to define the holomorphic function
+    $h: D[a, r] \to \mathbb{C}$ by $h(z) := \mathrm{Log}(g(z))$, which satisfies $h(a) = \mathrm{Log}(g(a)) = \mathrm{Log}(1) = 0$
+    and $\mathrm{Re}(h(z)) = \mathrm{Re}(\mathrm{Log}(g(z))) = \ln |g(z)| \leq \ln 1 = 0$. Then $h$ must be identically
+    zero on $D[a, r]$. Hence $g(z) = \exp(h(z))$ must be equal to $\exp(0) = 1$ for all $z \in D[a, r]$, and so $f(z) = f(a)g(z)$ must have the
+    constant value $f(a)$ for all $z \in D[a, r]$. Then $f$ must be constant on $G$.
+\end{proof}
+
+\begin{definition}[Double Series]
+    A \emph{double series} has the form
+    $$\displaystyle \sum\limits_{k \in \mathbb{Z}} a_k := \displaystyle \sum\limits_{k \geq 0} a_k + \displaystyle \sum\limits_{k \geq 1} a_{-k}.$$
+\end{definition}
+
+\begin{definition}[Laurent Series]
+    A \emph{Laurent series} centered at $z_0$ is a double series of the form
+    $$\displaystyle \sum\limits_{k \in \mathbb{Z}} c_k(z - z_0)^k.$$
+\end{definition}
+
+By definition,
+$$\displaystyle \sum\limits_{k \in \mathbb{Z}} c_k(z - z_0)^k = \displaystyle \sum\limits_{k \geq 0} c_k(z - z_0)^k + \displaystyle \sum\limits_{k \geq 1} c_{-k}(z - z_0)^{-k}.$$
+The first series on the RHS is a power series with some radius of convegence $R_2$, and thus converges
+in $\{ z \in \mathbb{C} : |z - z_0| < R_2 \}$, and the convergence is uniform in $\{ z \in \mathbb{C} : |z - z_0| \leq r \}$ for any
+fixed $r_2 < R_2$. It can be shown that the second series converges for $\dfrac{1}{|z - z_0|} < \dfrac{1}{R_1}$ for some
+$R_1$, and that convergence is uniform in $\{ z \in \mathbb{C} : |z - z_0| \geq r_1 \}$ for any fixed $r_1 > R_1$. Thus the Laurent
+series converges in the annulus $\{ z \in \mathbb{C} : R_1 < |z - z_0| < R_2 \}$, and the convergence is uniform in $\{ z \in \mathbb{C} : r_1 \leq |z - z_0| \leq r_2 \}$ for any fixed $r_1 > R_1$ and $r_2 < R_2$.
+
+\begin{theorem}
+    Suppose $f$ is a function that is holomorphic in $A := \{ z \in \mathbb{C} : R_1 < |z - z_0| < R_2 \}$. Then
+    $f$ can be represented in $A$ as a Laurent series centered at $z_0$, 
+    $$f(z) = \displaystyle \sum\limits_{k \in \mathbb{Z}} c_k(z - z_0)^k$$
+    with
+    $$c_k = \dfrac{1}{2\pi i} \int_{C[z_0, r]} \dfrac{f(w)}{(w - z_0)^{k+1}} dw,$$
+    where $R_1 < r < R_2$.
+    By Cauchy's Theorem, we can replace the circle $C[z_0, r]$ in the formula for the Laurent coefficients by any path
+    $\gamma \sim_A C[z_0, r]$.
+\end{theorem}
+\begin{corollary}
+    If $\displaystyle \sum\limits_{k \in \mathbb{Z}} c_k(z - z_0)^k$ and $\displaystyle \sum\limits_{k \in \mathbb{Z}} d_k(z - z_0)^k$ are two
+    Laurent series that both converge, for $R_1 < |z - z_0| < R_2$, to the same function, then $c_k = d_k$ for all $k \in \mathbb{Z}$.
+\end{corollary}
+\begin{corollary}
+    If $G$ is a region, $z_0 \in G$, and $f$ is holomorphic in $G \setminus \{ z_0 \}$, then $f$ can be expanded into a Laurent series
+    centered at $z_0$ that converges for $0 \leq |z - z_0| < R$ where $R$ is at least the distance of $z_0$ to $\partial G$.
+\end{corollary}
+
+\begin{corollary}
+    Suppose $f$ is a function that is holomorphic in $A = \{ z \in \mathbb{C} : R_1 < |z - z_0| < R_2 \}$, with Laurent series $f(z) = \displaystyle \sum\limits_{k \in \mathbb{Z}} c_k(z - z_0)^k$. If
+    $\gamma$ is any simple closed piecewise smooth path in $A$ such that $z_0$ is inside $\gamma$, then
+    $$\int_\gamma f(z) dz = 2 \pi i c_{-1}.$$
+\end{corollary}
+
+\begin{definition}[Isolated Singularities]
+    If $f$ is holomorphic in the punctured disk $\check{D}[z_0, R]$ for some $R > 0$ but not at 
+    $z = z_0$, then $z_0$ is an \emph{isolated singularity} of $f$. The singularity $z_0$ is called
+    \begin{enumerate}[label=(\alph*)]
+        \item \emph{removable} if there exists a function $g$ holomorphic in $D[z_0, R]$ such that $f = g$ in $\check{D}[z_0, R]$,
+        \item a \emph{pole} if $\lim\limits_{z \to z_0} |f(z)| = \infty$,
+        \item \emph{essential} if it is neither removable nor a pole.
+    \end{enumerate}
+\end{definition}
+
+\begin{proposition}
+    Suppose $z_0$ is an isolated singularity of $f$. Then $z_0$ is removable if and only if
+    $\lim\limits_{z \to z_0} (z - z_0)f(z) = 0$ and $z_0$ is a pole if and only if it is not removable and
+    $\lim\limits_{z \to z_0} (z - z_0)^{n+1}f(z) = 0$ for some positive integer $n$.
+\end{proposition}
+
+\begin{corollary}
+    Suppose $f$ is holomorphic in $\check{D}[z_0, R]$. Then $f$ has a pole at $z_0$ if and only if there exist a positive 
+    integer $m$ and a holomorphic function $g: D[z_0, R] \to \mathbb{C}$ such that $g(z_0) \neq 0$ and 
+    $f(z) = \dfrac{g(z)}{(z - z_0)^m}$ for all $z \in \check{D}[z_0, R]$. If $z_0$ is a pole, then $m$ is unique. The integer
+    $m$ is called the \emph{order} of the pole $z_0$.
+\end{corollary}
+
+\begin{theorem}[Casorati--Weierstrass Theorem]
+    If $z_0$ is an essential singularity of $f$ and $r$ is any positive real number, thenn every $w \in \mathbb{C}$ is arbitrarily close to
+    a point in $f(D[z_0, r])$. That is, for any $w \in \mathbb{C}$ and any $\varepsilon > 0$, there exists $z \in \check{D}[z_0, r]$ such that
+    $|w - f(z)| < \varepsilon$.
+\end{theorem}
+
+\begin{remark}
+    Equivalently, the image of any punctured disk centered at an essential singularity is dense in $\mathbb{C}$.
+\end{remark}
+
+\begin{proposition}
+    Suppose $z_0$ is an isolated singularity of $f$ with Laurent series $f(z) = \displaystyle \sum\limits_{k \in \mathbb{Z}} c_k(z - z_0)^k$ valid
+    in some punctured disk centered at $z_0$. Then
+    \begin{enumerate}[label=(\alph*)]
+        \item $z_0$ is removable if and only if there are no negative exponents;
+        \item $z_0$ is a pole if and only if there are finitely many negative exponents, and the order of the pole is the largest $k$ such that $c_{-k} \neq 0$;
+        \item $z_0$ is essential if and only if there are infinitely many negative exponents.
+    \end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Picard's Great Theorem]
+    If $z_0$ is an essential singularity of $f$, then for any $r > 0$ with $f$ holomorphic on the punctuerd
+    disk $\check{D}[z_0, r]$, for every $w \in \mathbb{C}$ except at most one point, there are infinitely many
+    $z \in \check{D}[z_0, r]$ such that $f(z) = w$.
+\end{theorem}
+
+\begin{definition}[Residue]
+    Suppose $z_0$ is an isolated singularity of $f$ with Laurent series $\displaystyle \sum\limits_{k \in \mathbb{Z}} c_k (z - z_0)^k$. Then $c_{-1}$ is the \emph{residue} of $f$ at $z_0$,
+    denoted by $\mathrm{Res}(f, z_0)$.
+\end{definition}
+
+\begin{theorem}[Residue Theorem]
+    Suppose $f$ is holomorphic in the region $G$, except for isolated singularities, and $\gamma$ is a positively oriented, simple, closed, piecewise smooth path that avoids the 
+    singularities of $f$ and is null-homotopic in $G$. Then there are only finitely many singularities inside $\gamma$, and
+    $$\displaystyle \int_\gamma f = 2\pi i \displaystyle \sum\limits_k \mathrm{Res}(f, z_k)$$ 
+    where the sum is taken over all singularities $z_k$ inside $\gamma$.
+\end{theorem}
+
+\begin{proposition}
+    If $z_0$ is a removable singularity of $f$, then $\mathrm{Res}(f, z_0) = 0$. If $z_0$ is a pole of $f$ of order $n$, then
+    $\mathrm{Res}(f, z_0) = \dfrac{1}{(n-1)!} \lim\limits_{z \to z_0} \dfrac{d^{n-1}}{dz^{n-1}} \left( (z - z_0)^n f(z) \right)$.
+\end{proposition}
+
+\begin{proposition}
+    Suppose $f$ and $g$ are holomorphic at $z_0$, which is a simple zero of $g$. Then
+    $\mathrm{Res}\left( \dfrac{f}{g}, z_0 \right) = \dfrac{f(z_0)}{g'(z_0)}$.
+\end{proposition}

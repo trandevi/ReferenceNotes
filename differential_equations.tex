@@ -1,0 +1,838 @@
+\chapter{Ordinary Differential Equations}
+\section{Linear First Order Equations}
+\begin{definition}[Differential Equation]
+A \emph{differential equation} is an equation that relates a function with its derivatives.
+\end{definition}
+\begin{definition}[Order of a Differential Equation]
+The \emph{order} of a differential equation is the highest order derivative that appears in the equation.
+\end{definition}
+\begin{definition}[Ordinary Differential Equation]
+An \emph{ordinary differential equation} (ODE) is a differential equation involving an unknown function of one variable.
+\end{definition}
+
+A function $y(t)$ solves an ODE on an interval $a<x<b$ if the function satisfies the differential equation for all $x$ in the interval.
+
+\begin{definition}[Explicit solution]
+An \emph{explicit solution} of an ODE is a funcion that expresses the solution as a function of the dependent variable
+\end{definition}
+\begin{definition}[Implicit solution]
+An \emph{implicit solution} of an ODE is any relation involving the dependent and independent variables that defines the solution implicitly.
+\end{definition}
+
+\begin{definition}[Direction Field]
+The \emph{direction field} for the first order ODE $y'=F(x,y)$ consists of line segments with slope $F(x,y)$ drawn at each point $(x,y)$ in the $xy$-plane.
+\end{definition}
+\begin{definition}[Solution Curve]
+A \emph{solution curve} for the first order ODE $y'=F(x,y)$ is a curve given by a function that is a solution to the ODE.
+\end{definition}
+\begin{definition}[Integral Curve]
+An \emph{integral curve} for the first order ODE $y'=F(x,y)$ is a curve whose tangent at $(x,y)$ is given by $F(x,y)$.
+\end{definition}
+
+\begin{figure}[H]
+\centering
+
+\begin{tikzpicture}[scale=0.8]
+
+% Axes
+\draw[->] (-4.5,0) -- (4.5,0) node[right] {$x$};
+\draw[->] (0,-4.5) -- (0,4.5) node[above] {$y$};
+
+% Direction field for y' = -x/y
+\foreach \x in {-4,-3.5,...,4} {
+  \foreach \y in {-4,-3.5,...,-0.5} {
+    \pgfmathsetmacro{\m}{-\x/\y}
+    \pgfmathsetmacro{\dx}{0.20/sqrt(1+\m*\m)}
+    \pgfmathsetmacro{\dy}{\m*\dx}
+    \draw[blue] (\x-\dx,\y-\dy) -- (\x+\dx,\y+\dy);
+  }
+  \foreach \y in {0.5,1,...,4} {
+    \pgfmathsetmacro{\m}{-\x/\y}
+    \pgfmathsetmacro{\dx}{0.20/sqrt(1+\m*\m)}
+    \pgfmathsetmacro{\dy}{\m*\dx}
+    \draw[blue] (\x-\dx,\y-\dy) -- (\x+\dx,\y+\dy);
+  }
+}
+
+% Solution curve (upper semicircle): y = sqrt(4 - x^2)
+\draw[red, thick, domain=-2:2, samples=200]
+  plot (\x, {sqrt(4 - \x*\x)});
+
+% Integral curve that is NOT a solution (full circle)
+\draw[green, thick] (0,0) circle (1);
+
+\end{tikzpicture}
+
+\caption{
+Direction field for the differential equation $y' = -\dfrac{x}{y}$ (blue).
+The red upper semicircle is a solution curve, which satisfies the differential equation and defines $y$ as a function of $x$.
+The full purple circle $x^2 + y^2 = C$ is an integral curve of the associated vector field but is not a solution curve, since it fails the vertical line test.
+}
+\end{figure}
+
+A first order ODE is said to be \emph{linear} if it can be written in the form $y' + p(x)y = f(x)$, where $p(x)$ and $f(x)$ are continuous functions on some interval.
+
+\subsection*{Integrating Factors}
+Note that 
+\[
+\frac{d}{dx}(e^{\int p(x)dx})
+=p(x)e^{\int p(x)dx}
+\]
+so 
+\[
+\frac{d}{dx}(e^{\int p(x)dx}y)
+=p(x)e^{\int p(x)dx}y + e^{\int p(x)dx} \cdot y'
+\]
+Then 
+\[
+\begin{aligned}
+y' + p(x)y &= f(x) \\[6pt]
+e^{\int p(x)\,dx}\bigl(y' + p(x)y\bigr)
+&= f(x)\,e^{\int p(x)\,dx} \\[6pt]
+e^{\int p(x)\,dx}y'
++ p(x)e^{\int p(x)\,dx}y
+&= f(x)\,e^{\int p(x)\,dx} \\[6pt]
+\frac{d}{dx}\!\left(e^{\int p(x)\,dx}y\right)
+&= f(x)\,e^{\int p(x)\,dx} \\[6pt]
+e^{\int p(x)\,dx}y
+&= \int f(x)\,e^{\int p(x)\,dx}\,dx + C \\[6pt]
+y
+&= e^{-\int p(x)\,dx}
+\left(\int f(x)\,e^{\int p(x)\,dx}\,dx + C\right)
+\end{aligned}
+\]
+
+\begin{remark}
+The use of $\int$ in this chapter denotes an antiderivative.
+\end{remark}
+
+Thus, if $p(x)$ and $f(x)$ are continuous on an interval, then the linear first order ODE $y' + p(x)y = f(x)$ has the general solution derived above.
+
+\section{Nonlinear First Order Equations}
+\begin{theorem}[Existence and Uniqueness Theorem]
+Let $R=\{(x,y)\in\mathbb{R}^2 : a<x<b,\; c<y<d\}$ be an open rectangle containing $(x_0,y_0)$.
+\begin{enumerate}
+\item[(a)] If $f$ is continuous on $R$, then the initial value problem
+\[
+y' = f(x,y), \qquad y(x_0)=y_0
+\]
+has at least one solution on some open interval containing $x_0$.
+
+\item[(b)] If both $f$ and $\frac{\partial f}{\partial y}$ are continuous on $R$, then the initial value problem has a unique solution on some open interval containing $x_0$.
+\end{enumerate}
+\end{theorem}
+\subsection*{Separable Equations}
+\begin{definition}[Separable Equation]
+A first order ODE is said to be \emph{separable} if it can be written in the form $g(y)y' = f(x)$, where $g(y)$ and $f(x)$ are continuous functions on some interval.
+\end{definition}
+Separable Equations can be solved as follows:
+\[
+\begin{aligned}
+g(y)y' &= f(x) \\[6pt]
+g(y)\frac{dy}{dx} &= f(x) \\[6pt]
+\int g(y)\frac{dy}{dx} dx &= \int f(x) dx \\[6pt]    
+\end{aligned}
+\]
+Note that $\frac{d}{dx}\bigl(\int g(y) dy\bigr) = \frac{d}{dy}\bigr(\int g(y) dy\bigl)\frac{dy}{dx} = g(y)\frac{dy}{dx}$ by the Chain Rule and the FTOC, and further 
+$\int \frac{d}{dx}\bigl(\int g(y) dy\bigr) dx = \int g(y)\frac{dy}{dx}dx$. Using the FTOC again, we have 
+$\int g(y)dy = \int g(y)\frac{dy}{dx}dx$. Thus we have
+\[
+\begin{aligned}
+\int g(y) dy &= \int f(x) dx \\[6pt]
+G(y) &= F(x) + C
+\end{aligned}
+\]
+where $G(y)$ and $F(x)$ are antiderivatives of $g(y)$ and $f(x)$, respectively. This gives an implicit solution to the ODE.
+
+\subsection*{Bernoulli Equations}
+A Bernoulli Equation is a first order ODE of the form
+\[y' + p(x)y = f(x)y^r
+\]
+for some integer $r \neq 0,1$. A Bernoulli Equation can be solved as follows:
+\[
+\begin{aligned}
+y' + p(x)y &= f(x)y^r \\[6pt]
+e^{\int p(x)\,dx}\bigl(y' + f(x)y\bigr) &= e^{\int p(x)\,dx}f(x)y^r \\[6pt]
+\frac{d}{dx}\!\left(e^{\int p(x)\,dx}y\right) &= e^{(1-r)\int p(x)dx}f(x)e^{r \int p(x)dx}y^r \\[6pt]
+&= e^{(1-r)\int p(x)dx}f(x)\left(e^{\int p(x)dx}y\right)^r \\[6pt]
+\end{aligned}
+\]
+Let $u = e^{\int p(x)dx}y$. Then the equation is now separable.
+\[
+\begin{aligned} 
+\frac{du}{dx} &= e^{(1-r)\int p(x)dx}f(x)u^r \\[6pt]
+\int u^{-r} du &= \int e^{(1-r)\int p(x)dx}f(x) dx + C \\[6pt]
+\frac{u^{1-r}}{1-r} &= \int e^{(1-r)\int p(x)dx}f(x) dx + C \\[6pt] 
+u &= \left((1-r)\int e^{(1-r)\int p(x)dx}f(x) dx + C\right)^{\frac{1}{1-r}} \\[6pt]
+y &= e^{-\int p(x)dx}\left((1-r)\int e^{(1-r)\int p(x)dx}f(x) dx + C\right)^{\frac{1}{1-r}}
+\end{aligned}
+\]
+
+\subsection*{Homogeneous Nonlinear Equation}
+A homogeneous nonlinear equation is a first order ODE of the form $y' = q(\frac{y}{x})$, and can be solved by performing the substitution $v = \frac{y}{x}$, so that $y = vx$ and $y' = v + x\frac{dv}{dx}$ by the Product Rule. Then the equation is now separable, and can be solved as follows:
+\[
+\begin{aligned}
+v + x\frac{dv}{dx} &= q(v) \\[6pt]
+x\frac{dv}{dx} &= q(v) - v \\[6pt]
+\frac{dv}{dx} &= \frac{q(v) - v}{x} \\[6pt]
+\int \frac{1}{q(v) - v} dv &= \int \frac{1}{x} dx \\[6pt]
+\int \frac{1}{q(v) - v} dv &= \ln|x| + C \\[6pt]
+\end{aligned}
+\]
+This gives an implicit solution to the ODE.
+
+\section{Exact Equations}
+A first order ODE can be written in differential form as
+\[M(x,y)dx + N(x,y)dy = 0\]
+which has standard form
+\[\frac{dy}{dx} = -\frac{M(x,y)}{N(x,y)}\]
+\begin{remark}
+Multiple distinct ODEs in differential form can correspond to the same ODE in standard form.
+\end{remark}
+
+\begin{theorem}[Exact Differential Equations]
+Let $F:\mathbb{R}^2 \to \mathbb{R}$ be a function with continuous partial derivatives.
+Then each level curve
+\[
+F(x,y)=C,
+\]
+where $C$ is a constant, is an implicit solution of the differential equation
+\[
+F_x(x,y)\,dx + F_y(x,y)\,dy = 0.
+\]
+\end{theorem}
+\begin{definition}[Exact Equation]
+A first-order differential equation in differential form
+\[
+M(x,y)\,dx + N(x,y)\,dy = 0
+\]
+is said to be \emph{exact on a region $R \subset \mathbb{R}^2$} if it satisfies
+either of the following equivalent conditions on $R$:
+\begin{enumerate}
+\item[(i)] There exists a function $F:R \to \mathbb{R}$ with continuous partial
+derivatives such that
+\[
+F_x=M
+\quad\text{and}\quad
+F_y=N
+\quad\text{for all }(x,y)\in R.
+\]
+
+\item[(ii)] The functions $M$ and $N$ have continuous first-order partial
+derivatives on $R$ and satisfy
+\[
+\frac{\partial M}{\partial y}
+=
+\frac{\partial N}{\partial x}
+\quad
+\text{for all }(x,y)\in R.
+\]
+\end{enumerate}
+\end{definition}
+
+\subsection*{Solving Exact Equations}
+The method of solving an exact equation is analagous to finding a potential function in vector calculus. Recall that If a first-order differential equation in
+differential form
+\[
+M(x,y)\,dx + N(x,y)\,dy = 0
+\]
+is exact on a region $R$, then there exists a function $F(x,y)$ such that
+\[
+F_x(x,y) = M(x,y)
+\quad\text{and}\quad
+F_y(x,y) = N(x,y)
+\quad\text{for all } (x,y)\in R.
+\]
+To determine the function $F$, one proceeds as follows. First, integrate
+$M(x,y)$ with respect to $x$:
+\[
+F(x,y) = \int M(x,y)\,dx + h(y),
+\]
+where $h(y)$ is an arbitrary function of $y$. Next, differentiate this expression with respect to $y$ and compare the result
+with $N(x,y)$:
+\[
+\frac{\partial}{\partial y}F(x,y) = \frac{\partial}{\partial y}\!\left(\int
+M(x,y)\,dx\right) + h'(y).
+\]
+Since $F_y = N$, this equation determines $h'(y)$, and hence $h(y)$ up to an
+additive constant.
+
+Substituting the resulting function $h(y)$ into $F(x,y)$ yields the potential
+function associated with the exact equation. Then by Theorem~3.3.2, $F(x,y) = C$ is an implicit solution to the differential equation.
+
+\begin{definition}[Integrating Factor]
+$\mu(x,y)$ is an \emph{integrating factor} of $Mdx+Ndy=0$ if 
+\[
+\mu M dx + \mu N dy = 0
+\]
+is exact.
+\end{definition}
+
+\begin{theorem}[Integrating factors depending on one variable]
+Let $M(x,y)$ and $N(x,y)$ be functions with continuous first-order partial
+derivatives on a region $R \subset \mathbb{R}^2$, and consider the differential
+equation in differential form
+\[
+M(x,y)\,dx + N(x,y)\,dy = 0.
+\]
+
+\begin{enumerate}
+\item[(a)] If
+\[
+\frac{M_y(x,y)-N_x(x,y)}{N(x,y)}
+\]
+is a function of $x$ alone on $R$, then an integrating factor depending only on
+$x$ is given by
+\[
+\mu(x)=e^{\!\left(\int \frac{M_y-N_x}{N}\,dx\right)}.
+\]
+
+\item[(b)] If
+\[
+\frac{N_x(x,y)-M_y(x,y)}{M(x,y)}
+\]
+is a function of $y$ alone on $R$, then an integrating factor depending only on
+$y$ is given by
+\[
+\mu(y)=e^{\!\left(\int \frac{N_x-M_y}{M}\,dy\right)}.
+\]
+\end{enumerate}
+\end{theorem}
+
+If $\mu$ is defined and non-zero for all $(x,y)\in R$, then $Mdx + Ndy =~0$ and $\mu M dx + \mu N dy = 0$ have the same solutions.
+
+\section{Linear Second Order Equations}
+\begin{definition}[Linear Second Order Equation]
+A second order differential equation is said to be \emph{linear} if it can be written in the form
+\[
+y''+p(x)y'+q(x)y = f(x)
+\]
+$f(x)$ is called the forcing function.
+\end{definition}
+
+\begin{theorem}[Existence and Uniqueness for Second-Order Linear Equations]
+Let $p$ and $q$ be continuous functions on an open interval $(a,b)$ containing
+$x_0$. Then the initial value problem
+\[
+y'' + p(x)y' + q(x)y = 0, \qquad
+y(x_0)=k_0, \quad y'(x_0)=k_1
+\]
+has a unique solution on $(a,b)$.
+\end{theorem}
+
+\subsection*{Homogeneous Linear Equations}
+\begin{definition}[Homogeneous Linear Equation]
+A linear second order differential equation is said to be \emph{homogeneous} if its forcing function is zero.
+\end{definition}
+\begin{theorem}[Superposition Principle]
+Let $y_1$ and $y_2$ be solutions to the homogeneous linear second order differential equation
+\[
+y'' + p(x)y' + q(x)y = 0.
+\]
+Then for any constants $c_1$ and $c_2$, the function
+\[
+y = c_1 y_1 + c_2 y_2
+\]
+is also a solution to the differential equation.
+\end{theorem}
+\begin{proof}
+Assume $y_1$ and $y_2$ are solutions to the differential equation. Consider $y=c_1y_1+c_2y_2$ where $c_1,c_2\in\mathbb{R}$. Then
+\[
+\begin{aligned}
+&(c_1y_1+c_2y_2)'' + p(x)(c_1y_1+c_2y_2)' + q(x)(c_1y_1+c_2y_2) \\
+= \quad &c_1y_1'' + c_2y_2'' + p(x)(c_1y_1' + c_2y_2') + q(x)(c_1y_1 + c_2y_2) \\
+= \quad &c_1(y_1'' + p(x)y_1' + q(x)y_1) + c_2(y_2'' + p(x)y_2' + q(x)y_2) \\
+= \quad &c_1 \cdot 0 + c_2 \cdot 0 \\
+= \quad &0.
+\end{aligned}
+\]
+Hence $y$ is also a solution to the differential equation.
+\end{proof}
+
+\begin{definition}[Fundamental Set of Solutions]
+The set $\{y_1,y_2\}$ is called a \emph{fundamental set of solutions} of the homogeneous linear second order differential equation if every solution to the differential equation is a linear combination of $y_1$ and $y_2$.
+\end{definition}
+
+\begin{definition}[Wronskian]
+The \emph{Wronskian} of two differentiable functions $y_1$ and $y_2$ is defined as
+\[W(y_1,y_2)(x) = \det
+\begin{bmatrix}
+y_1 & y_2 \\
+y_1' & y_2'
+\end{bmatrix}
+= y_1 y_2' - y_2 y_1'.
+\]
+\end{definition}
+
+\begin{theorem}[Fundamental Set of Solutions]
+Let $y_1$ and $y_2$ be solutions to a homogeneous linear second order differential equation. Then $\{y_1,y_2\}$ is a fundamental set of solutions if and only if $W(y_1,y_2)(x) \neq 0$.
+\end{theorem}
+
+\begin{theorem}[Abel's Theorem]
+Let $p$ and $q$ be continuous functions on an open interval $I$. If
+$y_1$ and $y_2$ are solutions to the homogeneous linear second order differential equation
+\[
+y'' + p(x)y' + q(x)y = 0,
+\]
+then the Wronskian $W(y_1,y_2)(x)$ satisfies
+\[
+W(y_1,y_2)(x) = W(y_1,y_2)(x_0) e^{-\int_{x_0}^x p(t) dt}
+\]
+for all $x,x_0 \in I$. Therefore either $W$ has no zeros on $I$ or is identically zero on $I$.
+\end{theorem}
+  
+\subsubsection*{Constant Coefficients}
+We consider homogeneous linear second order differential equations of the form 
+\[
+ay''+by'+c=0
+\]
+We can guess solutions of the form $y=e^{rx}$, where $r$ is a constant. Substituting this into the differential equation gives
+\[
+ar^2e^{rx} + bre^{rx} + ce^{rx} = 0
+\]
+Dividing both sides by $e^{rx}$ (which is never zero) gives the characteristic
+equation
+\[
+ar^2 + br + c = 0
+\]
+Thus, the roots of the characteristic polynomial determine the form of the general solution to the differential equation:
+\begin{enumerate}
+\item If the characteristic equation has two distinct real roots $r_1$ and $r_2$, then the general solution is
+\[y = c_1 e^{r_1 x} + c_2 e^{r_2 x}\]
+\item If the characteristic equation has a repeated real root $r$, then the general solution is
+\[y = c_1 e^{r x} + c_2 x e^{r x}\]
+\item If the characteristic equation has complex conjugate roots $\lambda \pm \omega i$, then the general solution is
+\[y = e^{\lambda x}(c_1 \cos \omega x + c_2 \sin \omega x)\]
+\end{enumerate}
+
+\subsubsection*{Euler-Cauchy Equations}
+\begin{definition}[Euler-Cauchy Equation]
+An \emph{Euler-Cauchy equation} is a second order linear differential equation of the form
+\[ax^2 y'' + b x y' + c y = 0\]
+where $a$ and $b$ are constants.  
+\end{definition}
+We can guess solutions of the form $y = x^r$, where $r$ is a constant. Substituting this into the differential equation gives
+\[ax^2 \bigl(r(r-1)x^{r-2}\bigr) + b x (r x^{r-1}) + c x^r = 0\]
+Dividing both sides by $x^r$ (which is nonzero for $x \neq 0$) gives the indicial equation
+\[ar(r-1)+br+c=0\]
+Thus, the roots of the indicial polynomial determine the form of the general solution to the differential equation:
+\begin{enumerate}
+\item If the characteristic equation has two distinct real roots $r_1$ and $r_2$, then the general solution is
+\[y = c_1 x^{r_1} + c_2 x^{r_2}\]
+\item If the characteristic equation has a repeated real root $r$, then the general solution is
+\[y = c_1 x^{r} + c_2 x^{r} \ln|x|\]
+\item If the characteristic equation has complex conjugate roots $\lambda \pm \omega i$, then the general solution is
+\[y = x^{\lambda} \bigl(c_1 \cos(\omega \ln|x|) + c_2 \sin(\omega \ln|x|)\bigr)\]
+\end{enumerate}
+
+\subsection*{Nonhomgeneous Linear Equations}
+\begin{theorem}[General Solution of Nonhomogeneous Linear Equations]
+Let $y_p$ be a particular solution to the nonhomogeneous linear second order differential equation
+\[
+y'' + p(x)y' + q(x)y = f(x),
+\]
+and let $y_1$ and $y_2$ be solutions to the corresponding homogeneous (complementary) equation
+\[
+y'' + p(x)y' + q(x)y = 0.
+\]
+Then the general solution to the nonhomogeneous equation is
+\[
+y = c_1 y_1 + c_2 y_2 + y_p,
+\]
+where $c_1$ and $c_2$ are arbitrary constants that depend on initial conditions.
+\end{theorem}
+
+\begin{theorem}[Nonhomgeneous Principle of Superposition]
+Let $y_{p1}$ and $y_{p2}$ be particular solutions to the nonhomogeneous linear second order differential equations
+\[y'' + p(x)y' + q(x)y = f_1(x)\]
+and \[y'' + p(x)y' + q(x)y = f_2(x)\]
+respectively. Then the function $y_{p1} + y_{p2}$ is a particular solution to the nonhomogeneous linear second order differential equation  
+\[y'' + p(x)y' + q(x)y = f_1(x) + f_2(x)\]
+\end{theorem}
+
+\subsubsection*{Method of Undetermined Coefficients}
+
+To find a particular solution of the nonhomogeneous equation
+\[
+a y'' + b y' + c y = f(x),
+\]
+we choose a particular solution $y_p$ based on the form of the forcing term $f(x)$.
+The unknown coefficients are determined by substitution into the differential
+equation.
+
+\medskip
+
+The standard choices for a particular solution are summarized below.
+
+\begin{itemize}
+\item If $f(x)=P_n(x)$ is a polynomial of degree $n$, then
+\[
+y_p(x)=x^s\!\left(A_0 + A_1 x + \cdots + A_n x^n\right).
+\]
+
+\item If $f(x)=e^{kx}$, then
+\[
+y_p(x)=x^s A e^{kx}.
+\]
+
+\item If $f(x)=a\cos(\omega x)+b\sin(\omega x)$, then
+\[
+y_p(x)=x^s\!\left(A\cos(\omega x)+B\sin(\omega x)\right).
+\]
+
+\item If $f(x)=P_n(x)e^{kx}$, then
+\[
+y_p(x)=x^s\!\left(A_0 + A_1 x + \cdots + A_n x^n\right)e^{kx}.
+\]
+
+\item If
+\[
+f(x)=P_n(x)\cos(\omega x)+Q_m(x)\sin(\omega x),
+\]
+then
+\[
+y_p(x)=x^s\!\Big[
+\left(A_0 + \cdots + A_q x^q\right)\cos(\omega x)
++
+\left(B_0 + \cdots + B_q x^q\right)\sin(\omega x)
+\Big],
+\]
+where $q=\max(n,m)$.
+
+\item If
+\[
+f(x)=P_n(x)e^{kx}\cos(\omega x)+Q_m(x)e^{kx}\sin(\omega x),
+\]
+then
+\[
+y_p(x)=x^s\!\Big[
+\left(A_0 + \cdots + A_q x^q\right)e^{kx}\cos(\omega x)
++
+\left(B_0 + \cdots + B_q x^q\right)e^{kx}\sin(\omega x)
+\Big],
+\]
+where $q=\max(n,m)$.
+\end{itemize}
+
+\medskip
+
+In all cases, the exponent $s$ is the smallest nonnegative integer such that no
+term in $y_p$ is a solution of the associated homogeneous equation
+\[
+a y'' + b y' + c y = 0.
+\]
+
+\subsubsection*{Reduction of Order}
+If $y_1$ is a known nontrivial solution to the complementary equation of a nonhomogeneous linear second order differential equation
+\[P_0(x)y'' + P_1(x)y' + P_2(x)y = 0,
+\]
+then we can find the general solution to the nonhomogeneous differential equation
+\[
+P_0(x)y'' + P_1(x)y' + P_2(x)y = F(x)
+\]
+Write $y = y_1u$, then compute
+\begin{align*}
+y' &= u' y_1 + u y_1', \\
+y'' &= u'' y_1 + 2u' y_1' + u y_1''.
+\end{align*}
+
+Substituting these expressions into
+\[
+P_0(x)y'' + P_1(x)y' + P_2(x)y = F(x)
+\]
+yields
+\begin{align*}
+&P_0(x)\bigl(u'' y_1 + 2u' y_1' + u y_1''\bigr)
++ P_1(x)\bigl(u' y_1 + u y_1'\bigr)
++ P_2(x)u y_1
+= F(x).
+\end{align*}
+
+Collecting the coefficients of $u$, $u'$, and $u''$ gives
+\begin{align*}
+&\bigl(P_0 y_1\bigr)u''
++ \bigl(2P_0 y_1' + P_1 y_1\bigr)u'
++ \bigl(P_0 y_1'' + P_1 y_1' + P_2 y_1\bigr)u
+= F(x).
+\end{align*}
+
+Since $y_1$ is a solution of the complementary equation
+\[
+P_0(x)y'' + P_1(x)y' + P_2(x)y = 0,
+\]
+the coefficient of $u$ vanishes, and the equation reduces to
+\begin{align*}
+Q_0(x)u'' + Q_1(x)u' = F(x),
+\end{align*}
+where
+\[
+Q_0(x) = P_0(x)y_1(x),
+\qquad
+Q_1(x) = 2P_0(x)y_1'(x) + P_1(x)y_1(x).
+\]
+Perform the substitution $z=u'$, yielding the linear first order equation
+\[
+Q_0(x)z' + Q_1(x)z = F(x).
+\]
+This equation can be solved using an integrating factor. Once $z$ is found, integrate to find $u$, and then substitute back to find $y = y_1 u$.
+
+\subsubsection*{Variation of Parameters}
+The method of \emph{variation of parameters} can be used to find a particular solution of
+\[
+P_0(x)y'' + P_1(x)y' + P_2(x)y = F(x)
+\]
+given a fundamental set of solutions {$y_1,y_2$} of the complementary equation
+\[
+P_0(x)y'' + P_1(x)y' + P_2(x)y = 0
+\]
+The particular solution is given by 
+\[
+y_p=\biggl(-\int \frac{y_2}{P_0W}Fdx\biggr)y_1+\biggl(\int \frac{y_1}{P_0W}Fdx\biggr)y_2
+\]
+A derivation of this is beyond this text.
+
+\section{Laplace Transform}
+\begin{definition}
+[Laplace Transform]
+Let $f$ be defined for $t \geq 0$ and let $s$ be a real number. Then the \emph{Laplace transform} of $f$ is the function $F$ defined by 
+\[
+F(s) = \int_0^{\infty} e^{-st} f(t) dt
+\]
+for values of $s$ for which the improprer integral converges.
+\end{definition}
+
+\begin{remark}
+Notationally, the Laplace transform of $f$ is often denoted by $\mathcal{L}\{f(t)\}=F(s)$. Further, we say $f(t)$ is the inverse Laplace transform of $F(s)$, write $f(t)=\mathcal{L}^{-1}\{F(s)\}$.
+\end{remark}
+
+\begin{theorem}[Linearity of the Laplace Transform]
+If $\mathcal{L}\{f_1\}$ is defined for $s>s_1$ and $\mathcal{L}\{f_2\}$ is defined for $s>s_2$, then
+\[
+\mathcal{L}\{c_1 f_1(t) + c_2 f_2(t)\} = c_1 \mathcal{L}\{f_1(t)\} + c_2 \mathcal{L}\{f_2(t)\}
+\]
+for $s > \max(s_1,s_2)$ and for all constants $c_1$ and $c_2$.
+\end{theorem}
+
+\begin{theorem}[Derivative Properties of the Laplace Transform]
+  If $\mathcal{L}\{f(t)\}$ is defined for $s > s_0$ and $f$ is continuous on $[0,\infty)$, then
+  \[
+  \mathcal{L}\{f'(t)\} = s \mathcal{L}\{f(t)\} - f(0)
+  \]
+  for $s > s_0$. If $f'$ is continuous on $[0,\infty)$, then
+  \[
+  \mathcal{L}\{f''(t)\} = s^2 \mathcal{L}\{f(t)\} - s f(0) - f'(0)
+  \]
+  for $s > s_0$.
+\end{theorem}
+\begin{proof}
+We compute the Laplace transform of $f'(t)$ using integration by parts:
+\begin{align*}
+\mathcal{L}\{f'(t)\}
+&= \int_0^\infty e^{-st} f'(t)\,dt \\
+&= \left[e^{-st}f(t)\right]_{0}^{\infty}
+    + s\int_0^\infty e^{-st}f(t)\,dt.
+\end{align*}
+
+Assuming $f(t)$ is of exponential order (meaning that there exists constants $M, c, T$ such that $|f(t)| \leq M e^{ct}$ for all $t > T$), the boundary term at infinity vanishes,
+and we obtain
+\[
+\mathcal{L}\{f'(t)\}
+= s\mathcal{L}\{f(t)\}-f(0).
+\]
+
+Applying the same result to $f'(t)$ yields
+\begin{align*}
+\mathcal{L}\{f''(t)\}
+&= -f'(0) + s\mathcal{L}\{f'(t)\} \\
+&= -f'(0) + s\bigl(-f(0) + s\mathcal{L}\{f(t)\}\bigr) \\
+&= s^2\mathcal{L}\{f(t)\} - s f(0) - f'(0).
+\end{align*}
+\end{proof}
+
+Using Theorem 3.5.4, we can transform a differential equation into an algebraic equation in the Laplace domain, which can then be solved for $\mathcal{L}\{y(t)\}$. Thus, we can find $y(t)$ by computing the inverse Laplace transform of $\mathcal{L}\{y(t)\}$.
+\begin{remark}
+Using partial fraction decomposition can significantly simplify the process of finding inverse Laplace transforms.
+\end{remark}
+\begin{theorem}[First Shifting Theorem]
+If $\mathcal{L}\{f(t)\} = F(s)$ for $s > s_0$, then
+\[\mathcal{L}\{e^{at} f(t)\} = F(s-a)\]
+for $s > s_0 + a$.
+\end{theorem}
+\begin{proof}
+By definition of the Laplace transform,
+\begin{align*}
+\mathcal{L}\{e^{at}f(t)\}
+&= \int_0^\infty e^{-st}e^{at}f(t)\,dt \\
+&= \int_0^\infty e^{-(s-a)t}f(t)\,dt \\
+&= F(s-a).
+\end{align*}
+\end{proof}
+
+
+\subsection*{Unit Step Function}
+\begin{definition}[Unit Step Function]
+  The \emph{unit step function} (or Heaviside function) $h(t)$ is defined as
+  \[
+  h(t) =
+  \begin{cases}
+  0, & t < 0 \\
+  1, & t \geq 0
+  \end{cases}
+  \]
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines = middle,
+    xmin = -2, xmax = 2,
+    ymin = -0.5, ymax = 1.5,
+    xtick = {0},
+    ytick = {0,1},
+    xlabel = {$t$},
+    ylabel = {$u(t)$},
+    width = 6cm,
+    height = 4cm,
+    enlargelimits = false,
+    axis line style = {->},
+]
+\addplot[thick, blue] coordinates {(-2,0) (0,0)};
+\addplot[thick, blue] coordinates {(0,1) (2,1)};
+\addplot[only marks, mark=o, blue] coordinates {(0,0)};
+\addplot[only marks, mark=*, blue] coordinates {(0,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{remark}
+The unit step function can be shifted or scaled.
+\end{remark}
+
+\begin{theorem}[Second Shifting Theorem]
+If $\mathcal{L}\{g(t)\} = G(s)$ for $s > s_0$, then
+\[\mathcal{L}\{h(t-\tau)g(t-\tau)\} = e^{-s\tau}G(s)\]
+for $s > s_0$.
+\end{theorem}
+\begin{proof}
+By definition of the Laplace transform,
+\begin{align*}
+\mathcal{L}\{h(t-\tau)g(t-\tau)\}
+&= \int_0^\infty e^{-st} h(t-\tau) g(t-\tau)\,dt \\
+&= \int_\tau^\infty e^{-st} g(t-\tau)\,dt \\
+&= \int_0^\infty e^{-s(u+\tau)} g(u)\,du \quad (u = t-\tau) \\
+&= e^{-s\tau} \int_0^\infty e^{-su} g(u)\,du \\
+&= e^{-s\tau} G(s).
+\end{align*}
+\end{proof}
+
+\subsection*{Convolution}
+\begin{definition}[Convolution]
+  For functions $g$ and $f$, the convolution of $g$ and $f$ is defined as
+  \[(g * f)(t) = \int_0^t g(\tau) f(t-\tau) d\tau\]
+\end{definition}
+\begin{theorem}[Convolution Theorem]
+  If $\mathcal{L}\{g(t)\} = G(s)$ for $s > s_1$ and $\mathcal{L}\{f(t)\} = F(s)$ for $s > s_2$, then
+  \[\mathcal{L}\{(g * f)(t)\} = G(s) F(s)\]
+  and
+  \[\mathcal{L}^{-1}\{G(s)F(s)\}=(g*f)(t)\]
+  for $s > \max(s_1,s_2)$.
+\end{theorem}
+\begin{corollary}
+  Let $g(t)=\mathcal{L}^{-1}\{\frac{1}{ms^2+cs+k}\}$. Then the solution to the initial value problem
+  \[
+  my'' + cy' + ky = f(t), \quad y(0)=0, \quad y'(0)=0
+  \]
+  is
+  \[
+  y(t) = (g * f)(t) = \int_0^t g(\tau) f(t-\tau) d\tau
+  \]
+\end{corollary}
+\begin{proof}
+Taking the Laplace transform of both sides of the differential equation gives
+\[
+m \mathcal{L}\{y''\} + c \mathcal{L}\{y'\} + k \mathcal{L}\{y\} = \mathcal{L}\{f(t)\}
+\]
+Using Theorem 3.5.4, we have
+\[m(s^2 Y(s) - s y(0) - y'(0)) + c(s Y(s) - y(0)) + k Y(s) = F(s)\]
+Substituting the initial conditions $y(0)=0$ and $y'(0)=0$ gives
+\[(ms^2 + cs + k) Y(s) = F(s)\]
+Solving for $Y(s)$ gives
+\[Y(s) = \frac{1}{ms^2 + cs + k} F(s)\]
+Taking the inverse Laplace transform of both sides gives
+\begin{align*}
+y(t) &= \mathcal{L}^{-1}\left\{\frac{1}{ms^2 + cs + k} F(s)\right\} \\
+&= \mathcal{L}^{-1}\left\{\frac{1}{ms^2 + cs + k}\right\} * \mathcal{L}^{-1}\{F(s)\}
+\end{align*}
+Using the definition of $g(t)$ and the fact that $\mathcal{L}^{-1}\{F(s)\} = f(t)$ gives the desired result.
+\end{proof}
+
+\begin{corollary}
+Consider the initial value problem
+\[
+a y'' + b y' + c y = f(t), 
+\qquad
+y(0)=k_0,\quad y'(0)=k_1,
+\]
+Then the solution is given by
+\begin{align*}
+y(t)
+&= (a k_1 + b k_0)\,
+\mathcal{L}^{-1}\!\left\{\frac{1}{a s^2 + b s + c}\right\}
++ a k_0\,
+\mathcal{L}^{-1}\!\left\{\frac{s}{a s^2 + b s + c}\right\} \\
+&\quad
++ \mathcal{L}^{-1}\!\left\{\frac{1}{a s^2 + b s + c}\right\} * f(t).
+\end{align*}
+\end{corollary}
+\begin{proof}
+Taking the Laplace transform of
+\[
+a y'' + b y' + c y = f(t),
+\qquad
+y(0)=k_0,\; y'(0)=k_1
+\]
+Using Theorem 3.5.4, we have
+\[
+a\bigl(s^2Y(s)-sk_0-k_1\bigr)
++ b\bigl(sY(s)-k_0\bigr)
++ cY(s)
+= F(s).
+\]
+Solving for $Y(s)$ gives
+\[
+Y(s)
+=
+\frac{(a s + b)k_0 + a k_1}{a s^2 + b s + c}
++
+\frac{1}{a s^2 + b s + c}F(s).
+\]
+
+Applying the inverse Laplace transform and using linearity,
+\begin{align*}
+y(t)
+&=
+(a k_1 + b k_0)\,
+\mathcal{L}^{-1}\!\left\{\frac{1}{a s^2 + b s + c}\right\}
++ a k_0\,
+\mathcal{L}^{-1}\!\left\{\frac{s}{a s^2 + b s + c}\right\} \\
+&\quad
++ \mathcal{L}^{-1}\!\left\{\frac{1}{a s^2 + b s + c}\right\} * f(t),
+\end{align*}
+\end{proof}
+
+\subsection*{Impulse Function}
+\begin{definition}[Impulse Function]
+If $g(t)$ is any continuous function, then the \emph{impulse function} (or Dirac delta function) is defined as the function $\delta(t)$ satisfying
+\[\int_{0}^{\infty} g(t) \delta(t - t_0) dt = g(t_0)\]
+\end{definition}
+
+\begin{remark}
+The impulse function can be thought of as the limit of a rectangular pulse function with height approaching infinity and width approaching zero, while maintaining an area of one.
+\end{remark}
+
+The Laplace transform of the impulse function is given by
+\begin{align*}
+\mathcal{L}\{\delta(t - t_0)\}
+&= \int_0^\infty e^{-st} \delta(t - t_0) dt \\
+&= e^{-s t_0}
+\end{align*}

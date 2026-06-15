@@ -1,0 +1,1263 @@
+\chapter{Abstract Algebra}
+
+\section{Group Actions}
+
+\begin{definition}[Group Action]
+    Let $G$ be a group and $X$ be a set. We say $G$ \emph{acts} on $X$ if there is a function from 
+    $G \times X$ to $X$, denoted $g \cdot x$ such that for all $g, h \in G$ and $x \in X$, we have that
+    $e \cdot x = x$ and $g \cdot (h \cdot x) = (gh) \cdot x$ where $e$ is the identity eelement of $G$.
+    We call the function $g \cdot x$ the \emph{action} of $G$ on $X$.
+\end{definition}
+
+\begin{proposition}
+Let $G$ be a group and $X$ a set. Then $G$ acts on $X$ if and only if there exists a homomorphism from $G$ to $S_X$, the symmetric
+group on $X$.
+\end{proposition}
+\begin{proof}
+Let $G$ be a group, $X$ be a set.
+
+($\Rightarrow$) Assume $G$ acts on $X$. Then there exists a function $\varphi: G \to S_X$ such that
+$g \cdot x = \varphi(g)(x)$ for all $g \in G, x \in X$. Let $g, h \in G$. Then 
+$\varphi(gh)(x) = (gh) \cdot x = g \cdot (h \cdot x) = g \cdot (\varphi(h)(x)) = \varphi(g)(\varphi(h)(x)) = (\varphi(g)\varphi(h))(x)$.
+So $\varphi(gh)$ is the same function as $\varphi(g) \circ \varphi(h)$, implying that $\varphi$ is a group homomorphism.
+
+($\Leftarrow$) Suppose $\varphi: G \to S_X$ is a group homomorphism. Then $\varphi(gh) = \varphi(g) \varphi(h) \;\; \forall g, h \in G$.
+Then $e \cdot x = \varphi(e)(x) = x$ since $\varphi(e)$ is the identity function on $X$. Further, 
+$g \cdot (h \cdot x) = g \cdot (\varphi(h)(x)) = \varphi(g)(\varphi(h)(x)) = (\varphi(g)\varphi(h))(x) = \varphi(gh)(x) = (gh) \cdot x$. So 
+$g \cdot x = \varphi(g)(x)$ defines a group action of $G$ on $X$.
+\end{proof}
+
+\begin{definition}[Orbit and Stabilizer]
+    Let $G$ be a group acting on a set $X$. The \emph{orbit} of $x \in X$ under the action of $G$ is the set
+    $$Gx = \{ g \cdot x \mid g \in G \}.$$
+    The \emph{stabilizer} of $x \in X$ under the action of $G$ is the set
+    $$G_x = \{ g \in G \mid g \cdot x = x \}.$$
+\end{definition}
+
+\begin{proposition}
+    Let $G$ be a group acting on a set $X$. Then $G_x \leq G \;\; \forall x \in X$. 
+\end{proposition}
+\begin{proof}
+    Let $x \in X$. Clearly $e \in G_x$ since $e \cdot x = x$, so $G_x$ is nonempty. Let $g, h \in G_x$. Then
+    $(gh^{-1}) \cdot x = g \cdot (h^{-1} \cdot x) = g \cdot (h^{-1} \cdot (h \cdot x)) = g \cdot ((h^{-1}h) \cdot x) = g \cdot (e \cdot x) = g \cdot x = x$. So by
+    the 1-Step Subgroup Test, $G_x \leq G$.
+\end{proof}
+
+\begin{proposition}
+    Let $G$ be a group acting on a set $X$.The orbits of $X$ under the action of $G$ form a partition of $X$.
+\end{proposition}
+\begin{proof}
+    We will prove the proposition by showing that the orbits of $X$ under the action of $G$ are equivalence classes of the equivalence relation
+    defined by $x \sim y$ if and only if there exists $g \in G$ such that $y = g \cdot x$. Note that since $e \in G$, we have that
+    $x \sim x$ since $x = e \cdot x$. Further, if $x \sim y$, then there exists $g \in G$ such that $y = g \cdot x$. Then $g^{-1} \in G$ and
+    $x = g^{-1} \cdot y$, so $y \sim x$. Finally, if $x \sim y$ and $y \sim z$, then there exists $g, h \in G$ such that
+    $y = g \cdot x$ and $z = h \cdot y$. Then $z = h \cdot (g \cdot x) = (hg) \cdot x$, and since $hg \in G$, we have that $x \sim z$. So $\sim$ is
+    reflexive, symmetric, and transitive, and thus an equivalence relation. Then the equivalence class of $x$ under $\sim$ is the set
+    $[x] = \{ y \in X \mid y \sim x \} = \{ y \in X \mid \exists g \in G \;\; y = g \cdot x \} = \{ g \cdot x \mid g \in G \} = Gx$. So the orbits of 
+    $X$ under the action of $G$ are the equivalence classes of $\sim$, and thus form a partition of $X$. Equivalently, $|X| = \displaystyle \sum\limits_{i = 1}^k |Gx_i|$ where
+    $x_1, \dots, x_k$ are representatives of the distinct orbits of $X$ under the action of $G$.
+\end{proof}
+
+\begin{theorem}[Orbit-Stabilizer Theorem]
+    Let $G$ be a gropu acting on a set $X$, and let $x \in X$. Let $\faktor{G}{G_x}$ denote the set of left cosets
+    of $G_x$ in $G$. Then there is a bijection from $\faktor{G}{G_x}$ to $Gx$. In particular, if $G$ is finite, this means that
+    $$|G| = |Gx||G_x|.$$
+\end{theorem}
+
+\begin{proof}
+Consider the map $\phi: \faktor{G}{G_x} \to Gx$ defined by $\phi(gG_x) = g \cdot x$. Take two elements of $\faktor{G}{G_x}$, say
+$g_1G_x$ and $g_2G_x$. Suppose $g_1G_x = g_2G_x$. Then $g2 = g_1h$ for some $h \in G_x$. Then $\phi(g_2G_x) = g_2 \cdot x
+= (g_1h) \cdot x = g_1 \cdot (h \cdot x) = g_1 \cdot x = \phi(g_1G_x)$. So $\phi$ is well-defined. Now let $y \in Gx$. Then
+$y = g \cdot x$ for some $g \in G$. Then $\phi(gG_x) = g \cdot x = y$, so $\phi$ is surjective. Now suppose $\phi(g_1G_x) = \phi(g_2G_x)$. Then $g_1 \cdot x = g_2 \cdot x$. Then $g_2^{-1}g_1 \cdot x = x$, so $g_2^{-1}g_1 \in G_x$. Thus
+This means that $g_1 \cdot x = g_2 \cdot x$. Then $x = (g_1^{-1}g_2) \cdot x$, so $g_1^{-1}g_2 \in G_x$. So $g_1^{-1}g_2 = h$
+for some $h \in G_x$, but this means that $g_2 = g_1h$, so since cosets are disjoint, we have that $g_1G_x = g_2G_x$. So 
+$\phi$ is injective, and thus a bijection. In particular, if $G$ is finite, then $\left|\faktor{G}{G_x}\right| = |Gx|$. But by 
+Lagrange's Theorem, $\left|\faktor{G}{G_x}\right| = \dfrac{|G|}{|G_x|}$, so we conclude that $|G| = |Gx||G_x|$.
+\end{proof}
+
+\begin{corollary}
+    Let $G$ be a finite group acting on a set $X$, and let $x_1, \dots, x_k \in X$ be such that $Gx_j$ are the distinct
+    orbits. Then 
+    $$|X| = \displaystyle \sum\limits_{j = 1}^k [G : G_{x_j}].$$
+\end{corollary}
+\begin{proof}
+    Let $G$ be a finite group acting on a set $X$ and let $x_1, \dots, x_k \in X$ be such that $Gx_j$ are the distinct orbits.
+    Recall that $X$ is partitioned by the orbits of $X$ under the action of $G$, so 
+    $|X| = \displaystyle \bigsqcup_{j = 1}^k Gx_j$, which implies $|X| = \displaystyle \sum\limits_{j = 1}^k |Gx_j|$. By the Orbit-Stabilizer Theorem,
+    $|Gx_j| = \dfrac{|G|}{|G_{x_j}|} = [G : G_{x_j}]$, so we conclude that $|X| = \displaystyle \sum\limits_{j = 1 }^k [G : G_{x_j}]$.
+\end{proof}
+
+\begin{definition}[Conjugation Action]
+    Let $G$ be a group. Then $G$ acts on itself by \emph{conjugation}, defined by $g \cdot x = gxg^{-1}$ for all $g, x \in G$.
+    The orbit of $x$ under the action of $G$ is called the \emph{conjugacy class} of $x$, and the stabilizer of $x$ under the action of $G$
+    is called the \emph{centralizer} of $x$ in $G$, denoted $\mathrm{C}_G(x)$.
+\end{definition}
+
+\begin{remark}
+    It is easy to verify that the conjugation action of $G$ on itself is indeed a group action. By construction, the centralizer 
+    of $x$ in $G$ is the set of all elements of $G$ that commute with $x$. 
+\end{remark}
+
+\begin{definition}[Centralizer]
+    Let $G$ be a group and $H$ be a subset of $G$. The \emph{centralizer} of $H$ in $G$ is the set
+    $$\mathrm{C}_G(H) = \{ g \in G \mid ghg^{-1} = h \;\; \forall h \in H \}.$$
+    So the centralizer of $H$ in $G$ is the set of all elements of $G$ that commute with every element of $H$.
+\end{definition}
+
+\begin{definition}[Center]
+    Let $G$ be a group. The \emph{center} of $G$ is the set
+    $$Z(G) = \{ g \in G \mid gxg^{-1} = x \;\; \forall x \in G \}.$$
+    So the center of $G$ is the set of all elements of $G$ that commute with every element of $G$.
+\end{definition}
+
+\begin{definition}[Normalizer]
+    Let $G$ be a group and $H$ be a subgroup of $G$. The \emph{normalizer} of $H$ is the set
+    $$\mathrm{N}_G(H) = \{ g \in G \mid gHg^{-1} = H \}.$$
+\end{definition}
+
+\begin{definition}[Transitive]
+    Let $G$ be a group acting on a set $X$. The action is called \emph{transitive}
+    if there is only one orbit.
+\end{definition}
+
+\begin{remark}
+Clearly $H \unlhd \mathrm{N}_G(H)$, and for any $H \leq K \leq \mathrm{N}_G(H)$, we have that $H \unlhd K$. Further,
+$H \unlhd G$ if and only if $G = \mathrm{N}_G(H)$.
+\end{remark}
+
+\begin{theorem}[Class Equation]
+    Let $G$ be a finite group and $x_1, \dots, x_k \in G$ represent the distinct conjugacy classes of $G$ that are not
+    singletons. Then
+    $$|G| = |Z(G)| + \displaystyle \sum\limits_{j = 1}^k [G : \mathrm{C}_G(x_j)].$$
+\end{theorem}
+
+\begin{proof}
+    Let $G$ be a finite group and $x_1, \dots, x_n \in G$ represent the distinct conjugacy classes of $G$ where
+    $x_1, \dots, x_k$ are the non-singleton classes and $x_{k + 1}, \dots, x_n$ are the singleton classes. 
+    By the corollary to the Orbit-Stabilizer Theorem, we have that $|G| = \displaystyle \sum_{j=1}^n [G : \mathrm{C}_G(x_j)] = 
+    \displaystyle \sum_{j = 1}^k [G : \mathrm{C}_G(x_j)] + \displaystyle \sum_{j = k+1}^n [G : \mathrm{C}_G(x_j)]$. Now
+    $x_j$ is a singleton conjugacy class if and only if for all $g \in G$, we have that $gx_jg^{-1} = x_j$, so $x_j$ is in the center.
+    So $x_{k + 1}, \dots, x_n$ are precisely the elements of $Z(G)$, so $\displaystyle \sum_{j = k + 1}^n [G : \mathrm{C}_G(x_j)] = |Z(G)|$. Thus
+    we conclude that $|G| = |Z(G)| + \displaystyle \sum_{j = 1}^k [G : \mathrm{C}_G(x_j)]$.
+\end{proof}
+
+\begin{proposition}
+    Let $G$ be a group with $|G| = p^n$ for some prime $p$ and $n \in \mathbb{N}$. Then $Z(G) \neq \{ e \}$.
+\end{proposition}
+
+\begin{proof}
+    Let $G$ be a group with $|G| = p^n$ for some prime $p$ and $n \in \mathbb{N}$ and let $x_1, \dots, x_k \in G$ represent the distinct
+    conjugacy classes of $G$ that are not singletons. Then $[G : \mathrm{C}_G(x_j)] > 1$ for all $j$. In particular, this means that
+    $\dfrac{|G|}{|\mathrm{C}_G(x_j)|} > 1$, meaning that $|\mathrm{C}_G(x_j)| < |G| = p^n$. But $|\mathrm{C}_G(x_j)|$ divides $|G|$ by Lagrange's Theorem
+    because $\mathrm{C}_G(x_j) \leq G$, so $|\mathrm{C}_G(x_j)| \mid p^n$. So by the Fundamental Theorem of Arithmetic, 
+    $[G : \mathrm{C}_G(x_j)] = p^{m_j}$ for some $1 \leq m_j \leq n$. Recall by the Class Equation that
+    $|G| = |Z(G)| + \displaystyle \sum_{j = 1}^k [G : \mathrm{C}_G(x_j)]$. Since $p$ divides $[ G : \mathrm{C}_G(x_j)]$ for all $j$, we can write
+    $p^n = |Z(G)| + pS$ where $S$ is some integer. Then $|Z(G)| = p^n - pS = p(p^{n-1} - S)$, so $p$ divides $|Z(G)|$. So
+    $|Z(G)| = p \cdot t$ for some integer $t$. Since $|Z(G)| \geq 1$ because $e \in Z(G)$, we have that $t \geq 1$, so $|Z(G)| > 1$. Thus $Z(G) \neq \{ e \}$.
+\end{proof}
+
+\begin{lemma}
+Let $G$ be a group. If $\faktor{G}{Z(G)}$ is cyclic then $G$ is abelian.
+\end{lemma}
+\begin{proof}
+    Let $G$ be a group. Suppose $\faktor{G}{Z(G)}$ is cyclic. Then there exists $x \in G$ such that
+    $\faktor{G}{Z(G)} = \langle xZ(G) \rangle$.  Let $g, h \in G$. Then $g \in gZ(G) = (xZ(G))^a = x^aZ(G)$ for some
+    $a \in \mathbb{Z}$ and $h \in hZ(G) = (xZ(G))^b = x^bZ(G)$ for some $b \in \mathbb{Z}$. So $gh = 
+    x^a z_1 x^b z_2$ for some $z_1, z_2 \in Z(G)$. Since elements in the center commute, we can rewrite as
+    $gh = z_2 x^a x^b x_1 = z_2 x^{a + b} z_1 = z_2 x^{b + a} z_1 = z_2 x^b x^a z_1 = x^b z_2 x^a z_1 = hg$, so $G$ is abelian.
+\end{proof}
+
+\begin{proposition}
+    Let $G$ be a finite group. If $|G| = p^2$ for some prime $p$, then $G$ is abelian.
+\end{proposition}
+\begin{proof}
+    Let $G$ be a finite group with $|G| = p^2$ for some prime $p$. Then $Z(G) \neq \{ e \}$, and by Lagrange's Theorem,
+    $|Z(G)|$ divides $|G| = p^2$. So either $|Z(G)| = p$ or $|Z(G)| = p^2$. If $|Z(G)| = p^2$, then $Z(G) = G$ so $G$ is abelian.
+    If $|Z(G)| = p$, then $\faktor{G}{Z(G)}$ has order $\dfrac{|G|}{|Z(G)|} = \dfrac{p^2}{p} = p$, so $\faktor{G}{Z(G)}$ is cyclic. By the lemma, this
+    implies that $G$ is abelian, and in fact we have a contradiction since if $G$ is abelian, then $Z(G) = G$, so $|Z(G)| = p^2$, not $p$.
+\end{proof}
+
+\begin{proposition}
+Let $G$ be a non-abelian group of order $p^n$ for some prime $p$ and $n \in \mathbb{N}$. Then $|Z(G)| < p^{n-1}$.
+\end{proposition}
+\begin{proof}
+Let $G$ be a non-abelian group of order $p^n$ for some prime $p$ and $n \in \mathbb{N}$. By Lagrange's Theorem, 
+$|Z(G)| = p^k$ for some $0 \leq k \leq n$, but $k \neq n$ becuase $G$ is non-abelian. That is, $k \leq n - 1$. If
+$k = n - 1$, then $\left| \faktor{G}{Z(G)} \right| = \dfrac{|G|}{|Z(G)|} = \dfrac{p^n}{p^{n - 1}} = p$, so $\faktor{G}{Z(G)}$ is cyclic. By the lemma, this implies
+that $G$ is abelian, which is a contradiction. Thus $k < n - 1$, so $|Z(G)| < p^{n - 1}$.
+\end{proof}
+
+\begin{theorem}[Cauchy's Theorem]
+    Let $G$ be a finite group and $p$ be a prime dividing $|G|$. Then $G$ has a subgroup of order $p$.
+\end{theorem}
+\begin{proof}
+    Let $G$ be a finite group.
+
+    We begin by proving the theorem for the special case where $G$ is abelian. Let $p$ be a prime dividing $|G|$. So
+    $G = np$ for some $n \in \mathbb{N}$. We will use strong induction on $n$. If $n = 1$, then $|G| = p$ so $G$ itself is a subgroup
+    of order $p$. Now suppose any group of order $kp$ with $k < n$ has a subgroup of order $p$. Let $e \neq x \in G$.
+
+    If $p \mid |x|$, write $|x| = mp$ for some $m \in \mathbb{N}$. Then $|x^m| = p$ because if
+    $|x^m| = \ell < p$, then $x^{m\ell} = e$ but $m\ell < mp$ contradicting that $|x| = mp$, so $\langle x^m \rangle$ is a subgroup of $G$ of order $p$.
+
+    If $p \nmid |x|$, then consider $H = \langle x \rangle$. Since $G$ is abelian, $H \unlhd G$ so we can consider the quotient group
+    $\faktor{G}{H}$. Note that $\left| \faktor{G}{H} \right| = \dfrac{|G|}{|H|} = \dfrac{np}{|x|}$. Since $p \nmid |x|$, we write this as
+    $\left| \faktor{G}{H} \right| = p \cdot \dfrac{n}{|x|}$. Since $x \neq e$, we have that $\left| \faktor{G}{H} \right| < |G|$, so
+    $\left| \faktor{G}{H} \right| = mp$ for some $m < n$. By the inductive hypothesis, $\faktor{G}{H}$ has a subgroup of order $p$, say
+    $\faktor{N}{H}$ where $N \leq G$ and $\left| \faktor{N}{H} \right| = p$. Then $\faktor{N}{H}$ is cyclic, so $\faktor{N}{H} = \langle yH \rangle$ for some
+    $y \in N$, $y \notin H$, and $y^p \in H$. Then if $|y| = \ell$, we have that $(yH)^\ell = y^\ell H = H$, so since
+    $|yH| = p$, $p \mid \ell = |y|$. By the first case, $\langle y^{\ell/p} \rangle$ is a subgroup of $G$ of order $p$.
+
+    Now we will prove the theorem for the general case. We will use the same induction on $n$ as in the abelian case, and see that
+    the base case works. We resume after the inductive hypothesis. Let $x_1, \dots, x_k$ represent the distinct nontrivial conjugacy classes of $G$.
+
+    If $p \mid |\mathrm{C}_G(x_i)|$ for some $i$, then $|\mathrm{C}_G(x_i)| < np$. By the inductive hypothesis, 
+    $\mathrm{C}_G(x_i)$ and hence $G$ has a subgroup of order $p$.
+
+    If $p \nmid |\mathrm{C}{G(x_i)}$ for all $i$, then $p \mid \dfrac{|G|}{|\mathrm{C}_G(x_i)} = [G : \mathrm{C}_G(x_i)]$ for all $i$.
+    Recall that by the class equation $|G| = |Z(G)| + \displaystyle \sum_{i = 1}^k [G : \mathrm{C}_G(x_i)]$. Since $p$ also divides
+    $|G|$, we have that $p$ divides $|Z(G)|$. Since $Z(G)$ is abelian, by the first part of the proof, $Z(G)$ and hence $G$ has a subgroup of order $p$.
+\end{proof}
+
+\section{Sylow Theory}
+\begin{definition}[$p$-Group]
+    Let $p$ be a prime. A group $G$ is called a \emph{$p$-group} if every element of $G$ has order
+    $p^n$ for some $n \in \mathbb{N}_0$.
+\end{definition}
+\begin{proposition}
+    If $G$ is a finite group, then $G$ is a $p$-group if and only if $|G| = p^n$ for some $n \in \mathbb{N}_0$.
+\end{proposition}
+\begin{proof}
+Let $G$ be a finite group. 
+
+($\Rightarrow$) Suppose $G$ is a $p$-group. Then every element of $G$ has order $p^n$ for some $n \in \mathbb{N}_0$.
+Suppose for contradiction that $|G|$ has a prime divisor $q \neq p$. By Cauchy's Theorem, there exists $x \in G$ such that $|x| = q$. But $q$ is not
+a power of $p$, contradiction. Hence no prime other than $p$ divides $|G|$, so $|G| = p^n$ for some $n \in \mathbb{N}_0$.
+
+($\Leftarrow$) Suppose $|G| = p^n$. Let $x \in G$. By Lagrange's Theorem, $|x| \mid |G| = p^n$, so $|x| = p^k$ for some $k \in \mathbb{N}_0$.
+Thus $G$ is a $p$-group.
+\end{proof}
+
+\begin{lemma}
+Let $G$ be a finite group, $P \in \mathrm{Syl}_p(G)$, and $x \in G$ with $|x| = p^a$ for some
+$a \in \mathbb{N}$. Then $x \in N_G(P) \implies x \in P$.
+\label{lem:first}
+\end{lemma}
+\begin{proof}
+Let $G$ be a finite group, $P \in \mathrm{Syl}_p(G)$, and $x \in G$ with $|x| = p^a$ for some
+$a \in \mathbb{N}_0$. Suppose $x \in N_G(P)$. Consider $\langle xP \rangle \leq \faktor{N_G(P)}{P}$. 
+Then $(xP)^{p^a} = x^{p^a}P = P$, so the order of $xP$ must divide $p^a$. That is, $|xP| = p^b$ for some
+$b \in \mathbb{N}$. Note that $\langle xP \rangle = \faktor{H}{P}$ for some $P \leq H \leq N_G(P)$, so 
+$|H| = p^b|P|$ is a power of $p$, so $H$ is a $p$-subgroup of $G$. But $P \in \mathrm{Syl}_p(G)$, so we must have
+$b = 0$, so $xP = P \implies x \in P$.
+\end{proof}
+
+\begin{lemma}
+Let $G$ be a finite group and $H, K \leq G$. Define $S = \{ hkh^{-1} \mid h \in H \}$. Then
+$|S| = [H: N_G(K) \cap H]$. 
+\label{lem:second}
+\end{lemma}
+\begin{proof}
+Let $G$ be a finite group and $H, K \leq G$. Let $N = N_G(K) \cap H$, and define $\varphi: S \to \faktor{H}{N}$ by
+$hKh^{-1} \mapsto hN$. We can see that this map is well-defined and injective by seeing that $h_1Kh_1^{-1}= h_2Kh_2^{-1}
+\iff k = h_1^{-1}h_2Kh_2^{-1}h_1 = (h_2^{-1}h_1)^{-1}K(h_2^{-1}h_1) \iff h_1h^{-2} \in N \iff h_1N = h_2N$. The map is clearly
+surjective because if $hN \in \faktor{H}{N}$, simply take $\varphi(hKh^{-1})$. So $\varphi$ is a well-defined bijection, so
+$|S| = \left|\faktor{H}{N}\right| = [H : N_G(K) \cap H]$.
+\end{proof}
+
+\begin{theorem}[First Sylow Theorem]
+    Let $G$ be a finite group satisfying $|G| = p^n m$ where $p$ is prime, $p \nmid m$, and $n \in \mathbb{N}$. Then
+    $G$ has a subgroup of order $p^n$. In this case, we call a subgroup of order $p^n$ a \emph{Sylow $p$-subgroup}.
+\end{theorem}
+\begin{proof}
+    Let $G$ be a finite group satisfying $|G| = p^n m$ where $p$ is prime, $p \nmid m$, and $n \in \mathbb{N}$.
+    Define $S = \{ A \subseteq G \mid |A| = p^n \}$. Then $G$ acts on $S$ by
+    $g \cdot A = \{ ga \mid a \in A \}$ because $e \cdot A = \{ ea \mid a \in A \} = \{ a \mid a \in A\} = A$, and
+    $g \cdot (h \cdot A) = g \cdot \left( \{ ha \mid a \in A \} \right) = 
+    \{ g(ha) \mid a \in A \} = \{ (gh)a \mid a \in A \} = (gh) \cdot A$. Note that the map $a \mapsto ga$ is a bijection because $G$ is a group, so
+    $|gA| = |A|$, and so $gA \in S$. A simple combinatorics argument gives us that $|S| = \binom{p^nm}{p^n}$. We will note that this quantity
+    is not divisible by $p$. By the corollary to the Orbit-Stabilizer Theorem, $|S| = \displaystyle \sum\limits_{i = 1}^k \dfrac{|G|}{\left|G_{A_i}\right|}$ where
+    $A_1, \dots, A_k$ represent the distinct orbits. So $|S| = \displaystyle \sum\limits_{i = 1}^k \dfrac{p^n m}{\left|G_{A_i}\right|}$, implying that 
+    $p^n \mid \left|G_{A_i}\right|$ for some $i$ as $|S|$ is not divisible by $p$. So $p^n \leq |G_{A_i}|$. Let $a \in A$. Then 
+    $\forall g \in G_{A_i} \;\; g \cdot A_i = A_i$, so $ga \in A_i$ implies that $g \in A_ia^{-1} \;\; \forall g \in G_{A_i}$, which in
+    turn implies that $G_{A_i} \subseteq A_i a^{-1}$. So $|G_{A_i}| \leq |A_i a^{-1}| = |A_i| = p^n$, and so $|G_{A_i}| = p^n$. Since
+    stabilizers are subgroups, $G_{A_i}$ is a Sylow $p$-subgroup of $G$.
+\end{proof}
+
+\begin{definition}
+    Let $G$ be a finite group. $\mathrm{Syl}_p(G)$ is the set of all Sylow $p$-subgroups of $G$. We denote
+    $|\mathrm{Syl}_p(G)|$ by $n_p(G)$, and usually $n_p$ when the context is obvious.
+\end{definition}
+
+\begin{proposition}
+    Let $G$ be a finite group. $G$ acts on $\mathrm{Syl}_p(G)$ by conjugation.
+\end{proposition}
+\begin{proof}
+Let $G$ be a finite group. Let $g, h \in G$ and $P \in \mathrm{Syl}_p(G)$. Note that conjugation on $\mathrm{Syl}_p(G)$ is well-defined because
+if $P$ is a Sylow $p$-subgroup, then $gPg^{-1}$ is also a subgroup of $G$ with $|gPg^{-1}| = |P| = p^n$.
+Further, 
+$e \cdot P = ePe^{-1} = P$ and $g \cdot (h \cdot P) = 
+g(hPh^{-1})g^{-1} = (gh)P(gh)^{-1} = (gh) \cdot P$.
+\end{proof}
+
+\begin{theorem}[Second Sylow Theorem]
+    Let $G$ be a finite group. If $P_1, P_2 \in \mathrm{Syl}_p(G)$, then there exists $g \in G$ such that
+    $P_2 = gP_1g^{-1}$. Equivalently, $G$ acts transitively on $\mathrm{Syl}_p(G)$ via conjugation.
+\end{theorem}
+\begin{proof}
+Let $G$ be a finite group, $P$ be a Sylow $p$-subgroup of $G$, and suppose that $|G| = p^r m$ with $|P| = p^r$.
+Let $\mathcal{S} = \{P = P_1, P_2, \dots, P_k \}$ consist of the distinct conjugates of $P$ in $G$. By
+Lemma~\ref{lem:second}, $k = [G : N(P)]$. Notice that $|G| = p^r m = |N(P)| \cdot [G : N(P)] = |N(P)| \cdot k$.
+Since $p^r$ divides $|N(P)|$, $p$ cannot divide $k$. Let $Q$ be any other Sylow $p$-subgroup. Consider the
+$Q$-conjugacy classes of each $P_i$. Clearly, these conjugacy classes partition $\mathcal{S}$. The size
+of the partition containing $P_i$ is $[Q : N(P_i) \cap Q]$ by Lemma~\ref{lem:second}, and Lagrange's Theorem
+tells us that $|Q| = [Q : N(P_i) \cap Q][N(P_i) \cap Q]$. Thus $[Q: N(P_i) \cap Q]$ must be a divisor of
+$|Q| = p^r$. Hence the number of conjugates in every equivalence class of the partition is a power of $p$. 
+However, since $p$ does not divide $k$, one of these equivalence classes must contain only a single
+Sylow $p$-subgroup, say $P_j$. In this case, $x^{-1} P_j x = P_j$ for all $x \in Q$. By Lemma~\ref{lem:first},
+$P_j = Q$. So $Q \in \mathcal{S}$. Thus, all Sylow $p$-subgroups of $G$ are conjugate.
+\end{proof}
+
+\begin{corollary} 
+    Let $G$ be a finite group and $P \in \mathrm{Syl}_p(G)$. Then $P \unlhd G$ if and only if $n_p = 1$.
+\end{corollary}
+
+\begin{proof}
+    Let $G$ be a finite group and $P \in \mathrm{Syl}_p(G)$. Note that $P \unlhd G \iff
+    gPg^{-1} = P \;\; \forall g \in G \iff \{ gPg^{-1} \mid g \in G \} = \{ P \}$, which by the Second Sylow Theorem
+    occurs if and only if $\mathrm{Syl}_p(G) = \{ P \}$, which is equivalent to saying $n_p = 1$.
+\end{proof}
+
+\begin{proposition}
+    If $G$ is a finite abelian group, it has a unique Sylow $p$-subgroup for every prime $p$ dividing $|G|$.
+\end{proposition}
+
+\begin{theorem}[Third Sylow Theorem]
+    Let $G$ be a finite group. If $p$ is a prime dividing $|G|$, then $n_p \equiv 1 \pmod{p}$ and $n_p \mid |G|$.
+\end{theorem}
+\begin{proof}
+    Let $G$ be a Sylow $p$-subgroup acting on $\text{Syl}_p(G)$ by conjugation.
+    From the proof of the Second Sylow Theorem, the only $P$-conjugate of $P$ is itself and the order
+    of the other $P$-conjugacy classes is a power of $p$. Each $P$-conjugacy class contributes a positive power of $p$ toward
+    $|\text{Syl}_p(G)| = n_p$ except the equivalence class $\{ P \}$. Since $n_p$ is the sum of
+    positive powers of $p$ and $1$, $|S| \equiv 1 \pmod{p}$. Now suppose that $G$ acts on 
+    $\text{Syl}_p(G)$ by conjugation. Since all Sylow $p$-subgroups are conjugate, there can only be one orbit under this action. 
+    So for $P \in \text{Syl}_p(G)$, $n_p = |\text{orbit of }P| = [G : N(P)]$ by Lemma~\ref{lem:second}.
+    But $[G: N(P)]$ is a divisor of $|G|$. So $n_p \mid |G|$.
+\end{proof}
+
+\begin{definition}[Simple Group]
+A group $G$ is simple if there are no nontrivial proper normal subgroups.
+\end{definition}
+
+\begin{proposition}
+Let $G$ be a group. If $|G| = pq$ where $p \neq q$ are prime, then $G$ is not simple.
+\end{proposition}
+\begin{proof}
+Let $G$ be a group with $|G| = pq$ where $p \neq q$ are prime. Without loss of generality, let $p < q$.
+By the First Sylow Theorem, $G$ contains a subgroup $H$ of order $q$. The number of conjugates of $H$ divides
+$pq$ and is equal to $1 + kq$ for $k = 0, 1, \dots .$ However, $1 + q$ is already too large to divide the order of the
+group; hence, $H$ can only be conjugate to itself. That is, $H$ must be normal in $G$, so $G$ is not simple.
+\end{proof}
+
+\begin{example}
+    To show that there are no simple groups of order $108$, consider the prime factorizatization of $108$:
+    $108 = 2^2 \times 3^3$. Suppose $G$ was a group of order $108$. By the Third Sylow Theorem, $n_3 \in \{1, 4 \}$.
+    If $n_3 = 1$, then the unique Sylow $3$-subgroup of order $27$ would be normal in $G$. If $n_3 = 4$, then consider
+    the group homomorphism $\varphi: G \to S_{\text{Syl}_p(G)}$ induced by the conjugation of $G$ on $\text{Syl}_p(G)$.
+    By the Second Sylow Theorem, the action is transitive, so $\varphi$ cannot be the trivial homomorphism as otherwise
+    $gPg^{-1} = P$ for all Sylow $3$-subgroups $P$ and $g \in G$. Further, $\varphi$ cannot be injective by the Pigeonhole Principle
+    as $|G| = 108 > 24 = |S_{\text{Syl}_p(G)}|$. So $\ker \varphi \neq \{ e \}$, so $\ker \varphi$ is a proper nontrivial normal subgroup of $G$.
+    So $G$ is not simple in all cases.
+\end{example}
+
+\section{Finite and Finitely Generated Abelian Groups}
+\begin{definition}[Direct Product]
+    Let $(G, \times)$ and $(H, \ast)$ be groups. Then the \emph{direct product} of $G$ and $H$ is
+    $G \times H = \{ (g, h) \mid g \in G, h \in H \}$, which is a group under the operation
+    $(g_1, h_1) \cdot (g_2, h_2) = (g_1 \times g_2, h_1 \ast h_2)$.
+\end{definition}
+
+\begin{remark}
+$G$ and $H$ are isomorphic to a subgroup of $G \times H$ via $G \cong \{ (g, e_H) \mid g \in G \}$ and
+$H \cong \{ (e_G, h) \mid h \in H \}$, but we also call these $G$ and $H$ abusing notation. This can be extended to prodcuts:
+$$G = G_1 \times G_2 \times \cdots \times G_n$$. Then $$\faktor{G}{G_i} \cong G_1 \times \cdots \times G_{i - 1} \times G_{i + 1} \times \cdots \times G_n$$
+and $|(g_1, \dots, g_n)| = \text{lcm}(|g_1|, \dots, |g_n|)$.
+\end{remark}
+
+\begin{proposition}[Classification of Cyclic Groups]
+    For each $n \in \mathbb{N}$, there is a unique \emph{cyclic group} of order $n$ up to isomorphism. This is usually
+    written as $\faktor{\mathbb{Z}}{n\mathbb{Z}}$ for additive notation or $C_n$ when using multiplicative/generic notation.
+\end{proposition}
+
+\begin{theorem}[Chinese Remainder Theorem]
+    Let $n, m \in \mathbb{Z}$ satisfy $\gcd (n, m) = 1$. Then $C_{mn} \cong C_m \times C_n$.
+\end{theorem}
+
+\begin{lemma}
+    Let $G$ be a finite abelian group. If $H, K \leq G$ with $H \cap G = \{ e \}$, then $HK = \{ hk \mid h \in H, k \in K \} \cong H \times K$.
+\end{lemma}
+\begin{proof}
+    Let $G$ be a finite abelian group and $H, K \leq G$ with $H \cap G = \{ e \}$. It is easy to show that
+    $HK \leq G$ by the 1-Step Subgroup Test. Moreover, $HK = \displaystyle \bigcup\limits_{h \in H} hK$.
+    So $|HK| = |K|N$ where $N$ is the number of distinct cosets $hK$ for $h \in H$. Note that $h_1K = h_2K$ if and only if
+    $h_1^{-1} h_2 \in K$ which clearly occurs if and onyl if $h_1^{-1}h_2 \in H \cap K$, which is equivalent to
+    $h_1(H \cap K) = h_2(H \cap K)$. So $N = [H : H \cap K] = \dfrac{|H|}{|H \cap K|} = |H|$. Each $hk \in HK$ is represented uniquely
+    by $h \in K$, $k \in K$, so we can construct a map
+    $\varphi: HK \to H \times K$ by $hk \mapsto (h, k)$. Since elements in $HK$ are uniquely represented by $hk$ for
+    $h \in H$ and $k \in K$, we get that $\varphi$ is well-defined and injective, and it is clearly surjective. 
+    Let $h_1k_1, h_2k_2 \in HK$. Then $\phi(h_1k_1h_2k_2) = \phi(h_1h_2k_1k_2) = (h_1h_2, k_1k_2) = 
+    (h_1, k_1)(h_2, k_2) = \phi(h_1k_1)\phi(h_2k_2)$. Thus $HK \cong H \times K$.
+    $|HK| = |H||K|$.
+\end{proof}
+
+
+\begin{theorem}[Fundamental Theorem of Finite Abelian Groups]
+    Let $G$ be a finite abelian group of order $n \geq 2$. Then there exist integers $a_i \leq 2$ with
+    $\displaystyle \prod\limits_{i = 1}^k a_i = n$ and $a_1 \mid a_2 \mid a_3 \mid \cdots \mid a_k$ such that
+    $G \cong C_{a_1} \times C_{a_2} \times \cdots \times C_{a_k}$. The $a_i$ are called \emph{invariant factors} and two finite abelian
+    groups are isomorphic if and only if they have the same invariant factors. Moreover, there exist prime powers $p_1^{b_1}, \dots, p_\ell^{b_\ell}$, not necessarily distinct,
+    such that $\displaystyle \prod\limits_{i = 1}^\ell p_i^{b_i} = n$ such that $G \cong C_{p_1^{b_1}} \times \cdots \times C_{p_\ell^{b_\ell}}$. The
+    $p_i^{b_i}$ are called \emph{elementary divisors} of $G$ and two finite abelian groups are isomorphic if and only if they have the same elementary divisors.
+\end{theorem}
+\begin{proof}
+    Let $G$ be a finite abelian group with $|G| = p_1^{e_1}\cdots p_k^{e_k}$ where $p_i$ are distinct primes.
+    Since $G$ is abelian, $n_{p_i} = 1$ for all $i$ by the Second Sylow Theorem. So $G$ has a unique
+    Sylow $p_i$-subgroup for each $1 \leq i \leq k$ of order $p_1^{e_i}, \dots, p_k^{e_k}$ respectively.
+    Call these $\mathcal{P}_1, \dots, \mathcal{P}_k$. Note that $G$ is abelian and
+    $\mathcal{P}_1\cdots\mathcal{P}_k = \{ a_1 \cdots a_k \mid a_i \in \mathcal{P}_i \} \leq G$ and since 
+    $\mathcal{P}_i \cap \mathcal{P_j} = \{ e \}$, the previous lemma gives us that $\mathcal{P}_1 \times \cdots \times \mathcal{P}_k \cong \mathcal{P}_1 \cdots \mathcal{P}_k \leq G$.
+    So since $|G| = |\mathcal{P}_1 \times \cdots \times \mathcal{P}_k|$, we have $G \cong \mathcal{P}_1 \times \cdots \times \mathcal{P}_k$. Since all abelian 
+    $p$-groups must decompose into a direct product of cyclic subgroups, $G$ must as well, so we proven existence of elementary divisors.
+\end{proof}
+
+\begin{example}
+Let $n = 540 = 2^2 \times 3^3 \times 5$. We can classify all finite abelian groups of this order.
+
+Using elementary divisors, we have $5$, which immediately requires $C_5$. For $2^2$, we have either
+$C_4$ or $C_2 \times C_2$. For $3^3$, we have $C_27$, $C_3 \times C_3 \times C_3$, and $C_9 \times C_3$. So all
+abelian groups of order $540$ must be isomorphic to exactly one of the following:
+\begin{enumerate}
+    \item $C_4 \times C_{27} \times C_5$
+    \item $C_4 \times C_9 \times C_3 \times C_5$
+    \item $C_4 \times C_3 \times C_3 \times C_3 \times C_5$
+    \item $C_2 \times C_2 \times C_{27} \times C_5$
+    \item $C_2 \times C_2 \times C_9 \times C_3 \times C_5$
+    \item $C_2 \times C_2 \times C_3 \times C_3 \times C_3 \times C_5$.
+\end{enumerate}
+
+Using invariant factors, we could use $a_1 = 540$, $a_1, a_2 = 2, 270$, $a_1, a_2 = 3, 180$, 
+$a_1, a_2 = 6, 90$, $a_1, a_2, a_3 = 3, 3, 60$, and $a_1, a_2, a_3 = 3, 6, 30$.
+
+To go from invariant factors to elementary divisors, factor each $a_i$ into a product of prime powers with distinct
+prime bases, then gather all prime powers.
+
+$540 = 2^2 \times 3^3 \times 5^1 \to 2^2, 3^3, 5$ so $C_{540} \cong C_4 \times C_{27} \times C_5$,
+$270, 2 = 2 \times 3^3 \times 5^1, 2 \to 2, 2, 3^3, 5$ so $C_{2} \times C_{270} \cong C_{2} \times C_{2} \times C_{27} \times C_5$.
+$C_3 \times C_{180} \cong C_{4} \times C_9 \times C_3 \times C_5$, 
+$C_6 \times C_{90} \cong C_2 \times C_2 \times C_9 \times C_3 \times C_5$, 
+$C_3 \times C_3 \times C_{60} \cong C_4 \times C_2 \times C_3 \times C_3 \times C_3 \times C_3$, 
+$C_3 \times C_6 \times C_{30} \cong C_2 \times C_2 \times C_3 \times C_3 \times C_3 \times C_5$.
+
+To go from elementary divisors to invariant factors, first multiply the largest prime power
+from each base with each other, then the second largest, etc.
+
+If a group $G = \faktor{\mathbb{Z}}{10\mathbb{Z}} \times \faktor{\mathbb{Z}}{9\mathbb{Z}} \times \faktor{\mathbb{Z}}{6\mathbb{Z}}$,
+the order of $|G|$ can be computed ot be $540$. Factoring $10$, $9$, and $6$ into prime powers with distinct bases,
+we get $\faktor{\mathbb{Z}}{10\mathbb{Z}} = \faktor{\mathbb{Z}}{5\mathbb{Z}} \times \faktor{\mathbb{Z}}{2\mathbb{Z}}$ and
+$\faktor{\mathbb{Z}}{6\mathbb{Z}} = \faktor{\mathbb{Z}}{2\mathbb{Z}} \times \faktor{\mathbb{Z}}{3\mathbb{Z}}$. So
+$G \cong C_2 \times C_2 \times C_3 \times C_5 \times C_9$.
+\end{example}
+
+\begin{proposition}
+The number of isomorphism classes of finite abelian groups of order $n$ is given by the product of the partition
+function $p(e_i)$ evaluated at each exponent $e_i$ in the prime factorization of $n$.
+\end{proposition}
+
+\begin{definition}[Generated Group]
+    Group $G$ is \emph{generated by $S$} $\subseteq G$ if $G$ is the smallest subgroup
+    of $G$ containing $S$. Write $G = \langle S \rangle$ if $G$ is generated by $S$. If $S$ is finite,
+    we call $G$ \emph{finitely generated}.
+\end{definition}
+
+\begin{remark}
+    All finite groups are finitely generated because $G = \langle G \rangle$. Infinite groups can be 
+    but are not necessarily. For example, all infinite cyclic groups are finitely generated.
+\end{remark}
+
+\begin{theorem}[Fundamental Theorem of Finitely Generated Abelian Groups]
+    Let $G$ be a finitely generated abelian group. Then 
+    $$G = \mathbb{Z}^r \times T$$
+    where $T$ is a finite abelian group and $r$ is called the \emph{rank}.
+\end{theorem}
+
+\begin{definition}[Subnormal Series]
+    Let $G$ be a group. A \emph{subnormal series of $G$} is a finite sequence of subgroups
+    $H_i \leq G$, where $H_0 = \{ e \}$, $H_n = G$, such that $H_i \unlhd H_{i+1}$:
+    $$ \{e \} = H_0 \unlhd H_1 \unlhd \cdots \unlhd H_n = G.$$
+    Two subnormal series are \emph{isomorphic} if they have the same quotient groups (up to permutation).
+\end{definition}
+
+\begin{definition}[Composition Series]
+    Let $G$ be a group. A \emph{composition series of $G$} is a subnormal series $ \{H_i \}$ such that
+    $\faktor{H_{i+1}}{H_i}$ is simple for each $i$.
+\end{definition}
+
+\begin{example}
+    Consider $G = S_5$. Then $\{e \} \unlhd A_5 \unlhd S_5$, and
+    $\faktor{S_5}{A_5} \cong \faktor{\mathbb{Z}}{2\mathbb{Z}}$ which is simple and
+    $\faktor{A_5}{\{ e \}} \cong A_5$ which is also simple. In fact, for all $n \geq 5$, 
+    $\{ e \} \unlhd A_n \unlhd S_n$ is always a composition series for $S_n$.   
+\end{example}
+
+\begin{remark}
+    If $G$ is finite, then any subnormal series for $G$ can be extended to a composition series.
+    Suppose $\{ H_i \}$ is a subnormal series. If $\faktor{H_{i+1}}{H_i}$ is not simple, then there exists some
+    $\faktor{K_{i+1}}{H_i} \unlhd \faktor{H_{i+1}}{H_i}$ with $H_1 \unlhd K_{i+1} \unlhd H_{i+1}$ by the correspondence theorem.
+    Since $G$ is finite, we can just "fill in the gaps" until a composition series is obtained.
+\end{remark}
+
+\begin{theorem}[Jordan--H\"older Thoerem]
+    Any two composition series of a group $G$ are isomorphic.
+\end{theorem}
+
+\begin{definition}[Solvable]
+    A group $G$ is called \emph{solvable} if it has a subnormal series $\{H_i \}$ such that
+    $\faktor{H_{i+1}}{H_i}$ is abelian for all $i$.
+\end{definition}
+
+\begin{remark}
+    Any abelian $G$ is solvable, and $S_n$ is not solvable for all $n \geq 5$.
+\end{remark}
+
+\section{Field Extensions}
+\begin{definition}[Field Extension]
+    If $F, K$ are fields and $F \subseteq K$, then $K$ is a 
+    \emph{field extension} of $F$, denoted $K/F$. If $F \subseteq K$ is a field extension, $K$
+    is an \emph{$F$-vector space}. The \emph{degree} of a field extension $K/F$ is the dimension
+    of $K$ as a vector space over $F$, notated $[K : F] = \dim_F K$. 
+\end{definition}
+
+\begin{theorem}[Tower Rule]
+    Let $F \subseteq E \subseteq L$ be fields. If $[L:F]$ is finite, then
+    $[L:F] = [L:E][E:F]$.
+\end{theorem}
+\begin{proof}
+    Suppose $[L:E] = m$ and $\{ \alpha_1, \dots, \alpha_m \}$ is a basis for $L/E$.
+    Further suppose $[E:F] = n$ and $\{\beta_1, \dots, \beta_n \}$ is a basis for $E/F$.
+    We claim $B = \{\alpha_i \beta_J \mid 1 \leq i \leq m, 1 \leq j \leq n \}$ is a basis for $L/F$, Since $|B| = mn$, this would complete the proof.
+    Let $\ell \in L$. Then $\ell = \displaystyle \sum\limits_{i = 1}^m k_i\alpha_i$ with $k_i \in E$. For each
+    $1 \leq i \leq m$, $k_i = \displaystyle \sum\limits_{j = 1}^n f_{ij} \beta_j$ with $f_{ij} \in F$.
+    So $\ell = \displaystyle \sum\limits_{i = 1}^m \sum\limits_{j = 1}^n f_{ij} \alpha_i \beta_j$. So $B$ spans $L$ over $F$.
+    Suppose $\exists f_{ij} \in F$ such that $0 = \displaystyle \sum\limits_{i=1}^m \sum\limits_{j = 1}^n f_{ij} \alpha_i \beta_j = 
+    \displaystyle \sum\limits_{i=1}^m \left( \displaystyle \sum\limits_{j = 1}^n f_{ij} \beta_j \right) \alpha_i \implies \displaystyle \sum\limits_{j = 1}^n f_{ij} \beta_j = 0 \;\; \forall i$ since $\{ \alpha_i \}$ is linearly independent over $E$. So
+    $\forall i \;\; f_{ij} = 0 \;\; \forall j$ since $\{ \beta_j \}$ is linearly independent over $F$, so $f_{ij} = 0$ for all $i$ and all $j$, so $B$ is
+    $F$-linearly independent, and thus $B$ is a basis for $L/F$.
+\end{proof}
+
+\begin{proposition}
+    Every field has a subfield that is isomorphic to either $\mathbb{Q}$ or $\faktor{\mathbb{Z}}{p\mathbb{Z}}$.
+\end{proposition}
+
+\begin{definition}[Adjoin]
+    Given $F \subseteq E$ fields, if $\alpha_1, \dots, \alpha_n \in E$, we define
+    $K = F(\alpha_1, \dots, \alpha_n)$ to be the smallest subfield of $E$ that contains $F$ and
+    $\alpha_1, \dots, \alpha_n$.
+\end{definition}
+
+\begin{example}
+    Consider $\mathbb{Q} \subseteq \mathbb{Q}(i) \subseteq \mathbb{C}$. Observe that
+    $K = \{ a + bi \mid a, b \in \mathbb{Q} \} \subseteq \mathbb{Q}(i)$. But $K$ is a subfield since it is closed under subtraction, multiplication, and division
+    by nonzero elements. Thus $K = \mathbb{Q}(i)$. Further, $[\mathbb{Q}(i) : \mathbb{Q}] = 2$ since $\{ 1, i\}$ is a $\mathbb{Q}$-basis. Note that $p(x) = x^2 + 1 \in \mathbb{Q}[x]$ is irreducible, but $p(x) = x^2 + 1 \in \mathbb{Q}(i)[x]$ is reducible as $(x+i)(x-i)$. In fact, 
+    $K = \mathbb{Q}(i)$ is the smallest field in which this occurs.
+\end{example}
+
+\begin{lemma}
+    If $\psi: F[x] \to K \subseteq F$ is a ring homomorphism with $\psi(1) = 1$ and $f \in F[x]$, then $\psi(f(x)) = f(\psi(x))$.
+\end{lemma}
+\begin{proof}
+    TODO
+\end{proof}
+
+\begin{theorem}[Kronecker's Theorem]
+    Let $F$ be a field and $p(x) \in F[x]$ be non-constant and irreducible over $F$. Then there exists an extension field $K$ of $F$ (up to isomorphism) containing a root of $p(x)$.
+\end{theorem}
+\begin{proof}
+    Since $p(x)$ is irreducible, the principal ideal $(p(x)) \subseteq F[x]$ is maximal, so $K = F[x]/(p(x))$ is a field. We claim that
+    $K$ contains $F$ up to isomorphism. Define $\varphi: F \overset{i}{\longrightarrow} F[x] \overset{\pi}{\longrightarrow} F[x]/(p(x)) = K$, i.e.
+    $\varphi(a) = a + (p(x))$.
+    Then $\varphi$ is a ring homomorphism: $\varphi(a+b) = (a + b) + (p(x)) = a + (p(x)) + b + (p(x)) = \varphi(a) + \varphi(b)$ and
+    $\varphi(a)\varphi(b) = (a + (p(x)))(b+(p(x))) = (ab) + (p(x)) = \varphi(ab)$. Note $\varphi$ is not the zero map since
+    $\varphi(1) = 1 + (p(x)) \neq (p(x))$ since $1 \notin (p(x))$ since $(p(x))$ is maximal. $\varphi$ is injective since if
+    $\ker \varphi \neq \{ 0 \}$, it would be a nontrivial ideal of $F$, but $F$ is a field so that cannot occur. Thus
+    $F \cong \varphi(F) \subseteq K$. To see that $K$ contains a root of $p(x)$, let $\alpha = x + (p(x))$.
+    Then $\alpha = \pi(x)$ where $\pi: F[x] \to K$ is a homomorphism, so $p(\alpha) = p(\pi(x)) = \pi(p(x)) = p(x) + (p(x)) = (p(x))$ which is the
+    additive identity of $K$. Thus $\alpha$ is a root of $p(x)$.
+\end{proof}
+
+\begin{proposition}
+    Let $F$ be a field and $p(x) \in F[x]$ be an irreducible polynomial of degree $n \geq 1$. Then
+    \begin{enumerate}
+        \item $K = F[x]/(p(x))$ is a degree $n$ field extension of $F$ up to isomorphism with basis $\{ 1, \theta, \theta^2, \dots, \theta^{n-1} \}$ where $\theta = x + (p(x)) \in K$. So $K = \{ a_{n-1} \theta^{n-1} + \cdots + a_1 \theta + a_0 \mid a_i \in F \}$.
+        \item If $E$ is a field extension of $F$ and $\alpha \in E$ is a root of $p(x)$, then $K = F[x]/(p(x)) \cong F(\alpha) \subseteq E$. In particular, $F(\alpha) = \{ a_{n-1} \alpha^{n-1} + \cdots + a_1 \alpha + a_0 \mid a_i \in F \}.$
+    \end{enumerate}
+\end{proposition}
+
+\begin{example}
+    We have seen that $\mathbb{Q}(i) = \{ a + bi \mid a,b \in \mathbb{Q} \}$,
+    $p(x) = x^2 + 1 \in \mathbb{Q}[x]$ is irreducible, and $i \in \mathbb{C}$ is a root. So
+    $\mathbb{Q}(i) \cong \mathbb{Q}[x]/(x^2+1)$.
+\end{example}
+\begin{example}
+    $p(x) = x^2 - 2 \in \mathbb{Q}[x]$ is irreducible, with $\sqrt{2} \in \mathbb{R}$ as a root. Since
+    $\mathbb{Q} \subseteq \mathbb{R}$, we have $\mathbb{Q}(\sqrt{2}) \cong \mathbb{Q}[x]/(x^2-2) = \{ a + b\theta \mid a,b \in \mathbb{Q} \}$
+    so $\mathbb{Q}(\sqrt{2}) = \{ a + b \sqrt{2} \mid a, b \in \mathbb{Q} \}$.
+\end{example}
+\begin{example}
+    Consider $\mathbb{F}_2$. Then $p(x) = x^2 + x + 1 \in \mathbb{F}_2(x)$ is irreducible.
+    $K = \mathbb{F}_2[x]/(x^2+x+1)$ is a field of degree $2$ over $\mathbb{F}_2$ with basis
+    $\{ 1, \overline{x}\}$ where $\overline{x} = x + (x^2+x+1)$. So $K = \{\overline{0}, \overline{1}, \overline{x}, \overline{x+1} \}$. Writing
+    $\alpha$ for a root of $p(x)$, $K \cong \mathbb{F}_2(\alpha) = \{ a + b\alpha \mid a, b \in \mathbb{F}_2 \} = \{ 0, 1, \alpha, \alpha + 1 \}$. 
+    \begin{center}
+    \begin{tabular}{c|cccc}
+    $+$ & $0$ & $1$ & $\alpha$ & $\alpha+1$ \\ \hline
+    $0$ & $0$ & $1$ & $\alpha$ & $\alpha+1$ \\ 
+    $1$ & $1$ & $0$ & $\alpha+1$ & $\alpha$ \\ 
+    $\alpha$ & $\alpha$ & $\alpha+1$ & $0$ & $1$ \\ 
+    $\alpha + 1$ & $\alpha+1$ & $\alpha$ & $1$ & $0$ \\ 
+    \end{tabular}
+    \end{center}
+    \begin{center}
+    \begin{tabular}{c|cccc}
+    $\cdot$ & $0$ & $1$ & $\alpha$ & $\alpha+1$ \\ \hline
+    $0$ & $0$ & $0$ & $0$ & $0$ \\ 
+    $1$ & $0$ & $1$ & $\alpha$ & $\alpha+1$ \\ 
+    $\alpha$ & $0$ & $\alpha$ & $\alpha+1$ & $1$ \\
+    $\alpha + 1$ & $0$ & $\alpha+1$ & $1$ & $\alpha$ \\ 
+    \end{tabular}
+    \end{center}
+\end{example}
+
+\begin{definition}[Algebraic and Transcendental]
+    Let $F \subseteq E$ be a field extension. $\alpha \in E$ is \emph{algebraic over $F$} if $f(\alpha) = 0$ for some $f \in F[x]$.
+    Otherwise, $\alpha$ is \emph{transcendental over $F$}.
+\end{definition}
+\begin{example}
+    Take $\alpha = \sqrt{2+\sqrt{3}}$, so $\alpha^2 = 2 + \sqrt{3}$ so $(\alpha^2 - 2)^2 = 3$, which means
+    $\alpha^4 - 4\alpha^2 + 1 = 0$. So $\alpha$ is algebraic over $\mathbb{Q}$.
+\end{example}
+
+\begin{proposition}[Existence and Uniqueness of a Minimal Polynomial]
+    If $\alpha \in E$ is algebraic oer $F$, then there exists a unique monic irreducible polynomial
+    $p(x) \in F[x]$ with $p(\alpha) = 0$. Moreover, for any $f \in F[x]$, $f(\alpha) = 0$ if and only if $f(x)$ is a multiple of $p(x)$ in $F[x]$.
+    $p(x)$ is called the \emph{minimal polynomial of $\alpha$ over $F$}.
+\end{proposition}
+\begin{proof}
+    Let $g \in F[x]$ have least possible degree $d$ with $g(\alpha) = 0$ and write $a_d \in F$ for the leading coefficient of $g$.
+    Define $p(x) = \dfrac{1}{a_d}g(x) \in F[x]$ which is monic and satisfies $p(\alpha) = 0$. Suppose
+    $p(x) = h_1(x)h_2(x)$ with $h_1,h_2 \in F[x]$. This implies that either $h_1(\alpha) = 0$ or
+    $h_2(\alpha) = 0$ since $F[x]$ is an integral domain. Since $d$ is minimal, one of $h_i$ is a unit and the other has degree $d$, so $p$ is irreducible.
+    If $f \in F[x]$ has $f(\alpha) = 0$, then by the division algorithm, $f(x) = p(x)q(x) + r(x)$ where $\deg r < d$.
+    But note that $0 = r(\alpha)$, so $r$ is the zero polynomial, so $p(x)$ divides $f(x)$. So if $f$ is also irreducible and monic, then $f = p$.
+\end{proof}
+
+\begin{corollary}
+    If $F \subseteq E \subseteq L$ are fields and $\alpha \in L$ is algebraic over $F$, then the minimal polynomial of
+    $\alpha$ over $f$, $p_{F, \alpha}(x)$ is a multiple of the minimal polynomial of $\alpha$ over $E$,
+    $p_{E, \alpha}(x)$.
+\end{corollary}
+
+\begin{corollary}
+    If $F \subseteq E$ and $\alpha \in E$ is algebraic over $F$, then $[F(\alpha):F]$ is the degree of the minimal
+    polynomial $p(x)$ of $\alpha$ over $F$.
+\end{corollary}
+\begin{proof}
+    Since $p(x)$ is irreducible, $F[x]/(p(x)) \cong F(\alpha)$ with
+    $[F(\alpha): F] = \deg p(x)$.
+\end{proof}
+
+\begin{example}
+    Since $\sqrt[3]{2} \in \mathbb{R}$ has minimal polynomial $x^3 - 2 \in \mathbb{Q}[x]$, $[\mathbb{Q}(\sqrt[3]{2}) : \mathbb{Q}] = 3$.
+\end{example}
+
+\begin{definition}[Algebraic Extension]
+    $E$ is an \emph{algebraic extension} of $F$ if for all $\alpha \in E$, $\alpha$ is algebraic over $F$.
+\end{definition}
+
+\begin{proposition}
+    If $[E:F] < \infty$, then $E$ is an algebraic extension of $F$.
+\end{proposition}
+\begin{proof}
+    Let $\alpha \in E$. $F \subseteq F(\alpha) \subseteq E$, and $[E:F] = [E:F(\alpha)][F(\alpha):F]$. So $[F(\alpha):F] = d$.
+    Then $\{1, \alpha, \alpha^2, \dots, \alpha^{d - 1}, \alpha^d \}$ has more than $d$ elements,
+    so it must be linearly dependent over $F$. In particular, there exists $c_i \in F$ not all $0$ such that
+    $0 = c_d\alpha^d + \cdots + c_1 \alpha + c_0 \in F[x]$, so $E$ must be an algebraic extension of $F$.
+\end{proof}
+
+\begin{proposition}
+    $E/F$ is finite if and only if $E = F(\alpha_1, \dots, \alpha_n)$ where each $\alpha_i$ is algebraic over $F$.
+\end{proposition}
+\begin{proof}
+    ($\Rightarrow$) By the previous proposition, $E/F$ is algebraic. Since $E/F$ is finite,
+    there exists a finite basis $B = \{ \alpha_1, \dots, \alpha_n \} \subseteq E$. So $F(\alpha_1, \dots, \alpha_n) \subseteq E$ but also
+    $\forall x \in E$, $x$ is an $F$-linear combination of $\alpha_1, \dots, \alpha_n$, so $E \subseteq F(\alpha_1, \dots, \alpha_n)$, so in fact
+    $F(\alpha_1, \dots, \alpha_n) = E$ and each $\alpha_i$ is algebraic over $F$.
+
+    ($\Leftarrow$) $E = F(\alpha_1, \dots, \alpha_n) \supseteq F(\alpha_1, \dots, \alpha_{n-1}) \supseteq \cdots \supseteq F(\alpha_1) \supseteq F$
+    and $F(\alpha_1, \dots, \alpha_j) = F(\alpha_1, \dots, \alpha_{j-1})(\alpha_j)$. Since $\alpha_j$ is algebraic over $F$,
+    $\alpha_j$ is also algebraic over $F(\alpha_1, \dots, \alpha_{j-1})$. Thus, $[F(\alpha_1, \dots, \alpha_j):F(\alpha_1, \dots, \alpha_{j-1})] = \text{degree of minimal polynomial of }a_j\text{ over }F(\alpha_1, \dots \alpha_{j-1}) < \infty$.
+    So $[E:F] = \displaystyle \prod\limits_{j = 1}^n [F(\alpha_1, \dots, \alpha_j) = F(\alpha_1, \dots, \alpha_{j-1})] < \infty$.
+\end{proof}
+
+\begin{example}
+    $\mathbb{Q}(\sqrt{3}, \sqrt{6})$ must have finite degree over $\mathbb{Q}$ since $\sqrt{3}$ and $\sqrt{6}$ are both
+    algebraic over $\mathbb{Q}$. Note that $[\mathbb{Q}(\sqrt{3}, \sqrt{6}): \mathbb{Q}] = [\mathbb{Q}(\sqrt{3}, \sqrt{6}):\mathbb{Q}(\sqrt{3})][\mathbb{Q}(\sqrt{3}):\mathbb{Q}]$. The second factor is equal to $2$
+    because the minimal polynomial of $\sqrt{3}$ over $\mathbb{Q}$ $x^2 - 3$ has degree $2$. The first term clearly is at most
+    $2$. Note $x^2 - 6$ factors over $\mathbb{Q}(\sqrt{3})$ if and only if $\pm \sqrt{6}$ are in $\mathbb{Q}(\sqrt{3})$. In particular, if $\sqrt{6} \in \mathbb{Q}(\sqrt{3})$,
+    there exists $a, b \in \mathbb{Q}$ such that $\sqrt{6} = a + b \sqrt{3} \implies 6 = (a + b\sqrt{3})^2 = a^2 + 3b^2 + 2ab \sqrt{3}$.
+    Then one of $a, b$ must be $0$. If $a = 0$, then $3b^2 = 6 \implies b^2 = 2$, a contradiction. If $b = 0$, then
+    $a^2 = 6$, another contradiction. Thus $\sqrt{6} \notin \mathbb{Q}(\sqrt{3})$, so $x^2 - 6$ is the minimal polynomial of $\sqrt{6}$
+    over $\mathbb{Q}(\sqrt{3})$. So $[\mathbb{Q}(\sqrt{3}, \sqrt{6}): \mathbb{Q}] = 4$.
+\end{example}
+
+\begin{proposition}
+    Let $F \subseteq E$ be fields. $\overline{F} = \{ \alpha \in E \mid \alpha \text{ is algebraic over }F \}$ is a subfield of $E$
+    containing $F$ called the \emph{algebraic clsoure of $F$ in $E$}.
+\end{proposition}
+\begin{proof}
+    Let $\alpha, \beta \in \overline{F}$. Then $[F(\alpha, \beta) : F] < \infty$. So any elements in 
+    $F(\alpha, \beta)$ are algebraic over $F$ so $F(\alpha, \beta) \subseteq \overline{F}$. But
+    $F(\alpha, \beta)$ contains all linear combinations of $\alpha$ and $\beta$, so $\overline{F}$ is closed under subtraction and dviding by nonzero elements, so it is a subfield.
+\end{proof}
+
+\begin{example}
+    $\mathbb{Q} \subseteq \mathbb{C} \implies \mathbb{Q} \subseteq \overline{\mathbb{Q}} = \mathbb{Q}$.
+    $[\overline{\mathbb{Q}} : \mathbb{Q}] = \infty$ since $\forall n \in \mathbb{N} \;\; \sqrt[n]{2} \in \overline{\mathbb{Q}}$ and $[\mathbb{Q}(\sqrt[n]{2}): \mathbb{Q}] = n$.
+\end{example}
+
+\begin{definition}[Algebraically Closed]
+    A field $F$ is \emph{algebraically closed} if every nonconstant polynomial $f \in F[x]$ has all of its
+    roots in $F$.
+\end{definition}
+
+\begin{theorem}[Fundamental Theorem of Algebra]
+    $\mathbb{C}$ is algebraically closed.
+\end{theorem}
+
+\begin{definition}[Split]
+    Let $F \subseteq L$ be a field extension. $0 \neq f \in F[x]$ \emph{splits} (completely)
+    in $L[x]$ if $f(x) = c(x - \alpha_1)(x - \alpha_2) \cdots (x - \alpha_n)$ with $0 \neq C \in F$ and
+    $\alpha_i \in L$. Note that $\alpha_i$ need not be distinct.
+\end{definition}
+
+\begin{definition}[Splitting Field]
+    An extension $E/F$ is called the \emph{splitting field} $f(x) \in F[x]$ if $f(x)$ splits completely in $E[x]$ and if
+    $F \subseteq K \subset E$, then $f$ does not split over $K[x]$. 
+\end{definition}
+
+\begin{theorem}
+    For any nonzero $f \in F[x]$, there exists a splitting field $E$ for $f(x)$ over $F$.
+\end{theorem}
+\begin{proof}
+    We induct on $n = \deg f(x)$. The $n = 0, 1$ cases are trivial.
+    Assume for any $f$ of degree $< n$ that a splitting field exists. Let $n = \deg f(x)$ be fixed.
+    Let $p(x)$ be an irreducible factor of $f$. Then $K = F[x]/(p(x)) \cong F(\alpha)$ is an extension of $F$
+    that contains a root $\alpha$ of $p(x)$, and thus of $f(x)$. Then over $K[x]$, $f(x) = (x - \alpha)g(x)$ with $g(x) \in K[x]$.
+    But note $\deg g(x) = n - 1$. By the inductive hypothesis, there exists a field $E$ containing $K$ that contains
+    all roots of $g: \alpha_2, \dots, \alpha_n$. Then $F(\alpha_1, \alpha_2, \dots, \alpha_n)$ is a splitting field of $f(x)$.
+\end{proof}
+
+\begin{example}
+    Consider $f(x) = x^4 + 2x^2 - 8 \in \mathbb{Q}[x]$. Note
+    $f(x) = (x^2+4)(x^2-2) = (x + 2i)(x - 2i)(x - \sqrt{2})(x + \sqrt{2})$. Then
+    $E = \mathbb{Q}(2i, -2i, \sqrt{2}, -\sqrt{2})$ is a splitting field. This field is the same as
+    $\mathbb{Q}(2i, \sqrt{2}) = \mathbb{Q}(i, \sqrt{2})$.
+\end{example}
+
+\begin{lemma}
+    Given $\varphi: F_1 \to F_2$ field isomorphism, $p_1(x) \in F_1[x]$ irreducible, and
+    $\alpha \in E_1/F_1$ with $p_1(\alpha) = 0$. Let $\beta \in E_2/F_2$ be a root of
+    $p_2(x) = \varphi(p_1(x))$ (apply $\varphi$ to the coefficients of $p_1$). Then
+    $\varphi$ extends to a unique isomorphism $\overline{\varphi}: F_1(\alpha) \to F_2(\beta)$ such that
+    $\overline{\varphi}(\alpha) = \beta$ and $\overline{\varphi}(a) = \varphi(a) \;\; \forall a \in F_1$.
+\end{lemma}
+\begin{proof}
+    First define $\psi: F_1[x] \to F_2[x]$ by $\psi(a_nx^n + \cdots + a_0) = \varphi(a_n)x^n + \cdots + \varphi a_0$. Since
+    $\varphi$ is an isomorphism from $F_1 \to F_2$, we get $\psi$ is an isomorphism from $F_1[x] \to F_2[x]$.
+    Let $p_2 = \psi(p_1(x))$. We get a surjective homomorphism $\varphi: F_1[x] \overset{\psi}{\longrightarrow} F_2[x] \overset{\pi}{\longrightarrow} F_2[x]/(p_2(x))$
+    with $\ker = \{ f \in F_1[x] \mid \psi(f) = p_2(x)h(x), h \in F_2[x] \}$. So $(p_1(x)) \subseteq \ker$ and since
+    $\psi$ is an isomorphism, $(p_1(x)) = \ker$. So by the First Isomorphism Theorem,
+    $\overline{\psi}: F_1[x]/(p_1(x)) \to F_2[x]/(p_2(x))$ is an isomorphism. 
+    \[
+    \begin{tikzcd}[column sep=large, row sep=large]
+    F_1[x]/(p_1(x)) \arrow[r, "\overline{\psi}", "\cong"'] \arrow[d, "\cong", "\sigma_1"'] 
+    & F_2[x]/(p_2(x)) \arrow[d, "\cong", "\sigma_2"'] \\
+    F_1(\alpha) \arrow[r, "\sigma_1^{-1} \overline{\psi} \sigma_2", "\cong"']
+    & F_2(\beta) \\
+    F_1 \arrow[r, "\varphi", "\cong"']  \arrow[u, hook]
+    & F_2 \arrow[u, hook]
+    \end{tikzcd}
+    \]
+    So
+    $\overline{\varphi} = \sigma_2 \overline{\psi} \sigma_1^{-1}$ is an isomorphism with 
+    $\overline(\varphi)(a) = \varphi(a) \;\; \forall a \in F_1$ and $\overline{\varphi}(\alpha) = \beta$. $\overline{\varphi}$ is the unique such isomorphism because
+    any homomorphism on $F_1(\alpha)$ is determined by where it maps $F_1$ and $\alpha$.
+\end{proof}
+
+\begin{theorem}
+    Let $f(x) \in F[x]$, and $E, E'$ be two splitting fields for $f(x)$ over $F$. Then there exists an isomorphism 
+    $\phi: E \to E'$ such that $\phi(a) = a$ for all $a \in F$.
+\end{theorem}
+
+\section{Finite Fields}
+\begin{definition}[Characteristic]
+    Let $F$ be a field. If $\exists n \in \mathbb{N}$ such that $n \cdot 1 = \underbrace{1 + 1 + \cdots + 1}_{n\ \mathrm{times}} = 0$, then
+    the least such $n$ is called the \emph{characteristic of $F$}, denoted $\mathrm{char} (F) = n$. If no such
+    $n$ exists, we say $\mathrm{char}(F) = 0$.
+\end{definition}
+
+\begin{proposition}
+    Let $F$ be a field. Then $\mathrm{char}(F) = 0$ or $\mathrm{char}(F) = p$ where $p$ is prime.
+\end{proposition}
+\begin{proof}
+    Suppose $\mathrm{char}(F) = n \neq 0$. Assume for contradiction that $n$ is not prime, say $n = pq$. 
+    where $p, q \neq 1$. Since $p, q \leq n$, it follows that $p \cdot 1, q \cdot 1 \neq 0$. So
+    $p \cdot 1$ and $q \cdot 1$ must be units in $F$, which means $p \cdot 1 \cdot q \cdot 1 = pq$ is a unit in $F$.
+    But $p(1)q(1) = pq(1) = m(1) = 0$, so we have a contradiction. Thus $\mathrm{char}(F)$ is either $0$ or prime.
+\end{proof}
+
+\begin{proposition}
+    If $F$ is a finite field, then it must have characteristic $p$ for some prime $p$.
+\end{proposition}
+\begin{proof}
+    This follows directly from the previous proposition. Since $F$ is finite, $1$ must have finite
+    additive order, so the characteristic of $F$ cannot be $0$. Thus it must be prime.
+\end{proof}
+
+\begin{proposition}
+    Let $F$ be a finite field. Then $|F| = p^n$ for some prime $p$ and some $n \in \mathbb{N}$. Further,
+    $\mathrm{char}(F) = p$.
+\end{proposition}
+\begin{proof}
+    Define $\varphi: \mathbb{Z} \to F$ by $\varphi(n) = \begin{cases} n \cdot 1 & n \geq 0 \\ -n \cdot 1 & n < 0. \end{cases}$ Then $\varphi$ is a ring 
+    homomorphism with $\ker \varphi = p\mathbb{Z}$ where $p = \mathrm{char}(F)$. By the First Isomorphism Theorem,
+    $\faktor{\mathbb{Z}}{p\mathbb{Z}} \cong \varphi(\mathbb{Z}) = K \subseteq F$, so $K$ is a subfield. Then $[F : K] = n \in \mathbb{N}$ is finite since $F$ is a finite field.
+    So there exists a $K$-basis for $F$, $\{ \alpha_1, \dots, \alpha_n \} \subseteq F$. Then
+    $|F| = \left| \left\{ \displaystyle \sum\limits_{i = 1}^n c_i \alpha_i : c_i \in K \right\} \right|= p^n$.
+\end{proof}
+
+\begin{proposition}
+    If $F$ is a field with $\mathrm{char}(F) = p$, then $\forall a, b \in F, n \in \mathbb{N} \;\; (a + b)^{p^n} = a^{p^n} + b^{p^n}$.
+\end{proposition}
+\begin{proof}
+    We prove by induction.
+\end{proof}
+
+\begin{definition}[Separable]
+    A polynomial $f \in F[x]$ is \emph{separable} if it has no repeated roots in the splitting field of $f$ over $F$.
+    An extension $E$ of $F$ is called \emph{separable} if for all $\alpha \in E$, $\alpha$ is the root of a separable polynomial in $F[x]$. Equivalently,
+    for all $\alpha \in E$, the minimal polynomial of $\alpha$ over $F$ is separable.
+\end{definition}
+
+\begin{example}
+    $f(x) = x^2 - 2x \in \mathbb{Q}[x]$ has splitting field $E = \mathbb{Q}(\sqrt{2})$ over $\mathbb{Q}$.
+    $f(x) = (x - \sqrt{2})(x+\sqrt{2})$ in $E$, so $f$ is separable. In fact, $\mathbb{Q}(\sqrt{2})/\mathbb{Q}$ is separable.
+\end{example}
+
+\begin{definition}[Formal Derivative]
+    Given $f(x) = a_nx^n + \cdots + a_1x + a_0 \in F[x]$, the \emph{formal derivative}
+    of $f$ is $f'(x) = na_nx^{n-1} + \cdots + a_1 \in F[x]$.
+\end{definition}
+\begin{remark}
+    All standard derivative properties hold.
+\end{remark}
+
+\begin{lemma}
+    Let $F$ be a field and $f \in F[x]$. Then $F$ is separable if and only if $f(x), f'(x)$ are relatively prime in $F[x]$.
+\end{lemma}
+\begin{proof}
+    ($\Leftarrow$) We proceed by contrapositive. Let $E$ be the splitting field of $f$. Suppose in $E[x]$, $f(x) = (x - \alpha)^2 g(x)$ is a repeated root. Then $f'(x)
+     = 2(x - \alpha)g(x) + (x - \alpha)^2 g'(x) = (x - \alpha)[2g(x) + (x - \alpha)g'(x)]$ so $f$, $f'$ share a common factor.
+
+    ($\Rightarrow$) Suppose $f$ is separable. Then in $E[x]$, $f(x) = (x - \alpha_1) \cdots (x - \alpha_n)$ where 
+    $\alpha_i$ are distinct. From the product rule, $f'(x) = \displaystyle \sum\limits_{i = 1}^n \dfrac{f(x)}{(x - \alpha_i)}$. If $f, f'$ have a common factor,
+    then there exists some $i$ such that $(x - \alpha_j)$ is a common factor. But if $(x - \alpha_j)$ is a factor
+    of each $i \neq j$ $\dfrac{f(x)}{(x - \alpha_i)}$ term and a factor of $f'(x)$, then it is
+    a factor of $\dfrac{f(x)}{(x - a_j)}$ as well, contradiction since $\alpha_i$ are distinct.
+\end{proof}
+
+\begin{corollary}
+    If $\mathrm{char}(F) = 0$, then any irreducible polynomial $f \in F[x]$ is separable.
+\end{corollary}
+\begin{proof}
+    If $f(x) \in F[x]$ is irreducible of degree $n$, then $f(x) = a_nx^n + \cdots + a_1x + a_0$ with $a_n \neq 0$. Then
+    $f'(x) = na_nx^{n-1} + \cdots + a_1$ has degree $n - 1$. But $f$ is irreducible, so $f, f'$ cannot have a common factor.
+\end{proof}
+
+\begin{proposition}
+    Irreducible polynomials over finite fields are separable.
+\end{proposition}
+
+\begin{theorem}[Classification of Finite Fields]
+    For each prime power $p^n$ with $n \in \mathbb{N}$, the splitting field of
+    $x^{p^n} - x \in \mathbb{F}_p[x]$ over $\mathbb{F}_p \cong \faktor{\mathbb{Z}}{p\mathbb{Z}}$ is the unique field of order
+    $p^n$ up to isomorphism. We denote this field by $\mathbb{F}_{p^n}$.
+\end{theorem}
+\begin{proof}
+    Consider $f(x) = x^{p^n} - x \in \mathbb{F}_p[x]$. Then $f'(x) = -1$. Since $f, f'$ have no 
+    common factors, $f$ must be separable. Let $E$ be the splitting field for $f$ over $\mathbb{F}_p$.
+    Then $f$ has $p^n$ distinct roots in $E$. Let $F = \{ \alpha \in E \mid f(\alpha) = 0 \} = \{ \alpha \in E \mid \alpha^{p^n} = \alpha \}$.
+    Then $|F| = p^n$. Note that $0, 1 \in F$ since $0^{p^n} = 0$ and $1^{p^n} = 1$. If $\alpha \in F$, then
+    $(-\alpha)^{p^n} + \alpha$ is $- \alpha^{p^n} + \alpha = - \alpha + \alpha = 0$ if $p$ is odd and
+    $\alpha^{p^n} + \alpha = \alpha + \alpha = 2 \alpha = 0$ if $p = 2$. So $-\alpha \in F$. Further,
+    $f(\alpha^{-1}) = (\alpha^{-1})^{p^n} - \alpha^{-1} = (\alpha^{p^n})^{-1} - \alpha^{-1} - \alpha^{-1} = 0$, so $\alpha^{-1} \in F$.
+    If $\beta \in F$, then $f(\alpha + \beta) = (\alpha + \beta)^{p^n} - (\alpha + \beta) = \alpha^{p^n} + \beta^{p^n} - \alpha - \beta = \alpha + \beta - \alpha - \beta = 0$, so
+    $\alpha + \beta \in F$. Lastly, $f(\alpha \beta) = (\alpha\beta)^{p^n}- \alpha\beta = \alpha^{p^n}\beta^{p^n} - \alpha\beta = \alpha\beta - \alpha\beta = 0$.
+    So $\alpha \beta \in F$. So $F$ is a subfield of $E$ of order $p^n$, so in fact $E = F$.
+
+    Suppose $L$ is another field of order $p^n$. Clearly $f(0) = 0$. Let $\alpha \in L^{\times}$. Then $|L^\times| = p^n - 1$. By Lagrange's Theorem,
+    $|\alpha|$ divides $p^n - 1$. Then $\alpha^{p^n - 1} = 1$. Multiplying both sides of the equation by $\alpha$ yields
+    $\alpha^{p^n} = \alpha$. So $f(\alpha) = 0$. So every element in $L$ is a root of $f$, and since there are $p^n$ elements in $L$,
+    $L$ must be a splitting field of $f$. So the field of order $p^n$ must be unique because splitting fields are unique up to isomorphism.
+\end{proof}
+
+\begin{proposition}
+    The subfields of $\mathbb{F}_{p^n}$ are exactly the $\mathbb{F}_{p^m}$ with $m \mid n$.
+\end{proposition}
+\begin{proof}
+    ($\Rightarrow$) Follows from $[E:F] = [E:K][K:F]$.
+
+    ($\Leftarrow$) $m \mid n$ then $x^{p^m} - x$ divides $x^{p^n} - x$.
+\end{proof}
+
+\begin{proposition}
+    Let $\mathbb{F}_q$ where $q = p^n$, $p$ is prime, be a finite field. Then $\mathbb{F}_q^\times$ is cyclic. Further,
+    if $E$ is an extension of $\mathbb{F}_q$, $E = \mathbb{F}_q(\alpha)$ for some $\alpha \in E$.
+\end{proposition}
+\begin{proof}
+    Let $F$ be a field. Let $G \leq F^\times$. $G$ is a finite abelian group, so $G \cong \faktor{\mathbb{Z}}{p_1^{e_1}\mathbb{Z}} \times \cdots \times \faktor{\mathbb{Z}}{p_n^{e_n}\mathbb{Z}}$
+    and $|G| = p_1^{e_1} \cdots p_n^{e_n}$. Let $m = \mathrm{lcm} (p_1^{e_1}, \dots, p_n^{e_n})$. Then
+    $m \leq |G|$ and $m = |G|$ if and only if $p_1, \dots, p_n$ are distinct primes, which occurs if and only if
+    $G \cong \faktor{\mathbb{Z}}{m\mathbb{Z}}$ cyclic. Each $\alpha \in G$ is a root of $x^m - 1$, but 
+    this polynomial has at most $m$ roots in $F$. So $|G| = m$. In particular, $\left( \mathbb{F}_{p^n}\right)^\times$ is finite, so it must be cyclic.
+    Say $(\mathbb{F}_{p^n})^\times = \langle \theta \rangle$. Then $\mathbb{F}_p(\theta) = \mathbb{F}_{p^n}$.
+\end{proof}
+\begin{remark}
+    This can be extended to say that there exists an irreducible poylnomial in $\mathbb{F}_p[x]$ of any degree $n \in \mathbb{N}$.
+\end{remark}
+
+\section{Galois Theory}
+\begin{definition}[Automorphism Group]
+    Let $F \subseteq K$ be a field extension. Then $\mathrm{Aut}(K) = \{ \sigma : K \to K \mid \sigma\ \mathrm{isom.} \}$
+    is called the \emph{automorphism group of $F$}.
+\end{definition}
+\begin{example}
+    $\mathrm{Aut}(\mathbb{F}_p) = \mathrm{Aut}(\mathbb{Q}) =  \{ 1 \}$.
+\end{example}
+\begin{definition}[Automorphism Group of Field Extensions]
+    Define $\mathrm{Aut}\left(K/F\right) = \{ \sigma \in \mathrm{Aut}(K) : \sigma \big|_F = \mathrm{id} \}$
+    to be the Galois group of $K$.
+\end{definition}
+\begin{remark}
+    $\mathrm{Aut}(K)$ is a group under function composition. $\mathrm{Aut}\left(K/F\right) \leq \mathrm{Aut}(K)$.
+    Further, $\mathbb{F}_p \subseteq K \implies \mathrm{Aut}\left(K/\mathbb{F}_p\right) = \mathrm{Aut}(K)$ and
+    $\mathbb{Q} \subseteq K \implies \mathrm{Aut}\left(K/\mathbb{Q}\right) = \mathrm{Aut}(K)$.
+\end{remark}
+
+\begin{proposition}
+    If $f \in F[x]$, $\sigma \in \mathrm{Aut}\left(K/F\right)$ where $F \subseteq K$, then if $\alpha \in K$ is a root of $f$, then
+    $\sigma(\alpha)$ is also a root of $f$.
+\end{proposition}
+\begin{proof}
+    Let $f(x) = a_nx^n + \cdots + a_1x + a_0 \in F[x]$. Then let $\alpha \in K$ such that $f(\alpha) = 0$. Then 
+    $a_n\alpha^n + \cdots + a_1 \alpha + a_0 = 0$ in $K$, so $0
+    = \sigma(0) = \sigma(a_nx^n + \cdots + a_1\alpha + a_0) = \sigma(a_n)\sigma(\alpha)^n + \cdots + \sigma(a_1)\sigma(\alpha) + \sigma(a_0)
+    = a_n\sigma(\alpha)^n + \cdots + a_1 \sigma(\alpha) + a_0$. So $f(\sigma(\alpha)) = 0$.
+\end{proof}
+
+\begin{example}
+    Consider $K = \mathbb{Q}(\sqrt{2})$, and $f(x) = x^2 - 2 \in \mathbb{Q}[x]$. The roots of $f$ in $K$ are
+    $\pm \sqrt{2}$. For any $\sigma \in \mathrm{Aut}(\mathbb{Q}(\sqrt{2})) = \mathrm{Aut}\left(\mathbb{Q}(\sqrt{2})/\mathbb{Q}\right)$,
+    $\sigma(x) = x$ for all $x \in \mathbb{Q}$ and $\sigma(\sqrt{2}) = \begin{cases} \sqrt{2} \\ - \sqrt{2} \end{cases}$. Since $\sigma$ is determined by where
+    $\mathbb{Q}$ and $\sqrt{2}$ are mapped, there are exactly two elements in the automorphism group. In particular, $\mathrm{Aut}(\mathbb{Q}(\sqrt{2})) = \{ 1, \sigma \}$ where
+    $1$ is the identity map and $\sigma(\sqrt{2}) = -\sqrt{2}$.
+\end{example}
+
+\begin{definition}[Galois Extension]
+    Recall if $K/F$ is finite, then $K = F(\alpha_1, \dots, \alpha_n)$ where $\alpha_i$ is algebraic over $F$.
+    Then any $\sigma \in \mathrm{Aut}\left(K/F\right)$ is determined by which root of the minimal polynomial ($p_i(x) \in F[x]$ for each $\alpha_i)$
+    $\alpha_i$ is mapped to by $\sigma$. Thus if $K/F$ is finite, then $\mathrm{Aut}\left(K/F\right)$ is finite.
+    The finite extension $K/F$ is called \emph{Galois} if $[K:F] = \left| \mathrm{Aut}\left(K/F\right) \right|$. 
+    When $K/F$ is Galois, write $\mathrm{Gal}\left(K/F\right) = \mathrm{Aut}\left(K/F\right)$ for the \emph{Galois group} of $K$.
+\end{definition}
+
+\begin{example}
+    We have seen that $\mathbb{Q}(\sqrt{2})$ is Galois over $\mathbb{Q}$. Consider
+    $\mathbb{Q}(\sqrt[3]{2})$. The minimal polynomial of $\sqrt[3]{2}$ over $\mathbb{Q}$ is
+    $x^3 - 2 = (x - \sqrt[3]{2})(x - \zeta_3\sqrt[3]{2})(x - \zeta^2_3\sqrt[3]{2})$. For any
+    $\sigma \in \mathrm{Aut}\left( \mathbb{Q}(\sqrt[3]{2})/\mathbb{Q} \right)$, $\sigma$
+    must fix $\sqrt[3]{2}$ since it is real and the other roots are complex. So the size of the automorphism group of
+    this field extension is $1$, which is not equal to the degree of the extension over $\mathbb{Q}$, which is $3$.
+\end{example}
+
+\begin{proposition}
+    Suppose $K$ is the splitting field of a separable polynomial $f(x) \in F[x]$ where $K/F$ is a field extension.
+    Then $K/F$ is a Galois extension.
+\end{proposition}
+\begin{proof}
+    We claim that if $\varphi: F_1 \to F_2$ is a field isomorphism with $f_1 \in F[x]$ separable and $f_2(x) = \varphi(f_1(x)) \in F_2[x]$,
+    $E_1$ a splitting field of $f_1$, and $E_2$ a splitting field of $f_2$, then there are
+    $[E_1: F_1]$ isomorphisms $\psi: E_1 \to E_2$ that extend $\varphi$. Note that the claim implies that if $\varphi$ is the identity map on $F$, then for splitting fields of separable $f(x) \in F[x]$ $K$,
+    then $[K:F] = \left| \mathrm{Aut}\left(K/F\right) \right|$, and so $K/F$ is Galois. 
+
+    We prove the claim by induction on $[E_1 : F_1] = n$. If $n = 1$, $E_1 = F_1$ so the identity is the only extension
+    of $\varphi$. Assume the claim holds for $[E_1 : F_1] < n$. Let $[E_1 : F_1] = n \geq 2$. Then
+    $f_1(x) = p_1(x) g_1(x)$ with $p_1, g_1 \in F_1[x]$ and $p_1(x)$ is irreducible of degree $d \geq 2$ since $E_1 \neq F_1$.
+    Certainly $p_1$ is separable since $f_1$ is separable. Let $p_2(x) = \varphi(p_1(x))$. Let $\beta_1, \dots, \beta_d$ be the distinct
+    roots of $p_2$. We know $\varphi$ extends to an isomorphism $\psi: E_1 \to E_2$ that restricts to an isomorphism
+    $\tau_i: F_1(\alpha) \to F_2(\beta_i)$. There are exactly $d$ isomorphisms $\tau_i$ where $\alpha$ is a root of $p_1(x)$.
+    Viewing $p_1(x) \in F_1(\alpha)[x]$, $E_1$ is still the splitting field. Similarly, $E_2$ is still a splitting field of $P_2(x) \in F_2(\beta_i)[x]$ for all $i$.
+    Since $d = [F_1(\alpha) : F_1]$, $[E_1 : F_1(\alpha)] = \dfrac{n}{d} < n$. By induction, there are exactly
+    $[E_1 : F_1(\alpha)] = \dfrac{n}{d}$ extensions of $\tau_i$ for each $i$. Since there are $d$ different choices for $i$, 
+    we have $n = d \cdot \dfrac{n}{d}$ isometries from $E_1$ to $E_2$ that extend $\varphi$.
+\end{proof}
+
+\begin{example}
+    Let $f(x) = (x^2 - 2)(x^2 - 3) \in \mathbb{Q}[x]$. The roots of $f$ are
+    $\pm \sqrt{2}, \pm \sqrt{3}$ which are distinct, so $f$ is separable. The splitting field
+    is $\mathbb{Q}(\sqrt{2}, \sqrt{3}) = K$. Then from the above proposition, $\mathbb{Q}(\sqrt{2}, \sqrt{3})/\mathbb{Q}$ is Galois.
+    $[\mathbb{Q}(\sqrt{2}, \sqrt{3}) : \mathbb{Q}] = 4$, so $\left| \mathrm{Aut} \left( \mathbb{Q}(\sqrt{2}, \sqrt{3})/\mathbb{Q} \right) \right| = 4$. For any
+    $\sigma$ in the automorphism group of the splitting field, $\sigma(\sqrt{2}) = \pm \sqrt{2}$ and $\sigma(\sqrt{3}) = \pm \sqrt{3}$. In fact, 
+    the Galois group of this extension is isomorphic to the Klein four-group.
+\end{example}
+
+\begin{definition}[Intermediate Field]
+    Let $K/F$ be a field extension. Field $E$ with $F \subseteq E \subseteq K$ is called an 
+    \emph{intermediate field}.
+\end{definition}
+
+\begin{remark}
+    Note that we have $\mathrm{Aut}\left( K/E \right) \leq \mathrm{Aut}\left( K/F \right) \leq \mathrm{Aut}\left( K \right)$.
+    Thus $\mathrm{Aut}\left( K/\cdot \right) : \{ \mathrm{intermediate\ fields }\ F \subseteq E \subseteq K \} \to \left\{ \mathrm{subgroups\ } H \mathrm{\ of\ } \mathrm{Aut}\left(K/F\right)\right\}$.
+\end{remark}
+
+\begin{definition}[Fixed Field]
+Given $H \subseteq \mathrm{Aut}(K)$, define $\mathrm{Fix}_K(H) = \{ x \in K \mid \sigma(x) = x \;\; \forall \sigma \in H \}$.
+Then $\mathrm{Fix}_K(H) \subseteq K$ subfield is called the \emph{fixed field of $H$ in $K$}.
+\end{definition}
+
+\begin{remark}
+    Observe that if $H \leq \mathrm{Aut}\left( K/F \right)$ subgroup, then $F \subseteq \mathrm{Fix}_K(H) \subseteq K$.
+    So $\mathrm{Fix}_K(\cdot): \left\{ \mathrm{subgroups\ } H\ \mathrm{of\ } \mathrm{Aut}\left(K/F\right) \right\} \to \{\mathrm{intermediate\ fields\ } F \subseteq E \subseteq K \}$.
+    These are inclusion-reversing: $E_1 \subseteq E_2 \implies \mathrm{Aut}\left(K/E_2\right) \leq \mathrm{Aut}\left(K/E_1 \right)$ and
+    $H_1 \leq H_2 \implies \mathrm{Fix}_K(H_2) \subseteq \mathrm{Fix}_K(H_1)$. We can compose these maps:
+    $\mathrm{Aut}\left(K/{\mathrm{Fix}_K(H)} \right) \supseteq H$. Further,
+    $\mathrm{Fix}_K\left( \mathrm{Aut}\left(K/{E}\right)\right) \supseteq E$.
+\end{remark}
+
+\begin{theorem}\label{thm:gzero}
+    Let $K$ be a field, $H \leq \mathrm{Aut}(K)$, $H$ finite, then $|H| = [K : \mathrm{Fix}_K(H)]$.
+\end{theorem}
+\begin{corollary}\label{cor:gfirst}
+    If $K/F$ is finite, then $\left| \mathrm{Aut}\left( K/F\right) \right| \leq [K : F]$. Moreover,
+    $K/F$ is Galois if and only if $\mathrm{Fix}_K\left(\mathrm{Aut}\left( K/F \right) \right) = F$.
+\end{corollary}
+\begin{proof}
+    If $K/F$ is finite, then $K = F(\alpha_1, \dots, \alpha_n)$ with each $\alpha_i$ algebraic over $F$. But for each $\sigma \in \mathrm{Aut}\left(K/F \right)$, 
+    $\sigma$ is determined by where each $\alpha_i$ gets mapped. But each $\alpha_i$ has a minimal polynomial in 
+    $F[x]$ which gets fixed by $\sigma$, so each $\alpha_i$ must map to a root of its minimal polynomial in $F[x]$.
+    Thus $\mathrm{Aut}\left(K/F\right)$ is finite. Then by the theorem above, $\left| \mathrm{Aut}\left(K/F \right) \right| = \left[K : \mathrm{Fix}_K\left(\mathrm{Aut}\left(K/F \right)\right)\right]$.
+    Since $F \subseteq \mathrm{Fix}_K\left(\mathrm{Aut}\left(K/F \right)\right)$, we have
+    $\left| \mathrm{Aut}\left(K/F \right) \right| \leq [K : F]$ with equality if and only if $F = \mathrm{Fix}_K\left(\mathrm{Aut}\left(K/F \right)\right)$.
+\end{proof}
+
+\begin{corollary}\label{cor:gsecond}
+    If $K$ is a field and $H \leq \mathrm{Aut}(K)$ is a finite subgroup, then $K$ is Galois over
+    $F = \mathrm{Fix}_K(H)$ with Galois group $\mathrm{Gal}\left(K/F \right) = \mathrm{Aut}\left(K/F \right) = H$.
+\end{corollary}
+\begin{proof}
+    Since $F$ is fixed by $H$, $H \leq \mathrm{Aut}\left(K/F \right)$. So by the theorem,
+    $[K : F] = |H| \leq \left| \mathrm{Aut}\left(K/F \right) \right| \leq [K : F]$ by the above
+    corollary. Thus we have equality throughout, so $K/F$ is Galois and
+    $\mathrm{Aut}\left(K/F \right) = H$.
+\end{proof}
+
+\begin{corollary}\label{cor:gthird}
+    Distinct finite subgroups of $\mathrm{Aut}(K)$ have distinct fixed fields.
+\end{corollary}
+\begin{proof}
+    Suppose $H_1, H_2 \leq \mathrm{Aut}(K)$, with $H_1, H_2$ both finite with 
+    $F = \mathrm{Fix}_K(H_1) = \mathrm{Fix}_K(H_2)$. Then by the above corollary, 
+    $H_1 = \mathrm{Gal}\left(K/F \right) = H_2$.
+\end{proof}
+
+\begin{theorem}[Characterizations of Galois Extensions]
+    Let $F \subseteq K$ be a finite degree field extension. The following statements are equivalent. 
+    \begin{enumerate}
+        \item $K/F$ is Galois
+        \item $[K : F] = \left| \mathrm{Aut}\left(K/F \right) \right|$
+        \item $\mathrm{Fix}_K\left(\mathrm{Aut}\left(K/F \right)\right) = F$
+        \item $K$ is the splitting field of a separable polynomial $f(x) \in F[x]$
+    \end{enumerate}
+\end{theorem}
+
+\begin{proposition}
+    If $K/F$ is Galois, then $K/F$ is separable. Further, if
+    $p \in F[x]$ is irreducible with one root in $K$, then it has all roots in $K$.
+\end{proposition}
+
+\begin{definition}[Galois Conjugate]
+    Let $K/F$ be Galois and $\alpha \in K$. The \emph{Galois conjugates} of $\alpha$
+    are $\left\{ \sigma(\alpha) \mid \sigma \in \mathrm{Gal}\left(K/F \right) \right\} \newline = \{\mathrm{roots\ of\ minimal\ polynomial\ of\ }\alpha \mathrm{\ in\ }F[x]\}$.
+\end{definition}
+
+\begin{theorem}[Fundamental Theorem of Galois Theory]
+    Let $K/F$ be a Galois extension with $G = \mathrm{Gal}\left(K/F \right)$. Then the maps
+    $\mathrm{Aut}\left(K/\cdot\right)$ and $\mathrm{Fix}_K(\cdot)$ are inclusion-reversing bijections that are inverses of each other.
+    Moreover,
+    \begin{enumerate}
+        \item For any intermediate field $E$ of $K/F$ which bijectively corresponds to subgroup $H$ of $G$ as above, we have $[K : E] = |H|$ and $[E : F] = [G : H]$.
+        \item $K/E$ is a Galois extension with $\mathrm{Gal}\left(K/E \right) = H$.
+        \item $E/F$ is a Galois extension if and only if $H$ is a normal subgroup of $G$. In this case, $\mathrm{Gal}\left(E/F \right) \cong \faktor{G}{H}$.
+        \item The lattice of intermediate fields of $K/F$ and the lattice of subgroups of $G$ are the same upside-down.
+        Specifically, if for $i = 1, 2$ the intermediate field $E_i$ of $K/F$ bijectively corresponds to the subgroup $H_i$ of $G$ as above, we have $E_1 \cap E_2 \leftrightarrow \langle H_1, H_2 \rangle$ and
+        $E_1E_2 \leftrightarrow H_1 \cap H_2$ where $\leftrightarrow$ denotes the bijective correspondence given above.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}
+    Since $K/F$ is Galois, $K$ is the splitting field for some separable polynomial $f \in F[x]$. Then
+    it is also the splitting field for a separable polynomial $f \in E[x]$, so $K/E$ is Galois. Then by
+    Corollary \ref{cor:gfirst}, $E = \mathrm{Fix}_K(\mathrm{Aut}(K/E))$. So $\mathrm{Fix}_K(\cdot)$ is surjective. By
+    Corollary \ref{cor:gthird}, $\mathrm{Fix}_K(\cdot)$ is injective. Thus $\mathrm{Fix}_K(\cdot)$ is
+    a bijection and $\mathrm{Aut}(K/\cdot)$ is its inverse. 
+
+
+    Let $H \leftrightarrow E$. Then $H = \mathrm{Aut}(K/E)$, $E = \mathrm{Fix}_K(H)$, and
+    $G = \mathrm{Gal}(K/F)$. Then $|H| = [K : \mathrm{Fix_K(H)}] = [K : E]$ by Theorem \ref{thm:gzero} and Corollary \ref{cor:gfirst}.
+    Also, $[G : H] = \dfrac{|G|}{|H|} = \dfrac{[K : F]}{[K : E]} = [E : F]$.
+
+
+    Since $K/E$ is Galois, $\mathrm{Gal}(K/E) = \mathrm{Aut}(K/E) = H$.
+
+
+    Fix an algebraic closure of $F$ with $K \subseteq \overline{F}$, where $K$ is the splitting field
+    for a polynomial in $F[x]$. Let $\mathrm{Emb}(E/F) = \{ \mathrm{embeddings\ } \tau : E \hookrightarrow \overline{F} : \tau \big|_F = \mathrm{id} \}$.
+    Then $\mathrm{Aut}(E/F) \subseteq \mathrm{Emb}(E/F)$. \
+    
+    First, we show that $\mathrm{Emb}(E/F)
+    = \{ \sigma \big|_E : \sigma \in G = \mathrm{Aut}(K/F) \}$. The $\supseteq$ direction is straightforward.
+    To prove the $\subseteq$ direction, if $\alpha \in E \subseteq K$, let $p(x)$ be the minimal polynomial
+    of $\alpha$ in $F[x]$. Since $K/F$ is Galois, the roots of $p$ are in $K$. Since $\tau$ fixes
+    $F$, $\tau(\alpha)$ is a root of $p(x)$, so $\tau(\alpha) \in K$. Then through a commutative diagram chase,
+    we can extend $\tau$ to an isomorphism $\sigma: K \to K$ that fixes $F$. so $\tau = \sigma \big|_E$ with $\sigma \in G$.
+    
+    We next show that $|\mathrm{Emb}(E/F)| = [G : H] = [E : F]$. Note that
+    $\sigma_1 \big|_E = \sigma_2 \big|_E$ if and only if $\sigma_1(a) = \sigma_2(a)$ for all $a \in E$. Equivalently,
+    $\sigma_1^{-1} \sigma_2(a) = a$ for all $a \in E$. So $\sigma_1^{-1} \sigma_2 \big|_E = \mathrm{id}$. Equivalently,
+    $\sigma_1^{-1} \sigma_2 \in \mathrm{Aut}(K/E) = H \leq G$, which occurs if and only if
+    $\sigma_1 H = \sigma_2 H$ in $G/H$.
+
+    We now show that $\sigma(E) = \mathrm{Fix}_K(\sigma H \sigma^{-1})$ for all $\sigma \in G$.
+
+    Now we show if $\sigma(E) = \mathrm{Fix}_K(\sigma H \sigma^{-1})$ for all $\sigma \in G$, then $
+    E/F$ is Galois if and only if $H \unlhd G$. To see this, $E/F$ is Galois if and only if
+    $|\mathrm{Aut}(E/F)| = [E : F]$ by definition. But $[E : F] = |\mathrm{Emb}(E/F)|$. This occurs
+    if and only if $\mathrm{Aut}(E/F) = \mathrm{Emb}(E/F)$. This occurs if and only if
+    $\mathrm{Emb}(E/F) \subseteq \mathrm{Aut}(E/F)$, which occurs if and only if for all $\sigma \in G$,
+    $\sigma(E) = E$. This occurs if and only for all $\sigma \in G$, $\mathrm{Fix}_K(\sigma H \sigma^{-1}) = E = \mathrm{Fix}_K(H)$ by
+    assumption. By Corollary \ref{cor:gthird}, $E/F$ is Galois if and only if for all $\sigma \in G$,
+    $\sigma H \sigma^{-1} = H$, which occurs if and only if $H \unlhd G$.
+
+    In the case where we do have $H \unlhd G$ so $E/F$ is Galois, then $\mathrm{Gal}(E/F) = \mathrm{Aut}(E/F) = \mathrm{Emb}(E/F)
+    = \{ \sigma \big|_E : \sigma \in G = \mathrm{Aut}(K/F) \}$. Define $\varphi: \faktor{G}{H} \to \mathrm{Gal}(E/F) = \mathrm{Aut}(E/F)$ by
+    $\sigma H \mapsto \sigma \big|_E$. This is a well-defined bijection by steps 2, 4, and the fact that 
+    both $\faktor{G}{H}$ and $\mathrm{Gal}(E/F)$ have the same order. Further, $\varphi((\sigma_1 H)(\sigma_2 H)) = \varphi(\sigma_1\sigma_2 H) = \sigma_1\sigma_2 \big|_E
+    = \sigma_1 \big|_E \sigma_2 \big|_E = \varphi(\sigma_1 H) \varphi(\sigma_2 H)$. So $\varphi$ is an isomorphism,
+    so $\faktor{G}{H} \cong \mathrm{Gal}(E/F)$.
+
+\end{proof}
+
+\begin{example}
+    The Galois group of $x^4 - 2 \in \mathbb{Q}[x]$ is the Galois group of the splitting field
+    $E$ of $x^4 - 2 = (x^2 - \sqrt{2})$ over $\mathbb{Q}$, where $(x^2 - \sqrt{2})$ is equivalent to
+    $(x^2 - \sqrt{2})(x^2 + \sqrt{2}) = (x - \sqrt[4]{2})(x + \sqrt[4]{2})(x - i\sqrt[4]{2})(x + i\sqrt[4]{2})$ in $\mathbb{C}[x]$.
+    Then we can write $E$ as $\mathbb{Q}(\sqrt[4]{2}, i)$. Then $[\mathbb{Q}(\sqrt[4]{2}, i) : \mathbb{Q}] = 8$. So $E$ is the splitting field of a separable polynomial,
+    so $E/\mathbb{Q}$ is Galois with $|\mathrm{Gal}(E/Q)| = 8$. Define $\rho$ by $\sqrt[4]{2} \mapsto i\sqrt[4]{2}$, $i \mapsto i$
+    and $\tau$ by $\sqrt[4]{2} \mapsto \sqrt[4]{2}$ and $i \mapsto -i$. We can show that
+    $|\tau| = 2$ and $|\rho| = 4$. So we get that $G = \mathrm{Gal}(E/Q) = 
+    \{ \mathrm{id}, \rho, \rho^2, \rho^3, \tau, \tau \rho, \tau \rho^2, \tau \rho^3 \}$.
+    Also it can be verified that $\tau \rho = \rho^3 \tau$. So $G \cong D_8$, the dihedral group on $4$ vertices.
+    The lattice diagram of $D_8$ is as follows:
+    \[
+    \begin{tikzcd}[row sep=large, column sep=small]
+        & & G \cong D_8 & & \\
+        & \langle \rho^2, \tau \rangle & \langle \rho \rangle & \langle \rho^2, \rho \tau \rangle & \\
+        \langle \tau \rangle & \langle \rho^2 \tau \rangle & \langle \rho^2 \rangle & \langle \rho \tau \rangle & \langle \rho^3 \tau \rangle \\
+        & & \{ e \} & &
+        \arrow[from=1-3, to=2-2, -]
+        \arrow[from=1-3, to=2-3, -]
+        \arrow[from=1-3, to=2-4, -]
+        \arrow[from=2-2, to=3-1, -]
+        \arrow[from=2-2, to=3-2, -]
+        \arrow[from=2-2, to=3-3, -]
+        \arrow[from=2-3, to=3-3, -]
+        \arrow[from=2-4, to=3-3, -]
+        \arrow[from=2-4, to=3-4, -]
+        \arrow[from=2-4, to=3-5, -]
+        \arrow[from=4-3, to=3-1, -]
+        \arrow[from=4-3, to=3-2, -]
+        \arrow[from=4-3, to=3-3, -]
+        \arrow[from=4-3, to=3-4, -]
+        \arrow[from=4-3, to=3-5, -]
+    \end{tikzcd}
+    \]
+    By the Fundamental Theorem of Galois Theory, $\mathrm{Fix}_E(\langle \rho^2, \rho \tau \rangle)$ is a degree
+    $2$ extension of $\mathbb{Q}$. $i\sqrt{2}$ is fixed by both $\rho^2$ and $\rho \tau$. So
+    $\mathbb{Q}(i\sqrt{2}) \subseteq \mathrm{Fix}_E(\langle \rho^2, \rho \tau \rangle )$. 
+    But $\mathbb{Q}(i\sqrt{2})$ is degre $2$ over $\mathbb{Q}$ since it is a root of $x^2 + 2$, so we have equality. Further,
+    $\rho \tau$ fixes $\sqrt[4]{2} + i\sqrt[4]{2}$, so $\mathbb{Q}(\sqrt[4]{2} + i\sqrt[4]{2}) = 
+    \mathbb{Q}((1+i)\sqrt[4]{2}) \subseteq \mathrm{Fix}_E(\langle \rho \tau \rangle)$ and
+    $((1 + i)\sqrt[4]{2})^2 = (1 + i)^2 \sqrt{2} = 2i\sqrt{2} \in \mathbb{Q}(i\sqrt{2})$, so
+    $[\mathbb{Q}((1+i)\sqrt[4]{2}) : \mathbb{Q}(i \sqrt[4]{2})] = 2$. So $\mathrm{Fix}_E(\langle \rho \tau) = \mathbb{Q}(\sqrt[4]{2} + i\sqrt[4]{2})$.
+    Repeating this for all nodes, we have the following lattice diagram:
+    \[
+    \begin{tikzcd}[row sep=large, column sep=small]
+        & & E = \mathbb{Q}(\sqrt[4]{2}, i) & & \\
+        \mathbb{Q}(\sqrt[4]{2}) & \mathbb{Q}(i \sqrt[4]{2}) & \mathbb{Q}(\sqrt{2}, i) & \mathbb{Q}(\sqrt[4]{2} + i\sqrt[4]{2}) & \mathbb{Q}(\sqrt[4]{2} - i\sqrt[4]{2}) \\
+        & \mathbb{Q}(\sqrt{2}) & \mathbb{Q}(i) & \mathbb{Q}(i\sqrt{2}) & \\
+        & & \mathbb{Q} & &
+        \arrow[from=2-1, to=3-2, -]
+        \arrow[from=2-2, to=3-2, -]
+        \arrow[from=2-3, to=3-2, -]
+        \arrow[from=2-3, to=3-3, -]
+        \arrow[from=2-3, to=3-4, -]
+        \arrow[from=2-4, to=3-4, -]
+        \arrow[from=2-5, to=3-4, -]
+        \arrow[from=3-2, to=4-3, -]
+        \arrow[from=3-3, to=4-3, -]
+        \arrow[from=3-4, to=4-3, -]
+        \arrow[from=1-3, to=2-1, -]
+        \arrow[from=1-3, to=2-2, -]
+        \arrow[from=1-3, to=2-3, -]
+        \arrow[from=1-3, to=2-4, -]
+        \arrow[from=1-3, to=2-5, -]
+    \end{tikzcd}
+    \]  
+
+\end{example}
+
+\begin{definition}[Frobenius Map]
+    The \emph{Frobenius map} is $\sigma_p : \mathbb{F}_{p^n} \to \mathbb{F}_{p^n}$ defined by
+    $x \mapsto x^p$.
+\end{definition}
+\begin{remark}
+    Note that $\sigma_p(1) = 1$, $\sigma_p(x + y) = (x + y)^p = x^p + y^p = \sigma_p(x) + \sigma_p(y)$, and
+    $\sigma_p(xy) = (xy)^p = x^py^p = \sigma_p(x) \sigma_p(y)$, so the Frobenius map is a homomorphism.
+    $\sigma_p$ fixes $\mathbb{F}_p$ by Fermat's Little Theorem, and $\ker \sigma_p = \{ 0 \}$, so
+    $\sigma_p$ is an automorphism. Thus $\sigma_p \in \mathrm{Gal}(\mathbb{F}_{p^n}/\mathbb{F}_p) = G$. Composing $n$ times,
+    $\sigma_p^n(x) = x^{p^n} = x$, and in fact $\sigma$ has order $n$. Since $[\mathbb{F}_{p^n} : \mathbb{F}] = n$, 
+    the Galois group of the extension is cyclic generated by the Frobenius automorphism. In particular, the Galois
+    group is abelian, so any subgroup of $G$ is normal. So by the Fundamental Theorem of Galois Theory, ever intermediate field of
+    $\mathbb{F}_{p^n} / \mathbb{F}_p$ is Galois over $\mathbb{F}_p$. So let $\mathbb{F}_{p^d}$ be a particular intermediate field.
+    By the Fundamental Theorem of Galois Theorey, $\mathrm{Gal}(\mathbb{F}_{p^d}/\mathbb{F}_p) \cong \faktor{\langle \sigma_p \rangle}{\langle \sigma_p^d \rangle}$.
+\end{remark}

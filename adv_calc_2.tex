@@ -1,0 +1,843 @@
+\chapter{Advanced Calculus II}
+\section{Series}
+
+\begin{definition}
+    Let $(a_k)$ be a sequence of real numbers. For each $n \in \mathbb{N}$, set 
+    $s_n = \displaystyle \sum\limits_{k = 1}^n a_k$. We get a new sequence $(s_n)$ called the \emph{sequence of partial sums} for the
+    \emph{series} $\displaystyle \sum\limits_{k = 1}^\infty a_k$. $a_k$ is referred to as the $k$th term of the series. We write
+    $\displaystyle \sum\limits_{k = 1}^\infty a_k = \lim s_n$ if the limit exists. If so, we say that the series \emph{converges}. If the limit
+    does not exist, we say the series \emph{diverges}.
+\end{definition}
+
+\begin{theorem}[Cauchy Criterion for Series]
+    Given a series $\sum\limits_{k = 1}^\infty a_k$, the series conveges if and only if
+    $$\forall \varepsilon > 0 \; \exists N \in \mathbb{N} \; \forall n > m \geq N \;\; |a_{m + 1} + a_{m + 2} + \cdots + a_n| < \varepsilon.$$
+\end{theorem}
+\begin{proof}
+    Let $\sum\limits_{k = 1}^\infty a_k$ be a series. Note that for any $n > m \geq N$, $|a_{m +1} + a_{m+2} + \cdots + a_n| = |s_n - s_m|$.
+    It is easy to see that assuming the necessary condition makes $(s_n)$ a Cauchy sequence, so it converges. Conversely, if $(s_n)$ converges,
+    it must be a Cauchy sequence, so the condition must hold.
+\end{proof}
+
+\begin{corollary}[Divergence Test]
+    Suppose $\sum\limits_{k = 1}^\infty a_k$ converges. Then $(a_k) \to 0$.
+\end{corollary}
+\begin{proof}
+Suppose $\sum\limits_{k = 1}^\infty a_k$ converges. Then given $\varepsilon > 0$, there exists $n \in \mathbb{N}$ such that for all $n > m \geq N$,
+$|a_{m+1} + \cdots + a_n| < \varepsilon$. In particular, this holds for $n = m+1$, so $|a_{m+1}| < \varepsilon$. So $(a_k) \to 0$.
+\end{proof}
+
+\begin{theorem}[$p$-Series Test]
+    For $p \in \mathbb{R}^+$, the series $\displaystyle \sum\limits_{k = 1}^\infty \dfrac{1}{k^p}$ converges if and only if $p > 1$.
+\end{theorem}
+
+\begin{definition}[Geometric Series]
+    A \emph{geometric series} is a series of the form
+    $$\displaystyle \sum\limits_{k = 0}^\infty ar^k = 0 + ar + ar^2 + \cdots$$
+    for some $a, r \in \mathbb{R} \ \{ 0 \}$.
+\end{definition}
+
+\begin{proposition}
+    Consider the geometric series $\displaystyle \sum\limits_{k = 0}^\infty ar^k = 0 + ar + ar^2 + \cdots$
+    with $a \neq 0$. This series converges to $\dfrac{a}{1-r}$ if and only if $|r| < 1$.
+\end{proposition}
+\begin{proof}
+    If we fix $a \neq 0$ and consider $r = 1$, the series clearly diverges because the terms do not 
+go to $0$.
+If we fix $a \neq 0$ and consider $r = -1$, the sequence of partial sums alternates so the series diverges.
+For $|r| \neq 1$, $s_m = \displaystyle \sum\limits_{k = 0}^\infty = a + ar + ar^2 + \cdots + ar^{m-1} = a(1 + r + r^2 + \cdots + r^{m-1})$.
+Note that $(1-r)(1 + r + r^2 + \cdots + r^{m-1}) = 1-r^m$. So $(1 + r + r^2 + \cdots + r^{m-1}) = \dfrac{1-r^m}{1-r}$. So
+$s_m = \dfrac{a(1-r^m)}{1-r}$. Taking $m \to \infty$, if $|r| < 1$, $\lim (s_m) = \dfrac{a}{1-r}$. If
+$|r| > 1$, then $(s_m)$ clearly diverges.
+\end{proof}
+
+\begin{proposition}
+Suppose $(a_k)$ is a sequence of nonnegative real numbers. Then $\displaystyle \sum\limits_{k = 1}^\infty a_k$ converges if and only if
+the sequence of partial sums $(s_n)$ is bounded.
+\end{proposition}
+\begin{proof}
+    Suppose $(a_k)$ is a sequence of nonnegative numbers. Since each $a_k \geq 0$, the sequence of partial sums is increasing. So the Monotone
+    Convergence Theorem applies, so $\displaystyle \sum\limits_{k = 1}^\infty a_k$ converges if and only if $(s_n)$ is bounded.
+\end{proof}
+
+\begin{theorem}[Comparison Test]
+    Suppose $(a_k)$ and $(b_k)$ are sequences which satisfy $0 \leq a_k \leq b_k$ for all $k \in \mathbb{N}$.
+    \begin{enumerate}
+        \item If $\displaystyle \sum\limits_{k = 1}^\infty b_k$ converges, then $\displaystyle \sum\limits_{k = 1}^\infty a_k$ converges.
+        \item If $\displaystyle \sum\limits_{k = 1}^\infty a_k$ diverges, then $\displaystyle \sum\limits_{k = 1}^\infty b_k$ diverges.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}
+    Let $(a_k)$ and $(b_k)$ be sequences as above. Assume $\sum\limits_{k = 1}^\infty b_k$ converges. Let $t_n = \displaystyle \sum\limits_{k = 1}^n b_k$. Similarly, let
+    $s_n = \displaystyle \sum\limits_{k = 1}^n a_k$. Since $0 \leq a_k \leq b_k$ for all $k \in \mathbb{N}$, $0 \leq s_n \leq t_n$ for all $n \in \mathbb{N}$.
+    Since $\displaystyle \sum\limits_{k = 1}^\infty b_k$ converges, $(t_n)$ converges, so it must me bounded. So there exists $M > 0$ such that
+    $t_n \leq M$ for all $n \in \mathbb{N}$. But then $s_n \leq t_n \leq M$ for all $n \in \mathbb{N}$, so $(s_n)$ is bounded. Since $(s_n)$ is monotone increasing, 
+    $(s_n)$ converges by the Monotone Convergence Theorem, so $\displaystyle \sum\limits_{k = 1}^\infty a_k$ converges. The second part follows from the first part by the
+    contrapositive.
+\end{proof}
+
+\begin{theorem}[Algebraic Limit Theorem for Series]
+    Let $(a_k)$ and $(b_k)$ be sequences and let $\alpha, \beta \in \mathbb{R}$. If $\displaystyle \sum\limits_{k = 1}^\infty a_k = A$ and
+    $\displaystyle \sum\limits_{k = 1}^\infty b_k = B$. Then $\displaystyle \sum\limits_{k = 1}^\infty (\alpha a_k + \beta b_k) = \alpha A + \beta B$.
+\end{theorem}
+\begin{proof}
+    Let $s_n = \sum\limits_{k = 1}^n a_k$ and $t_n = \displaystyle \sum\limits_{k = 1}^n b_k$. Then $(s_n) \to A$ and $(t_n) \to B$. So by the Algebraic Limit Theorem
+    for sequences, $(\alpha s_n + \beta t_n) \to \alpha A + \beta B$. But $\alpha s_n + \beta t_n = \displaystyle \sum\limits_{k = 1}^n (\alpha a_k + \beta b_k)$, so
+    $\lim (\alpha s_n + \beta t_n) = \displaystyle \sum\limits_{k = 1}^\infty (\alpha a_k + \beta b_k) = \alpha A + \beta B$.
+\end{proof}
+
+\begin{theorem}[Alternating Series Test]
+    Let $(a_k)$ be a monotone decreasing sequence of nonnegative real numbers converging to $0$. Then $\displaystyle \sum\limits_{k = 1}^\infty (-1)^{k +1} a_k$ converges.
+\end{theorem}
+\begin{proof}
+    Let $(a_k)$ be a monotone decreasing sequence of nonnegative real numbers converging to $0$. Let $s_n = \displaystyle \sum\limits_{k = 1}^n (-1)^{k +1} a_k = a_1 - a_2 + a_3 - a_4 + \cdots + (-1)^{n+1}a_n$.
+    Let $\varepsilon > 0$. Since $(a_n) \to 0$, there exists $N \in \mathbb{N}$ such that $\forall n \geq N \;\; a_n < \varepsilon$. So
+    for any $m, n \geq N$ with $n > m$, we have that $|s_n - s_m| = |(a_1 - a_2 + \cdots \pm a_n) - (a_1 - a_2 + \cdots \pm a_m)| = |a_{m+1} - a_{m+2} + \cdots \pm a_n|$.
+    Let $S = a_{m+1} - a_{m+2} + \cdots \pm a_n$. First suppose $n$ is even. Then $S = a_{m+1} - a_{m+2} + \cdots + a_{n-1} - a_n$. Since
+    $(a_n)$ is decreasing, we have that $a_{m+1} - a_{m+2} \geq 0$, $a_{m+3} - a_{m+4} \geq 0$, and so $S \geq 0$. But we also have that
+    $S = a_{m+1} - (a_{m+2} - a_{m+3} + \cdots - a_{n-1} + a_n)$. Note that $a_{m+2} - a_{m+3} \geq 0$ and so on, as well as
+    $a_n \geq 0$, so $a_{m+2} - a_{m+3} + \cdots - a_{n-1} + a_n \geq 0$. Thus $S \leq a_{m+1}$. Now suppose $n$ is odd. Then
+    $S = a_{m+1} - a_{m+2} + \cdots - a_{n-1} + a_n$. We have that $a_{m+1} - a_{m+2} \geq 0$ and so on, as well as $a_n \geq 0$, so
+    $S \geq 0$. But we also have that $S = a_{m+1} - (a_{m+2} - a_{m+3} + \cdots + a_{n-1} - a_n)$. Note that $a_{m+2} - a_{m+3} \geq 0$ and so on,
+    so we get that $S \leq a_{m+1}$. Thus in either case, we have that $|S| \leq a_{m+1}$. So we have that
+    $|s_n - s_m| = |S| \leq a_{m+1}$, but since $m+1 \geq N$, we have that $a_{m+1} < \varepsilon$. So
+    $|s_n - s_m| < \varepsilon$. Thus $(s_n)$ is a Cauchy sequence. So $(s_n)$ converges, so $\displaystyle \sum\limits_{k = 1}^\infty (-1)^{k + 1} a_k$ converges.
+\end{proof}
+
+\begin{definition}[Absolute and Conditional Convergence]
+    A series $\displaystyle \sum\limits_{k = 1}^\infty a_k$ is said to \emph{converge absolutely} if $\displaystyle \sum\limits_{k = 1}^\infty |a_k|$ converges.
+    It is said to \emph{converge conditionally} if it converges but not absolutely.
+\end{definition}
+
+\begin{theorem}[Absolute Convergence Test]
+    Let $(a_k)$ be a sequence. The series $\displaystyle \sum\limits_{k = 1}^\infty a_k$ converges if it converges absolutely.
+\end{theorem}
+\begin{proof}
+    Let $(a_k)$ be a sequence and consider the seires $\displaystyle \sum\limits_{k = 1}^\infty a_k$. Let $\varepsilon > 0$.
+    Since $\sum\limits_{k = 1}^\infty |a_k|$ converges, by the Cauchy Criterion for series, there exists $N \in \mathbb{N}$ such that for all 
+    $n > m \geq N$, $||a_{m+1}| + \cdots + |a_n|| = |a_{m+1}| + \cdots + |a_n| < \varepsilon$. Using the Triangle Inequality, we have that
+    $|a_{m+1} + \cdots + a_n| \leq |a_{m+1}| + \cdots + |a_n| < \varepsilon$, so by the Cauchy Criterion for series, $\displaystyle \sum\limits_{k = 1}^\infty a_k$ converges.
+\end{proof}
+
+\section{Sequences of Functions}
+\begin{definition}[Pointwise Convergence]
+    Given a function $f: A \to \mathbb{R}$ and a sequence of functions $(f_n)$ where $f_n: A \to \mathbb{R}$ for all $n \in \mathbb{N}$, we say
+    that $(f_n)$ converges \emph{pointwise} to $f$ on $A$ if for all $x \in A$, $(f_n(x)) \to f(x)$.
+\end{definition}
+
+\begin{remark}
+We write $f_n \to f$ for pointwise convergence without any other indication.
+\end{remark}
+
+\begin{definition}[Uniform Convergence]
+    Let $f_n: A \to \mathbb{R}$ for all $n \in \mathbb{N}$. We say that $(f_n)$ converges \emph{uniformly} to $f: A \to \mathbb{R}$ on $A$ if
+    $$\forall \varepsilon > 0 \;; \exists N \in \mathbb{N} \; \forall n \geq N \; \forall x \in A \;\; |f_n(x) - f(x)| < \varepsilon.$$
+\end{definition}
+
+\begin{remark}
+    This is called uniform convergence because the $N$ does not depend on $x$. Note that uniform convergence is stronger than pointwise convergence, and if
+    $(f_n)$ converges uniformly to $f$ on $A$, then $(f_n)$ converges pointwise to $f$ on $A$.
+\end{remark}
+
+\begin{definition}[Uniformly Cauchy]
+    Let $f_n: A \to \mathbb{R}$ for all $n \in \mathbb{N}$. We say that $(f_n)$ is \emph{uniformly Cauchy} on $A$ if
+    $$\forall \varepsilon > 0 \; \exists N \in \mathbb{N} \; \forall n > m \geq N \; \forall x \in A \;\; |f_n(x) - f_m(x)| < \varepsilon.$$
+\end{definition}
+
+\begin{theorem}[Cauchy Criterion for Uniform Convergence]
+    A sequence of functions $(f_n)$ converges uniformly to $f$ on $A$ if and only if $(f_n)$ is uniformly Cauchy on $A$.
+\end{theorem}
+\begin{proof}
+    ($\Rightarrow$) Assume $(f_n)$ converges uniformly to $f$ on $A$. Let $\varepsilon > 0$. Let $N \in \mathbb{N}$ bee such that for all $n \geq N$ and all $x \in A$,
+    $|f_n(x) - f(x)| < \varepsilon/2$. So for all $n > m \geq N$ and all $x \in A$, $|f_n(x) - f_m(x)| = |f_n(x) - f(x) + f(x) - f_m(x)| \leq |f_n(x) - f(x)| + |f_m(x) - f(x)| < \varepsilon/2 + \varepsilon/2 = \varepsilon$.
+    So $(f_n)$ is uniformly Cauchy on $A$.
+
+    ($\Leftarrow$) Assume $(f_n)$ is uniformly Cauchy on $A$. Let $\varepsilon > 0$. Then there exists $N \in \mathbb{N}$ such that for all $n > m \geq N$ and
+    all $x \in A$, $|f_n(x) - f_m(x)| < \varepsilon/2$. Note that for each $x \in A$, $(f_n(x))$ is a Cauchy sequence of real numbers. So for each fixed $x \in A$, 
+    $(f_n(x))$ converges to some real number, which we will denote $f(x)$. So we have $-\varepsilon/2 < f_n(x) - f_m(x) < \varepsilon/2$, which is equivalent to
+    $f_m(x) - \varepsilon/2 < f_n(x) < f_m(x) + \varepsilon/2$. Fix $m \geq N$. By the order limit theorem for sequences, $f(x) = \lim\limits_{n \to \infty} f_n(x)$ must satisfy 
+    $f_m(x) - \varepsilon/2 \leq f(x) \leq f_m(x) + \varepsilon/2$. So for all $m \geq N$ and $x \in A$, $-\varepsilon < -\varepsilon/2 \leq f(x) - f_m(x) \leq \varepsilon/2 < \varepsilon$. Equivalently,
+    for all $m \geq N$ and $x \in A$, $|f(x) - f_m(x)| < \varepsilon$. So $(f_m)$ converges uniformly to $f$ on $A$. 
+\end{proof}
+
+\begin{theorem}[Uniform Convergence Preserves Continuity]
+    Let $f_n: A \to \mathbb{R}$ for all $n \in \mathbb{N}$. Assume $(f_n)$ converges uniformly to $f: A \to \mathbb{R}$ on $A$. Let $x_0 \in A$.
+    If $f_n$ is continuous for all $n \in \mathbb{N}$, then $f$ is continuous at $x_0$.
+\end{theorem}
+\begin{proof}
+    Let $\varepsilon > 0$. Since $(f_n) \to f$ uniformly on $A$, $\exists N \in \mathbb{N} \; \forall n \geq N \; \forall x \in A \;\; |f_n(x) - f_(x)| < \varepsilon/3$.
+    In particular, $|f_N(x) - f(x)| < \varepsilon/3$. Since $f_N$ is continuous at $x_0$, $\exists \delta > 0$ such that $\forall x \in A \;\; |x - x_0| < \delta \implies |f_N(x) - f_N(x_0)| < \varepsilon/3$.
+    So for all $x \in A$ with $|x - x_0| < \delta$, we have that $|f(x) - f(x_0)| = |f(x) - f_N(x) + f_N(x) - f_N(x_0) + f_N(x_0) - f(x_0)| \leq
+    |f(x) - f_N(x)| + |f_N(x) - f_N(x_0)| + |f_N(x_0) - f(x_0)| < \varepsilon/3 + \varepsilon/3 + \varepsilon/3 = \varepsilon$. So $f$ is continuous at $x_0$.
+\end{proof}
+
+\begin{theorem}[Uniform Convergence Preserves Uniform Continuity]
+    Let $f_n: A \to \mathbb{R}$ for all $n \in \mathbb{N}$. Assume $(f_n)$ converges uniformly to $f: A \to \mathbb{R}$ on $A$. If $f_n$ is uniformly continuous for all $n \in \mathbb{N}$, then
+    $f$ is uniformly continuous on $A$.
+\end{theorem}
+\begin{proof}
+    Let $\varepsilon > 0$. Since $(f_n) \to f$ uniformly on $A$, $\exists N \in \mathbb{N} \; \forall n \geq N \; \forall x \in A \;\; |f_n(x) - f(x)| < \varepsilon/3$.
+    In particular, $|f_N(x) - f(x)| < \varepsilon/3$. Since $f_N$ is uniformly continuous on $A$, $\exists \delta > 0$ such that $\forall x, y \in A \;\; |x - y| < \delta \implies |f_N(x) - f_N(y)| < \varepsilon/3$.
+    So for all $x, y \in A$ with $|x - y| < \delta$, we have that $|f(x) - f(y)| = |f(x) - f_N(x) + f_N(x) - f_N(y) + f_N(y) - f(y)| \leq
+    |f(x) - f_N(x)| + |f_N(x) - f_N(y)| + |f_N(y) - f(y)| < \varepsilon/3 + \varepsilon/3 + \varepsilon/3 = \varepsilon$. So $f$ is uniformly continuous on $A$.
+\end{proof}
+
+\begin{theorem}
+    Let $(f_n) \to f$ on $[a, b]$. Assume each $f_n$ is differentiable on $[a, b]$. If $(f_n')$ converges uniformly on $[a, b]$ to $g$, then
+    $f$ is differentiable on $[a, b]$ and $f' = g$.
+\end{theorem}
+\begin{proof}
+    Let $(f_n) \to f$ on $[a, b]$. Assume each $f_n$ is differentiable on $[a, b]$. Suppose $(f_n')$ converges uniformly on $[a, b]$ to $g$. Let
+    $c \in [a, b]$. Let $\varepsilon > 0$. Let $N_1 \in \mathbb{N}$ be such that $\forall n \geq N \;\; |f_n'(x) - g(x)| < \varepsilon/3$. Let
+    $N_2 \in \mathbb{N}$ be such that $\forall n > m \geq N_2 \; \forall x \in [a, b] \;\; |f_n'(x) - f_m'(x)| < \varepsilon/3$. Let $N = \max \{ N_1, N_2 \}$.
+    Since $f_N$ is differentiable at $c$, there exists $\delta > 0$ such that $0 \leq |x - c| < \delta \implies \left| \dfrac{f_N(x) - f_N(c)}{x -c} - f_N'(c) \right| < \varepsilon/3$.
+    So pick $x \in [a, b]$ such that $0 < |x - c| < \delta$. Without loss of generality, assume $x > c$. Consider $[c, x]$. By the Mean Value Theorem,
+    there exists $z \in (c, x)$ such that $f_m'(z) - f_N'(c) = \dfrac{(f_m(x) - f_N(x)) - (f_m(c) - f_N(c))}{x - c} = \dfrac{f_m(x) - f_N(x)}{x-c} - \dfrac{f_N(x) - f_N(c)}{x - c}$.
+    But $\forall m \geq N$, $|f_m'(z) - f_N'(z)| < \varepsilon/3$. So $\left| \dfrac{f_m(x) - f_m(c)}{x - c} - \dfrac{f_N(x) - f_N(c)}{x - c} \right| < \varepsilon/3$. So by the order limit theorem
+    for sequences and taking $m \to \infty$, we get that $\left| \dfrac{f(x) - f(c)}{x - c} - \dfrac{f_N(x) - f_N(c)}{x-c} \right| < \varepsilon/3$. The case where
+    $x < c$ is similar. So when $|x - c| < \delta$, $\left| \dfrac{f(x) - f(c)}{x - c} - g(c)| \right| < \left| \dfrac{f(x) - f(c)}{x-c} - \dfrac{f_N(x) - f_N(c)}{x - c} \right| + \left| \dfrac{f_N(x) - f_N(c)}{x - c} - f_N'(c) \right| + |f_N'(c) - g(c)| <
+    \varepsilon/3 + \varepsilon/3 + \varepsilon/3 = \varepsilon$. So $f$ is differentiable at $c$ and $f'(c) = g(c)$. Since $c$ was arbitrary, $f$ is differentiable on $[a, b]$ and $f' = g$.
+\end{proof}
+
+\begin{theorem}
+    Let $(f_n)$ be a sequence of differentiable functions on $[a, b]$. Assume $(f_n')$ converges uniformly on $[a, b]$ to a function $g$. If there exists $x_0 \in [a, b]$
+    such that $(f_n(x_0))$ converges, then $(f_n)$ converges uniformly to some $f$. Further, $f$ is differentiable and $f' = g$.
+\end{theorem}
+\begin{proof}
+Let $(f_n)$ be a sequence of differentiable functions defined on the closed interval $[a, b]$, and 
+    assume $(f_n')$ converges uniformly on $[a, b]$. Suppose there exists a point $x_0 \in [a, b]$ where
+    $f_n(x_0)$ is convergent. Then there exists $N_1 \in \mathbb{N}$ such that for all $n, m > N_1$,
+    $|f_n(x_0) - f_m(x_0)| < \dfrac{\varepsilon}{2}$. Since each $f_n$ is differentiable on $[a, b]$, there exists
+    some $c$ between $x_0$ and $x$ such that $(f_n(x) - f_m(x)) - (f_n(x_0) - f_m(x_0)) = (f_n'(c) - f_m'(c))(x-x_0)$ by the
+    Mean Value Theorem. So $|(f_n(x) - f_m(x)) - (f_n(x_0) - f_m(x_0))| = |f_n'(c) - f_m'(c)||x - x_0|$. Since 
+    $f_n'$ converges uniformly, it is uniformly Cauchy, so there exists $N_2$ such that for all $n, m > N_2$ and all $x \in [a, b]$,
+    $|f_n'(x) - f'_m(x)| < \dfrac{\varepsilon}{2(b-a)}$. In particular, this holds at $x = c$ so $|f_n'(c) - f_m'(c)| < \dfrac{\varepsilon}{2(b - a)}$.
+    Thus $|(f_n(x) - f_m(x)) - (f_n(x_0) - f_m(x_0))| < \dfrac{\varepsilon}{2(b-a)}|x - x_0|$, but $|x - x_0| \leq b - a$, so
+    $|(f_n(x) - f_m(x)) - (f_n(x_0) - f_m(x_0))| < \dfrac{\varepsilon}{2}$. So let $N = \max \{N_1, N_2 \}$. Then for all 
+    $n, m > N$ and $x \in [a, b]$, $|f_n(x) - f_m(x)| \leq |(f_n(x) - f_m(x)) - (f_n(x_0) - f_m(x_0))| + |f_n(x_0) - f_m(x_0)| < \dfrac{\varepsilon}{2} + \dfrac{\varepsilon}{2} = \varepsilon$.
+\end{proof}
+
+\section{Series of Functions}
+\begin{definition}[Converence of Series of Functions]
+    For each $n \in \mathbb{N}$, let $f_n$ and $f$ be functions defined on $A \subseteq \mathbb{R}$.
+    Then the infinite series 
+    $$\sum\limits_{n = 1}^\infty f_n(x) = f_1(x) + f_2(x) + \cdots$$
+    is said to \emph{converge pointwise} to $f$ on $A$ if $(s_k)$ converges pointwise to $f$ on $A$
+    where
+    $$s_k(x) = \sum\limits_{n = 1}^k f_n(x).$$
+    The infinite series \emph{converges uniformly} to $f$ if $(s_k)$ converges uniformly on $A$ to $f$ on $A$.
+\end{definition}
+
+\begin{remark}
+$\displaystyle \sum\limits_{n = 1}^\infty f_n = f$ without any other indication means that the series
+    converges pointwise to $f$.
+\end{remark}
+
+\begin{theorem}
+    Assume $(f_n)$ satisfies $\forall n \in \mathbb{N}$, $f_n$ is continuous on $A \subseteq \mathbb{R}$.
+    If $\displaystyle \sum\limits_{n = 1}^\infty f_n$ converges uniformly to $f$ on $A$, then $f$
+    is continuous.
+\end{theorem}
+
+\begin{proof}
+Since $\displaystyle \sum\limits_{n = 1}^\infty f_n$ converges uniformly to $f$ on $A$, the sequence
+of partial sums $(s_k)$ converges uniformly to $f$ on $A$. Note that for each $k$, $s_k$ is a continuous function.
+But $(s_k) \to f$ uniformly, and since uniform convergence preserves continuity, $f$ must be continuous.
+\end{proof}
+
+\begin{theorem}[Term-by-term Differentiability Theorem]
+    Let $(f_n)$ be a sequence of functions such that $\forall n \in \mathbb{N}$, $f_n$ is differentiable on $A$.
+    Assume $\displaystyle \sum\limits_{n=1}^\infty f_n'$ converges uniformly to $g$ on $A$. If $\exists x_0 \in A \;\;
+    \displaystyle \sum\limits_{n=1}^\infty f_n(x_0)$ converges, then $\displaystyle \sum\limits_{n=1}^\infty f_n$ converges uniformly
+    to some $f$. Furthermore, $f$ is differentiable with $f' = g$.
+\end{theorem}
+\begin{proof}
+TODO
+
+
+\end{proof}
+
+\begin{theorem}[Cauchy Criterion for Uniform Convergence of Series of Functions]
+    A series of $\displaystyle \sum\limits_{n = 1}^\infty f_n$ converges uniformly to $f$
+    on $A \subseteq \mathbb{R}$ if and only if 
+    $$\forall \varepsilon > 0 \; \exists N \in \mathbb{N} \; \forall n > m \geq N \; \forall x \in A \;\; |f_{m+1}(x) + f_{m+2}(x) + \cdots + f_n(x)| < \varepsilon.$$
+\end{theorem}
+\begin{proof}
+    Let $\varepsilon > 0$. Note $\displaystyle \sum\limits_{n = 1}^\infty f_n$ converges uniformly to $f$ on $A$ if and only if
+    $(s_k)$ converges uniformly to $f$ on $A$ if and only if $\exists N \in \mathbb{N} \;\; \forall n > m \geq M \; \forall x \in A \;\; |s_n(x) - s_m(x)| < \varepsilon$.
+    But $|s_n(x) - s_m(x)| = |f_{m+1}(x) + f_{m+2}(x) + \cdots + f_n(x)|$.
+\end{proof}
+\begin{corollary}[Weierstrass M-test]
+    Let $A \subseteq \mathbb{R}$. For each $n \in \mathbb{N}$, let $f_n: A \to \mathbb{R}$ be such that 
+    $$\exists M_n > 0 \; \forall x \in A \;\; |f_n(x)| \leq M_n.$$
+    If $\displaystyle \sum\limits_{n = 1}^\infty M_n$ converges, then $\displaystyle \sum\limits_{n = 1}^\infty f_n$ converges
+    uniformly on $A$.
+\end{corollary}
+\begin{proof}
+    Let $\varepsilon > 0$. Since $\sum_{n = 1}^\infty M_n$ converges, there exists $N \in \mathbb{N}$ such that for all $m > n \geq N$, 
+    $|M_{n+1} + M_{n+2} + \cdots + M_m| < \varepsilon$. But note that for all $x \in A$, $|f_{n+1}(x) + f_{n+2}(x) + \cdots + f_m(x)| \leq ||f_{n+1}(x)| + |f_{n+2}(x)| + \cdots + |f_m(x)|| \leq
+    |M_{n+1} + M_{n+2} + \cdots + M_m| < \varepsilon$. So by the Cauchy Criterion for uniform convergence of series of functions, $\sum_{n=1}^\infty f_n$ converges uniformly.
+\end{proof}
+
+\begin{definition}[Power Series]
+    A \emph{power series} is a series of the form
+    $$\sum\limits_{n = 0}^\infty a_nx^n = a_0 + a_1x + a_2 x^2 + \cdots$$
+\end{definition}
+
+\begin{theorem}
+    If $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges at $x = x_0$,
+    then $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges absolutely on $(-|x_0|, |x_0|)$.
+\end{theorem}
+\begin{proof}
+    Assume that $\displaystyle \sum\limits_{n = 0}^\infty a_nx_0^n$ converges. So the sequence of real numbers
+    $(a_nx_0^n)$ is bounded by $M > 0$. Then for all $x$ with $|x| < |x_0|$,
+    $\displaystyle \sum\limits_{n = 0}^\infty |a_nx^n| = \displaystyle \sum\limits_{n = 0}^\infty \left|a_nx_0^n\left(\dfrac{x}{x_0}\right)^n\right|
+    = \displaystyle \sum\limits_{n = 0}^\infty |a_nx_0^n|\left|\dfrac{x}{x_0}\right|^n \leq
+    \displaystyle \sum\limits_{n = 0}^\infty M\left(\dfrac{|x|}{|x_0|}\right)^n < \infty$ since
+    this is a geometric series. So by the Comparison Test, it must be that $\displaystyle \sum\limits_{n = 0}^\infty |a_nx^n|$ also converges.
+\end{proof}
+
+\begin{remark}
+This tells us that the set of points $x$ at which the power series given by $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges
+is of the form $\{ 0 \}$, $\{ -\infty, \infty \}$, $[-R, R), (-R, R], (-R, R)$, or $[-R, R]$. Such $R$ is called the
+\emph{radius of convergence} of a power series. 
+\end{remark}
+
+\begin{theorem}
+If $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges absolutely at $x_0$, then
+$\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges uniformly on $[-|x_0|, |x_0|]$.
+\end{theorem}
+\begin{proof}
+Set $A = [-|x_0|, |x_0|]$. For each $x \in A$, note that $|x| \leq |x_0|$. For each $n \in \mathbb{N}$,
+$|a_nx^n| = |a_n||x^n| = |a_n||x|^n \leq |a_n||x_0|^n.$ We know $\displaystyle \sum\limits_{n = 0}^\infty |a_nx_0|^n
+= \displaystyle \sum\limits_{n = 0}^\infty |a_n||x_0|^n < \infty$. For each $n \in \mathbb{N}$, let
+$M_n = |a_n||x_0|^n$. Then for each $n \in \mathbb{N}$, $|a_nx^n| \leq M_n$ and $\displaystyle \sum\limits_{n = 0}^\infty M_n < \infty.$
+So by the Weierstrass M-test, $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges uniformly on $A$.
+\end{proof}
+\begin{remark}
+If $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges on $(-R, R)$, then given any point
+$x_0 \in (-R, R)$, $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges at $x_0$ , so
+$\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges absolutely for any $x$ satisfying $|x| \leq |x_0|$. So
+$\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges uniformly on $[-|x|, |x|]$.
+\end{remark}
+
+\begin{lemma}[Abel's Lemma]
+    Let $(b_n)$ be a decreasing sequence of nonnegative real numbers. Let 
+    $\displaystyle \sum\limits_{n = 1}^\infty a_n$ be such that $\exists M > 0 \;\;
+    |a_1 + a_2 + \cdots + a_n| \leq M \;\; \forall n \in \mathbb{N}$. Then 
+    $\forall n \in \mathbb{N} \;\; |a_1b_1 + a_2b_2 + \cdots + a_nb_n| \leq Mb_1$.
+\end{lemma}
+
+\begin{theorem}[Abel's Theorem]
+    Assume $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges at $x_0 > 0$. Then
+    $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges uniformly on $[0, x_0]$. If
+    $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges at $x_0 < 0$, then it converges uniformly
+    on $[x_0, 0]$.
+\end{theorem}
+\begin{proof}
+    Assume $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges at $x_0 > 0$. Let $x_0 = B$. Fix
+    $x \in [0, B]$. Write $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n = \sum\limits_{n = 0}^\infty a_n B^n\left( \dfrac{x}{B} \right)^n$.
+    Let $\varepsilon > 0$. We know $\displaystyle \sum\limits_{n = 0}^\infty a_nB^n$ converges by assumption, so by the Cauchy Criterion for series,
+    there exists $N \in \mathbb{N}$ such that for all $n > m \geq \mathbb{N}$, $|a_{m+1}B^{m+1} + \cdots + a_nB^n| < \varepsilon/2$.
+    We can apply Abel's Lemma to $\displaystyle \sum\limits_{k = 1}^\infty a_{m+k} B^{m+k}$, where $M = \varepsilon/2$, and
+    $b_1 = \left( \dfrac{x}{B} \right)^{m+1}, b_2 = \left( \dfrac{x}{B} \right)^{m+2}, \dots, b_n = \left( \dfrac{x}{B} \right)^{m+n}, \dots$. Note that
+    $b_1 \geq b_2 \geq b_3 \geq dots \geq 0$ since $x \leq B$.
+    Thefor all $x \in [0, B]$, $\left|a_{m+1}B^{m+1} \left( \dfrac{x}{B} \right)^{m+1} + \cdots + a_nB^n \left( \dfrac{x}{B} \right)^{n}\right|
+    = \left|a_{m+1}x^{m+1} + \cdots + a_nx^n\right| \leq \varepsilon/2 \cdot \left( \dfrac{x}{B} \right)^{m+1} \leq \varepsilon/2 < \varepsilon$ since
+    $\left(\dfrac{x}{B}\right)^{m+1} \leq 1$. So by the Cauchy Criterion for uniform convergence of series of functions, $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges
+    uniformly on $[0, B] = [0, x_0]$.
+\end{proof}
+
+\begin{theorem}
+    If a power series $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges on an interval
+    $A$, then the power series converges uniformly on any compact subset of $A$.
+\end{theorem}
+\begin{proof}
+    Let $K$ be a compact subset of $A$. Then $K$ contains its maximum and minimum. Let
+    $x_0 = \inf K \in K$ and $x_1 = \sup K \in K$. Since $\displaystyle \sum\limits_{N = 0}^\infty a_nx^n$ converges
+    at $x_0$ and $x_1$, by Abel's Theorem, the power series converges uniformly on $[x_0, x_1]$. But $K \subseteq [x_0, x_1]$ because
+    $x_0$ is the minimum of $K$ and $x_1$ is the maximum of $K$. So the power series converges uniformly on $K$.
+\end{proof}
+
+\begin{remark}
+    Assume $f(x) = \displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges pointwise on $A$. Let
+    $x_0 \in A$. We claim that $f$ is continuous at $x_0$. Note that $x_0 \in K$ where $K$ is a compact subset of $A$.
+    By the previous theorem, the sequence of partial sums converges uniformly to $f$ on $K$, so $f$ is continuous on $K$, and thus 
+    continuous at $x_0$. Since $x_0 \in A$ is arbitrary, $f$ is continuous on $A$.
+\end{remark}
+
+\begin{theorem}
+If $\displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges for all $x \in (-R, R)$, then the differentiated series
+$\displaystyle \sum\limits_{n = 0}^\infty na_nx^{n-1}$ converges at each $x \in (-R, R)$ as well. Consequently, the
+convergence is uniform on any compact set $K$ contained in $(-R, R)$. Moreover, by the Term-by-term Differentiability Theorem,
+$f(x) = \displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ is differentiable on $K$ and $f' = \displaystyle \sum\limits_{n = 1}^\infty na_nx^{n-1}$ on $(-R, R)$.
+\end{theorem}
+\begin{proof}
+TODO
+\end{proof}
+
+
+\begin{theorem}
+    Assume $f(x) = \displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ converges pointwise
+    on some interval $A \subseteq \mathbb{R}$. Then
+    \begin{enumerate}
+        \item $f$ is continuous on $A$
+        \item $f$ is differentiable on an open interval $(-R, R) \subseteq A$ and $f'(x) = \displaystyle \sum\limits_{n =1}^\infty na_nx^{n-1} \;\; \forall x \in (-R, R)$
+        \item $f$ is infinitely differentiable on $(-R, R)$ and $f^{(k)}$ can be found by differentiating each term in the power series for $f^{(k-1)}$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Taylor's Formula]
+    Let $f(x) = \displaystyle \sum\limits_{n = 0}^\infty a_nx^n$ on some interval centered at $0$ containing something
+    other than $0$. Then
+    $$a_n = \dfrac{f^{(n)}(0)}{n!} \;\; \forall n \in \mathbb{N}.$$
+\end{theorem}
+\begin{proof}
+    By the previous theorem, there exists $r > 0$ such that $(-r, r) \subseteq A$ and $f$ is infinitely differentiable on 
+    $(-r, r)$. Let $k \geq 0$. Then for all $x \in (-r, r)$, we see that
+    $f'(x) = \displaystyle \sum\limits_{n = 1}^\infty na_nx^{n-1}$, 
+    $f''(x) = \displaystyle \sum\limits_{n = 2}^\infty (n)(n-1)a_nx^{n-2}$, and in general, we get
+    $f^{(k)}(x) = \displaystyle \sum\limits_{n = k}^\infty n(n-1)(n-2)\cdots (n-(k-1))a_nx^{n-k}.$
+    So $f^{(k)}(0) = k! a_k 0^0 = k! a_k$. So $a_k = \dfrac{f^{(k)}(0)}{k!}$.
+\end{proof}
+
+\begin{theorem}[Lagrange's Remainder Theorem]
+    Assume $f$ is $N+1$ times differentiable on $(-R, R)$, where $R > 0$. Set $a_k = \dfrac{f^{(k)}(0)}{k!} \;\; \forall k = 0, 1, 2, \dots, N$.
+    Let $s_n = \displaystyle \sum\limits_{k = 0}^N a_k x^k$ for all $x \in (-R, R)$. Then
+    $$\forall x \in (-R, R) \; \exists c \in I \;\; f(x) = s_n(x) + \dfrac{f^{(N+1)}(c)}{(N+1)!}x^{N+1} = s_N(x) + E_N(x)$$
+    where $I$ is the interval with endpoints $0$ and $x$. we call $E_n$ a remainder term.
+\end{theorem}
+\begin{proof}
+    For fixed $\ell$ with $0 \leq \ell \leq N$, $s_N^{(\ell)}(0) = f^{(\ell)}(0)$. This implies that
+    $E^{(\ell)}_N = 0$. Let $x \in (-R, R)$.
+
+    Assume $x > 0$. We apply the Generalized Mean Value Theorem to $E_N(x)$ and $x^{N+1}$ on $[0, x]$. 
+    Then there exists $x_1 \in (0, x)$ such that $\dfrac{E_N'(x_1)}{(N+1)x_1^N} = \dfrac{E_N(x) - E_N(0)}{x^{N+1} - 0} = \dfrac{E_N(x)}{x^{N+1}}$. Now apply
+    the Generalized Mean Value Theorem to $E_N'$ and $(N+1)x^N$ on $[0, x_1]$. Then there exists some
+    $x_2 \in (0, x_1)$ such that $\dfrac{E_N''(x_2)}{N(N+1)x_2^{N-1}} = \dfrac{E_N'(x_1) - E_N'(0)}{(N-1)x_1^N - 0} = \dfrac{E_N'(x_1)}{(N-1)x_1^N} = \dfrac{E_N(x)}{x^{N+1}}$. Iterate this process
+    until we get $\dfrac{E_N(x)}{x^{N+1}} = \dfrac{E_N^{(N+1)}(x_{n+1})}{(N+1)!}$ where $x_{n+1} \in (0, x_N) \subseteq (0, x_{N-1}) \subseteq  \cdots \subseteq (0, x)$.
+    Let $c = x_{N+1}$. Then $E_N(x) = \dfrac{E_N^{(N+1)}(c)}{(N+1)!} x^{N+1}$. But $E_N^{(N+1)}(x) = f^{(N+1)}(x) \;\; \forall x \in (-R, R)$ because
+    $s_N^{N+1}(x) = 0$ since it is a degree $N$ polynomial. This proves the theorem for $x > 0$.
+\end{proof}
+
+\begin{definition}[Taylor Series]
+    Assume $f$ is defined on $(-R, R)$ for some $R > 0$. Also assume that $f$ can be differentiated infinitely
+    many times at $x = 0$. Then \emph{the Taylor series of $f$ centered at $0$} or the \emph{Taylor expansion
+    of $f$ around $0$} is given by 
+    $$
+        \displaystyle \sum\limits_{n = 0}^\infty \dfrac{f^{(n)}(0)}{n!} x^n.
+    $$
+\end{definition}
+
+\begin{remark}[Taylor series centered at $a \neq 0$]
+    If $f$ is infinitely differentiable at $a \in \mathbb{R}$, then we can write a Taylor series centered at $a$:
+    $$\displaystyle \sum\limits_{n=0}^\infty \dfrac{f^{(n)}(a)}{n!}(x-a)^n.$$
+    Further, the Lagrange Remainder Theorem can be stated for Taylor series centered at $a$:
+    Let $I$ be an interval with endpoints $a$ and $x$, $s_n = \displaystyle \sum\limits_{k = 0}^N \dfrac{f^{(k)}(a)}{k!}(x-a)^k$ and $E_N(x) = f(x) - s_N(x)$.
+    Then
+    $$\exists c \in I \;\; E_N(x) = \dfrac{f^{(N+1)}(c)}{(N+1)!}(x-a)^{N+1}.$$
+    The interval of convergence of the Taylor series is not invariant under different centers.
+\end{remark}
+
+\section{The Riemann Integral}
+\begin{definition}[Partition]
+    Let $a, b \in \mathbb{R}$ with $a < b$. If $n \in \mathbb{N}$, and the set of points
+    $P = \{ x_0, x_1, \dots, x_n \}$ satisfies $a = x_0 < x_1 < \cdots < x_n = b$, then we call
+    $P$ a \emph{partition} of $[a, b]$.
+\end{definition}
+
+\begin{definition}[Lower and Upper Sum]
+Assume $f: [a, b] \to \mathbb{R}$ is bounded. Let $P = \{ x_0, \dots, x_n \}$ be a partition
+of $[a, b]$. For each $i$ with $1 \leq i \leq n$, let
+$$m_i = \inf \{ f(x) : x \in [x_{i-1}, x_i] \}$$
+$$M_i = \sup \{ f(x) : x \in [x_{i-1}, x_i] \}.$$
+We then define
+$$
+L(f,P) = \displaystyle \sum\limits_{i = 1}^n m_i(x_i - x_{i - 1})$$
+$$
+U(f,P) = \displaystyle \sum\limits_{i = 1}^n M_i(x_i - x_{i - 1}).
+$$
+We call these the \emph{lower sum} and \emph{upper sum} for $f$ with respect to $P$ respectively.
+\end{definition}
+
+\begin{remark}
+    Given any bounded function $f: [a, b] \to \mathbb{R}$ and any partition $P$ of $[a, b]$, 
+    $L(f, P) \leq U(f, P)$.
+\end{remark}
+
+\begin{lemma}
+    Suppose $f: [a, b] \to \mathbb{R}$ is bounded and that $m, M \in \mathbb{R}$ satisfy
+    $m \leq f(x) \leq M \;\; \forall x \in [a, b]$. Then $m(b-a) \leq L(f,P) \leq U(f,P) \leq M(b-a)$
+    for any partition $P$ of $[a, b]$.
+\end{lemma}
+\begin{proof}
+    Easy to show.
+\end{proof}
+
+\begin{definition}[Refinement]
+    Given a partition $P$ of $[a, b]$, a partition $P^*$ of $[a, b]$ is called a \emph{refinement} of $P$ if
+    $P \subseteq P^*$.
+\end{definition}
+
+\begin{lemma}[Refinement Lemma]
+    Suppose $f: [a, b] \to \mathbb{R}$ is bounded and $P$ is a partition of $[a, b]$. If $P^*$ is a refinement of $P$, then
+    $L(f,P) \leq L(f, P^*)$ and $U(f,P^*) \leq U(f, P)$.
+\end{lemma}
+\begin{proof}
+    Let $P = \{ x_0, x_1, \dots, x_n \}$. For each $1 \leq i \leq n$, let $m_i = \inf f([x_{i - 1}, x_i]) $. Let $P_i$ be the partition of
+    $[x_{i-1}, x_i]$ induced by $P^*$. Then for $f: [x_{i - 1}, x_i] \to \mathbb{R}$, $m_i(x_i - x_{i-1}) \leq L(f,P_i)$ for each $i$.
+    So $L(f, P) = \displaystyle \sum\limits_{i = 1}^n m_i (x_i - x_{i -1 }) \leq \displaystyle \sum\limits_{i = 1}^n L(f, P_i) = L(f, P^*)$.
+    A similar argument can be made to show that $U(f, P^*) \leq U(f, P)$.
+\end{proof}
+
+\begin{definition}[Common Refinement]
+    Given two partitions $P_1, P_2$ of $[a, b]$, the \emph{common refinement} of $P_1$ and $P_2$ is 
+    $P_1 \cup P_2$. 
+\end{definition}
+
+\begin{lemma}
+    Suppose $f:[a, b] \to \mathbb{R}$ is bounded. Let $P_1, P_2$ be partitions of $[a, b]$.
+    Then $L(f,P_1) \leq U(f, P_2)$.
+\end{lemma}
+\begin{proof}
+    Let $P^*$ be the common refinement of $P_1$ and $P_2$. Then $L(f,P_1) \leq L(f,P^*) \leq U(f,P^*) \leq U(f, P_2)$.
+\end{proof}
+
+\begin{definition}[Lower and Upper Integral]
+    Suppose $f: [a, b] \to \mathbb{R}$ is bounded. We define the \emph{lower integral}
+    of $f$ on $[a, b]$ to be $L(f) = \sup \{ L(f, P) \mid P\ \mathrm{partitions}\ [a, b]\}$.
+    We define the \emph{upper integral} of $f$ on $[a, b]$ to be $U(f) = \inf \{ U(f, P) \mid P\ \mathrm{partitions}\ [a, b] \}$.
+\end{definition}
+
+\begin{lemma}
+    For a bounded function $f: [a, b] \to \mathbb{R}$, $L(f) \leq U(f)$.
+\end{lemma}
+\begin{proof}
+    Let $f$ be a bounded function on $[a, b]$ and let $P$ be an arbitrary partition of $[a, b]$. We claim that
+    $U(f) \geq L(f, P)$. Recall that $U(f) = \inf \{ U(f, P) \mid P \mathrm{\ partitions\ } [a, b] \}$. Assume for contradiction
+    that $U(f) < L(f, P)$. Then there exists some partition $P_2$ such that $U(f) \leq U(f, P_2) < L(f, P)$ by definition of infimum.
+    But that contradicts the fact that $L(f, P_1) \leq U(f, P_2)$ for any partitions $P_1, P_2$ of $[a, b]$. This proves the claim.
+    To complete the proof, assume for contradiction that $U(f) < L(f)$. Then by definition of supremum, there exists
+    some partition $P_1$ such that $U(f) < L(f, P_1) < L(f)$. But this contradicts our claim. This completes the proof.
+\end{proof}
+
+\begin{definition}[Integral]
+    Suppose $f: [a, b] \to \mathbb{R}$. We say $f$ is \emph{Riemann integrable}
+    if $L(f) = U(f)$. In this case, the \emph{integral} of $f$, denoted $\displaystyle \int_a^b f$, is defined by
+    $$\displaystyle \int_a^b f= U(f) = L(f).$$
+\end{definition}
+
+\begin{theorem}
+    Let $f: [a, b] \to \mathbb{R}$ be bounded. Then $f$ is Riemann interable if and only if $\forall \varepsilon > 0$, there exists
+    $P_\varepsilon$ of $[a, b]$ such that $U(f, P_\varepsilon) - L(f, P_\varepsilon) < \varepsilon$.
+\end{theorem}
+\begin{proof}
+    ($\Leftarrow$) Let $\varepsilon > 0$ and assume $P_\varepsilon$ satisfies the condition. Then $U(f) \leq U(f, P_\varepsilon)$ and
+    $L(f) \geq L(f,P_\varepsilon)$. Then $0 \leq U(f) - L(f) \leq U(f,P_\varepsilon) - L(f, P_\varepsilon) < \varepsilon$. So $\forall \varepsilon > 0 \;\; 0 \leq U(f) - L(f) < \varepsilon$. Then
+    $U(f) = L(f)$, so $f$ is integrable.
+
+    ($\Rightarrow$) Assume $f$ is integrable. Let $\varepsilon > 0$. Let $P_1$ be such that
+    $U(f, P_1) < U(f) + \varepsilon/2$. Let $P_2$ be such that $L(f) - \varepsilon/2 < L(f, P_2)$.
+    Let $P^*$ be the common refinement of $P_1$ and $P_2$. Then $U(f) \leq U(f, P^*) \leq U(f, P_1) < U(f) + \varepsilon/2$, and
+    $L(f) - \varepsilon/2 < L(f, P_2) \leq L(f, P^*) \leq L(f)$. But then $U(f, P^*) - L(f, P^*) < U(f) + \varepsilon/2 - (L(f) - \varepsilon/2) = 
+    U(f) - L(f) + \varepsilon = \varepsilon$. Let $P_\varepsilon = P^*$.
+
+\end{proof}
+
+\begin{proposition}
+    Let $f: [a, b] \to \mathbb{R}$ be bounded. Then $f$ is integrable on $[a, b]$ if and only if there
+    exists a sequence of partitions of $[a, b]$ $(P_n)$ such that $\lim\limits_{n \to \infty} \left( U(f, P_n) - L(f, P_n) \right) = 0$.
+\end{proposition}
+\begin{proof}
+    TODO
+\end{proof}
+
+\begin{example}
+    A monotonically increasing function $f: [a, b] \to \mathbb{R}$ is integrable. For each $n$, let
+    $P_n$ be the partition which breaks $[a, b]$ into subintervals of length $\dfrac{b - a}{n}$. Let 
+    $M_i = \sup \{ f(x) : x \in [x_{i - 1}, x_i] \} = f(x_i)$, and $m_i = \inf \{f(x) : x \in [x_{i - 1}, x_i] \} = f(x_{i - 1})$. 
+    Then $U(f, P_n) - L(f, P_n) = \displaystyle \sum\limits_{ i = 1}^n M_i(x_i - x_{i - 1}) - \displaystyle \sum\limits_{i = 1}^n m_i (x_i - x_{i - 1})
+    = \dfrac{(b - a)}{n} \displaystyle \sum\limits_{i = 1}^n f(x_i) - \dfrac{(b-a)}{n} \displaystyle \sum\limits_{i = 1}^n f(x_{i-1})
+    = \newline \dfrac{b-a}{n} \displaystyle \sum\limits_{i = 1}^n \left(f(x_i) - f(x_{i - 1}) \right) = \dfrac{b-a}{n} \left(f(x_n) - f(x_0) \right) = 
+    \dfrac{b-a}{n} (f(b) - f(a))$. So $\lim\limits_{n \to \infty} \left( U(f, P_n) - L(f, P_n) \right) = 0$
+\end{example}
+
+\begin{theorem}
+    Let $f$ be continuous on $[a, b]$. Then $f$ is integrable on $[a, b]$.
+\end{theorem}
+\begin{proof}
+    Let $\varepsilon > 0$. Since $f$ is continuous on $[a, b]$, it is uniformly continuous on $[a, b]$ since
+    $[a, b]$ is compact. So $\exists \delta > 0 \;\; |x - y| < \delta \implies |f(x) - f(y)| < \dfrac{\varepsilon}{b - a}$.
+    Let $P$ be a partition of $[a, b]$ such that fo reach subinterval $[x_{i - 1}, x_i]$, $|x_i - x_{i - 1}| < \delta$.
+    Since, for each subinterval $[x_{i - 1}, x_i]$ of the partition, $f$ is continuous on $[x_{i - 1}, x_i]$, there exists
+    $z_i \in [x_{i - 1}, x_i]$ such that $f(z_i) = M_i = \sup \{ f(x) : x \in [x_{i - 1}, x_i] \}$. Similarly, there exists
+    $y_i \in [x_{i - 1}, x_i]$ such that $f(y_i) = m_i = \inf \{ f(x) : x \in [x_{i - 1}, x_i] \}$. Then
+    $U(f, P) - L(f, P) = \displaystyle \sum\limits_{i = 1}^n M_i (x_i - x_{i - 1}) - \displaystyle \sum\limits_{i = 1}^n m_i(x_i - x_{i - 1})
+    = \displaystyle \sum\limits_{i = 1}^n (M_i - m_i)(x_i - x_{i - 1}) = \displaystyle \sum\limits_{i = 1}^n (f(x_i) - f(y_i))(x_i - x_{i - 1})
+    < \displaystyle \sum\limits_{i = 1}^n \dfrac{\varepsilon}{b - a}(x_i - x_{i - 1})
+    = \dfrac{\varepsilon}{b-a} \displaystyle \sum\limits_{i = 1}^n x_i - x_{i - 1} = \dfrac{\varepsilon}{b - a} (b - a) = \varepsilon$.
+    So $f$ is integrable.
+\end{proof}
+
+\begin{example}[Dirichlet Function]
+    The Dirichlet function is defined $f: [0, 1] \to \mathbb{R}$ by $f(x) = \begin{cases} 1, & x \in [0, 1] \cap \mathbb{Q} \\ 0, & x \in [0, 1] \cap (\mathbb{R} \setminus \mathbb{Q}) \end{cases}$.
+    Pick $x \in [0, 1]$. If $x \in \mathbb{Q}$, construct $(x_n)$ in $\mathbb{R} \setminus \mathbb{Q}$ with $x_n \to x$. Then
+    $f(x_n) = 0$ for all $n$, and $f(x) = 1$. The same thing can be done if $x \notin \mathbb{Q}$. So $f(x_n) \not\to f(x)$.
+    Let $P$ be a partition of $[0, 1]$. Then $U(f, P) = \displaystyle \sum\limits_{i = 1}^n M_i(x_i - x_{i - 1}) = \displaystyle \sum\limits_{i = 1}^n (x_i - x_{i - 1}) = 1$
+    since the rationals are dense in $\mathbb{R}$, and it can also be shown that $L(f, P) = 0$ since the irrationals are dense in $\mathbb{R}$.
+    Since $P$ was arbitrary, we conclude $U(f) = 1 \neq 0 = L(f)$. So the Dirichlet function is not integrable.
+\end{example}
+
+\begin{theorem}
+    Suppose $f: [a, b] \to \mathbb{R}$ is bounded on $[a, b]$ and continuous on $(a, b)$. Then $f$ is integrable on $[a, b]$, and
+    $\displaystyle \int_a^b f$ does not depend on $f(a)$ or $f(b)$.
+\end{theorem}
+\begin{proof}
+    Since $f$ is bounded on $[a, b]$, there exists $M > 0$ such that $|f(x)| \leq M$ for all $x \in [a, b]$. Equivalently,
+    $-M \leq f(x) \leq M$ for all $x \in (a, b)$. Choose $(a_n)$ such that $a_n \in [a, b]$ for all $n$ and 
+    $(a_n) \to a$. Also assume that $(a_n)$ is decreasing. Construct an increasing sequence $(b_n)$ such that
+    $(b_n) \to b$, $b_n \in (a, b)$, and $a_1 < b_1$. For each $n$, consider $[a_n, b_n] \subseteq (a, b)$. Note for all $n \in \mathbb{N}$, $f$ is continuous on $[a_n, b_n]$.
+    Then $f$ is integrable on $[a_n, b_n]$. Let $\varepsilon = \dfrac{1}{n}$, $P_n^*$ be the partition of 
+    $[a_n, b_n]$ such that $U(f, P_n^*) - L(f, P_n^*) < \dfrac{1}{n}$. For each $n$, let $P_n$ be a partition of $[a, b]$
+    formed by appending the endpoints $a$ and $b$ to the set of points in $P_n^*$. We claim that $\lim\limits_{n \to \infty}[U(f, P_n) - L(f, P_n)] = 0$, which will 
+    complete the proof. Observe that if $P_n^* = \{a_n =  x_0, x_1, \dots, x_m = b_n \}$ is a partition of $[a_n, b_n]$, then
+    $U(f, P_n) = \sup \{ f(x) : x \in [a, a_n] \}(a_n - a) + U(f, P_n^*) + \sup \{ f(x) : x \in [b_n, b] \}(b - b_n)$.
+    Similarly, $L(f, P_n) = \inf \{ f(x) : x \in [a, a_n] \}(a_n - a) + L(f, P_n^*) + \inf \{ f(x) : x \in [b_n, b] \}(b - b_n)$.
+    So $U(f, P_n) - L(f, P_n) = U(f, P_n^*) - L(f, P_n^*) + (a_n - a)\left( \sup \{ f(x) : x \in [a, a_n] \} -  \inf \{ f(x) : x \in [a, a_n] \} \right) +
+    (b - b_n) \left( \sup \{ f(x) : x \in [b_n, b] \} - \inf \{ f(x) : x \in [b_n, b] \} \right)$.
+    Since $\sup \{ f(x) : x \in [a, a_n] \} -  \inf \{ f(x) : x \in [a, a_n] \}, \sup \{ f(x) : x \in [b_n, b] \} - \inf \{ f(x) : x \in [b_n, b] \} < 2M$, $(a_n - a) \to 0$, $(b_n - b) \to 0$, and $U(f, P_n^*) - L(f, P_n^*) < \dfrac{1}{n} \to 0$ as $n \to \infty$, 
+    $(U(f, P_n^*) - L(f, P_n^*)) \to 0$ as $n \to \infty$.
+\end{proof}
+
+\begin{theorem}
+    Let $f: [a, b] \to \mathbb{R}$ be bounded. Let $c \in (a, b)$. Then
+    $f$ is integrable on $[a, b]$ if and only if $f$ is integrable on $[a, c]$ and $[c, b]$. Furthermore,
+    $\displaystyle \int_a^b f = \displaystyle \int_a^c f + \displaystyle \int_c^b f$.
+\end{theorem}
+\begin{proof}
+    ($\Rightarrow$) Assume $f$ is integrable on $[a, b]$. Let $c \in (a, b)$. Let $\varepsilon > 0$.
+    Let $P$ be a partition of $[a, b]$ such that $U(f, P) - L(f, P) < \varepsilon$.
+    Let $P^* = P \cup \{ c \}$. Then $U(f, P^*) - L(f, P^*) < \varepsilon$. Let $P_1 = P^* \cap [a, c]$. Then $P_1$
+    is a partition of $[a, c]$. Moreover, $U(f, P_1) - L(f, P_1) = \displaystyle \sum\limits_{i = 1}^k (M_i - m_i)(x_i - x_{i - 1})$
+    and $U(f, P^*) - L(f, P^*) = \displaystyle \sum\limits_{i = 1}^k (M_i - m_i)(x_i - x_{i - 1}) + \displaystyle \sum\limits_{i = k+1}^n (M_i - m_i)(x_i - x_{i - 1})$.
+    So $U(f, P_1) - L(f, P_1) \leq U(f, P^*) - L(f, P^*) < \varepsilon$. So $f$ is integrable on $[a, c]$.
+    Let $P_2 =P^* \cap [c, b]$. By an identical argument, $U(f, P_2) - L(f, P_2) \leq U(f, P^*) - L(f, P^*) < \varepsilon$. So
+    $f$ is integrable on $[c, b]$.
+
+    ($\Leftarrow$) Assume $f$ is integrable on $[a, c]$ and $[c, b]$. Then there exists a partition $P_1$
+    of $[a, c]$ such that $U(f, P_1) - L(f, P_1) < \varepsilon/2$ and a partition
+    $P_2$ of $[c, b]$ such that $U(f, P_2) - L(f, P_2) < \varepsilon/2$. Let $P = P_1 \cup P_2$. Then
+    $U(f, P) - L(f, P) = [U(f,P_1) + U(f, P_2)] - [L(f, P_1) + L(f, P_2)] < \varepsilon/2 + \varepsilon/2 = \varepsilon$.
+    So $f$ is integrable on $[a, b]$.
+
+    Let $\varepsilon > 0$. Let $P$ be a partition of $[a, b]$ such that $U(f, P) - L(f, P) < \varepsilon$. Then
+    $\displaystyle \int_a^b f \leq U(f, P) < L(f, P) + \varepsilon < L(f, P_1) + L(f, P_2) + \varepsilon$ where
+    $P_1$ is a partition of $[a, c]$ and $P_2$ is a partition of $[c, b]$. So
+    $\displaystyle \int_a^b f \leq L(f, P_1) + L(f, P_2) + \varepsilon \leq \displaystyle \int_a^c f + \displaystyle \int_c^b f + \varepsilon$. Since
+    $\varepsilon$ is arbitrarily small, we simply get that $\displaystyle \int_a^b f \leq \displaystyle \int_a^c f + \displaystyle \int_c^b f$.
+
+    Let $\varepsilon > 0$. Let $P_1, P_2$ be partitions of $[a, c]$, $[c, b]$ respectively such that
+    $U(f, P_1) - L(f, P_1) < \varepsilon/2$ and $U(f, P_2) - L(f, P_2) < \varepsilon/2$. Then
+    $\displaystyle \int_a^c f + \displaystyle \int_c^b f \leq U(f, P_1) + U(f, P_2)
+    < L(f, P_1) + \varepsilon/2 + L(f, P_2) + \varepsilon/2 = L(f, P) + \varepsilon \leq \displaystyle \int_a^b f + \varepsilon$. Since
+    $\varepsilon$ was arbitrarily small, $\displaystyle \int_a^c f + \displaystyle \int_c^b f \leq \displaystyle \int_a^b f + \varepsilon$.
+
+    Thus we conclude $\displaystyle \int_a^b f = \displaystyle \int_a^c f + \displaystyle \int_c^b f$.
+\end{proof} 
+
+\begin{theorem}[Linearity of the Integral]
+    Let $f: [a, b] \to \mathbb{R}$ and $g: [a, b] \to \mathbb{R}$ be integrable on $[a, b]$. Let $\alpha, \beta \in \mathbb{R}$. 
+    Then $\alpha f + \beta g : [a, b] \to \mathbb{R}$ is integrable on $[a, b]$ and
+    $\displaystyle \int_a^b (\alpha f + \beta g) = \alpha \displaystyle \int_a^b  f + \beta \displaystyle \int_a^b g$.
+\end{theorem}
+\begin{proof}
+    Trivial.
+\end{proof}
+
+\begin{theorem}[Monotonicity of the Integral]
+    Suppose $f: [a, b] \to \mathbb{R}$ and $g: [a, b] \to \mathbb{R}$ are integrable on $[a, b]$. Also assume that
+    $f(x) \leq g(x)$ for all $x \in [a, b]$. Then $\displaystyle \int_a^b f \leq \displaystyle \int_a^b g$.
+\end{theorem}
+
+\begin{proof}
+    Define $h = g - f$. Since $H \geq 0$, given $P = \{ a, b \}$, $L(h, P) = 
+    m(b - a) \geq 0$ where $m = \inf \{ h(x) : x \in [a, b] \}$. So $\displaystyle \int_a^b h \geq L(h, P) \geq 0$.
+    So $\displaystyle \int_a^b (g - f) = \displaystyle \int_a^b g - \displaystyle \int_a^b f \geq 0$ by linearity of the integral, so
+    $\displaystyle \int_a^b g \geq \displaystyle \int_a^b f$.
+\end{proof}
+
+\begin{corollary}
+    Suppose $f: [a, b] \to \mathbb{R}$ and $|f| : [a, b] \to \mathbb{R}$ are integrable on $[a, b]$.
+    Then $\left| \displaystyle \int_a^b f \right| \leq \displaystyle \int_a^b |f|$.
+\end{corollary}
+\begin{proof}
+    Observe that for all $x \in [a, b]$, $-|f(x)| \leq f(x) \leq |f(x)|$. Therefore, by monotonicity of 
+    the integral, $-\displaystyle \int_a^b |f| \leq \displaystyle \int_a^b f \leq \displaystyle \int_a^b |f|$.
+    So $\left| \displaystyle \int_a^b \right| \leq \displaystyle \int_a^b |f|$.
+\end{proof}
+
+\begin{definition}
+    Let $a < b$. If $f$ is integrable on $[a, b]$, then we define $\displaystyle \int_b^a f = -\displaystyle \int_a^b f$. Moreover,
+    for any $c \in \mathbb{R}$, $\displaystyle \int_c^c f = 0$.
+\end{definition}
+
+\begin{proposition}
+    For any $a, b, c \in \mathbb{R}$ with $a < c < b$,
+    $\displaystyle \int_a^b f = \displaystyle \int_a^c f + \displaystyle \int_c^b f$.
+\end{proposition}
+
+\begin{theorem}[Algebraic Properties of the Integral]
+    Assume $f$ and $g$ are integrable functions on the interval $[a, b]$. 
+    \begin{enumerate}[label=\upshape(\roman*)]
+        \item The function $f + g$ is integrable on $[a, b]$ with $\displaystyle \int_a^b (f + g) = \displaystyle \int_a^b f + \displaystyle \int_a^b g.$
+        \item For $k \in \mathbb{R}$, the function $kf$ is integrable with $\displaystyle \int_a^b kf = k\displaystyle \int_a^b f.$
+        \item If $m \leq f(x) \leq M$ on $[a, b]$, then $m(b-a) \leq \displaystyle \int_a^b f \leq M(b-a).$
+        \item If $f(x) \leq g(x)$ on $[a, b]$, then $\displaystyle \int_a^b f \leq \displaystyle \int_a^b g.$
+        \item The function $|f|$ is integrable and $\left|\displaystyle \int_a^b f\right| \leq \displaystyle \int_a^b |f|.$
+    \end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+    Suppose $(f_n)$ is a sequence of integrable functions on $[a, b]$. Assume also that $(f_n) \to f$ uniformly on $[a, b]$.
+    Then $f$ is also integrable on $[a, b]$, and $\lim\limits_{n \to \infty} \displaystyle \int_a^b f_n = \displaystyle \int_a^b f$.
+\end{theorem}
+\begin{proof}
+    Assume for each $n$, $f_n$ is integrable on $[a, b]$. Suppose $(f_n) \to f$ uniformly on $[a, b]$.
+    Let $\varepsilon > 0$. Then there exists $N \in \mathbb{N}$ such that for all $n \geq N$ and for all $x \in [a, b]$, $|f_n(x) - f(x)| < \dfrac{\varepsilon}{3(b-a)}$.
+    Since $f_N$ is integrable, there exists a partition $P = \{a = x_0 < x_1 < \cdots < x_m = b \}$ of $[a, b]$ such that $U(f_N, P) - L(f_N, P) < \varepsilon/3$.
+    Let $M_i = \sup \{ f(x) : x \in [x_{i - 1}, x_i] \}$ and $m_i = \inf \{ f(x) : x \in [x_{i - 1}, x_i] \}$ for each $i$.
+    Define $M_i^N$ and $m_i^N$ similarly for $f_N$. Then in each subinterval $[x_{i - 1}, x_i]$, we have $f(x) - f_N(x) < \dfrac{\varepsilon}{3(b-a)}$. 
+    Equivalently, $f(x) < f_N(x) + \dfrac{\varepsilon}{3(b-a)}$. We can pass to the supremum on both sides to get $M_i \leq M_i^N + \dfrac{\varepsilon}{3(b-a)}$, or
+    $M_i - M_i^N \leq \dfrac{\varepsilon}{3(b-a)}$. Similarly, since $f_N(x) - \dfrac{\varepsilon}{3(b-a)} < f(x)$, we have
+    $m_i^N - m_i \leq \dfrac{\varepsilon}{3(b-a)}$. So $M_i - M_i^N + m_i^N - m_i \leq \dfrac{2\varepsilon}{3(b-a)}$ for each $i$.
+    Rearranging, $M_i - m_i \leq M_i^N - m_i^N + \dfrac{2\varepsilon}{3(b-a)}$. So $U(f, P) - L(f, P)
+    = \displaystyle \sum_{i = 1}^m (M_i - m_i)(x_i - x_{i - 1}) \leq \displaystyle \sum_{i = 1}^m (M_i^N - m_i^N + \dfrac{2\varepsilon}{3(b-a)})(x_i - x_{i - 1})
+    = \displaystyle \sum_{i = 1}^m (M_i^N - m_i^N)(x_i - x_{i - 1}) + \dfrac{2\varepsilon}{3(b-a)} \displaystyle \sum_{i = 1}^m (x_i - x_{i - 1})
+    = U(f_N, P) - L(f_N, P) + \dfrac{2\varepsilon}{3(b-a)} \cdot (b-a) = U(f_N, P) - L(f_N, P) + \dfrac{2\varepsilon}{3} < \varepsilon$.
+
+    To prove the second part, let $\varepsilon > 0$. Let $N$ be such that $\forall n \geq N$ and $x \in [a, b]$,
+    $|f_n(x) - f(x)| < \dfrac{\varepsilon}{2(b-a)}$, which exists since $(f_n) \to f$ uniformly on $[a, b]$.
+    Let $n \geq N$. Then $\left| \displaystyle \int_a^b f_n - \displaystyle \int_a^b f \right| = \left| \displaystyle \int_a^b (f_n - f) \right|
+    \leq \displaystyle \int_a^b |f_n - f| < \displaystyle \int_a^b \dfrac{\varepsilon}{2(b-a)} = \dfrac{\varepsilon}{2(b-a)}(b-a) = \dfrac{\varepsilon}{2} < \varepsilon$.
+\end{proof}
+
+\begin{lemma}
+    Suppose $f:[a,b] \to \mathbb{R}$ is integrable and assume $A \in \mathbb{R}$ satisfies for any partition
+    $P$ of $[a, b]$, $L(f,P) \leq A \leq U(f, P)$. Then $A = \displaystyle \int_a^b f$.
+\end{lemma}
+\begin{proof}
+    Since $A$ is an upper bound for $L(f, P)$, $L(f) \leq A$. Similarly, since $A$ is a lower bound for $U(f, P)$, 
+    $A \leq U(f)$. But since $f$ is integrable, $U(f) = L(f) = \displaystyle \int_a^b f$, so $A = \displaystyle \int_a^b f$.
+\end{proof}
+
+\begin{theorem}[First Fundamental Theorem of Calculus]
+    Let $F: [a, b] \to \mathbb{R}$ be differentiable. Moreover, assume $F' : [a, b] \to \mathbb{R}$ is integrable on $[a, b]$.
+    Then
+    $$\displaystyle \int_a^b F' = F(b) - F(a).$$
+\end{theorem}
+\begin{proof}
+    Let $P$ be a partition of $[a, b]$, $P = \{ a = x_0, x_1, x_2, \dots, x_n = b \}$. Consider a fixed subinterval
+    $[x_{i - 1}, x_i]$ of the partition. Note that $F$ is differentiable on the subinterval because it is differentiable on 
+    $[a, b]$. Differentiability implies continuity, so $F$ is also continuous on the subinterval. By the Mean Value Theorem, for each $i$, there exists
+    $c_i \in (x_{i - 1}, x_i)$ such that $F'(c_i) = \dfrac{F(x_i) - F(x_{i - 1})}{x_i - x_{i - 1}}$. Since $c_i \in [x_{i - 1}, x_i]$, 
+    $m_i = \inf \{ F'(x) : x \in [x_{i - 1}, x_i] \} \leq F'(c_i) \leq \sup \{ F'(x) : x \in [x_{i - 1}, x_i] \} = M_i$.
+    Then $m_i(x_i - x_{i - 1}) \leq F(x_i) - F(x_{i - 1}) \leq M_i(x_i - x_{i - 1})$. Summing over $i$, we get
+    $L(F', P) \leq F(b) - F(a) \leq U(F', P)$. Since $P$ was arbitrary, we conclude that $\displaystyle \int_a^b F' = F(b) - F(a)$.
+\end{proof}
+
+\begin{theorem}[Second Fundamental Theorem of Calculus]
+    Suppose $g: [a, b] \to \mathbb{R}$ is integrable. For all $x \in [a, b]$,
+    let $G(x) = \displaystyle \int_a^x g$. Then $G$ is continuous on the closed interval
+    $[a, b]$. If $g$ is continuous at $c \in [a, b]$, then $G'(c)$ exists and
+    $G'(c) = g(c)$.
+\end{theorem}
+\begin{proof}
+    Take $x,y \in [a, b]$ with $x < y$. $|G(x) - G(y)| = \left| \displaystyle \int_a^x g - \displaystyle \int_a^y g \right|
+    = \left| -\displaystyle \int_x^a g - \displaystyle \int_a^y g\right| = \left| \displaystyle \int_x^a g - \displaystyle \int_a^y g \right| 
+    = \left| \displaystyle \int_x^y g \right| \leq \displaystyle \int_x^y |g|$. Since
+    $g$ is integrable, it is bounded. Let $M > 0$ be such that $|g(x)| \leq M \;\; \forall x \in [a, b]$.
+    Then $|G(x) - G(y)| \leq \displaystyle \int_x^y |g| \leq \displaystyle \int_x^y M = M(y-x) = M|x - y|$. So
+    $G$ is Lipschitz continuous, and is thus continuous.
+
+    Assume $g$ is continuous at $c \in [a, b]$. Note that
+    $\dfrac{G(x) - G(c)}{x - c} = \dfrac{\displaystyle \int_a^x g - \displaystyle \int_a^c g}{x - c} = 
+    \dfrac{1}{x - c}\left( -\displaystyle \int_x^a g - \displaystyle \int_a^c g \right) = 
+    \dfrac{1}{x - c}\left(-\displaystyle \int_x^c g \right)$.
+    So $\lim\limits_{x \to c} \dfrac{G(x) - G(c)}{x - c} = \lim\limits_{x \to c} \dfrac{1}{x - c}\displaystyle \int_c^x g$.
+    Let $\varepsilon > 0$. Since $g$ is continuous at $c$, there exists $\delta > 0$ such that
+    $0 < |x - c| < \delta \implies |g(x) - g(c) | < \varepsilon/2$. 
+    Note that for all $t \in [c, x]$ or $[x, c]$, $|t - c| \leq |x - c| < \delta$. So
+    $|g(t) - g(c)| < \varepsilon/2$ for all $t \in [c, x]$ or $[x, c]$.
+    Suppose $0 < |x - c| < \delta$.
+    Then $\left| \dfrac{1}{x - c} \displaystyle \int_c^x g(t)dt - g(c) \right| = 
+    \left| \dfrac{1}{x - c} \displaystyle \int_c^x g(t)dt - \dfrac{1}{x-c} \displaystyle \int_c^x g(c)dt \right|
+    = \left| \dfrac{1}{x - c} \displaystyle \int_c^x (g(t) - g(c)) dt \right| 
+    \leq \dfrac{1}{x - c}\displaystyle \int_c^x |g(t) - g(c)| dt
+    \leq \dfrac{1}{x - c}\displaystyle \int_c^x \varepsilon/2 = \varepsilon/2 < \varepsilon$.
+\end{proof}
+
+\begin{corollary}
+    Let $f: [a, b] \to \mathbb{R}$ be continuous. Let $x_0 \in [a, b]$. Set $F(x) = \displaystyle \int_{x_0}^x f \;\; \forall x \in [a, b]$.
+    Then $F'(x) = f(x) \;\; \forall x \in [a, b]$.
+\end{corollary}
+\begin{proof}
+    Write $F(x) = \displaystyle \int_{x_0}^x f = \displaystyle \int_{x_0}^a f + \displaystyle \int_a^ x f$.
+\end{proof}
+
+\begin{remark}[Thomae's Function]
+    Consider the function $t: \mathbb{R} \to \mathbb{R}$, defined by 
+    $t(x) = \begin{cases} 1 & x = 0 \\ \dfrac{1}{n} & x = \dfrac{m}{n} \in \mathbb{Q} \setminus \{ 0 \}, n \geq 0, \dfrac{m}{n} \text{\ is\ in\ lowest terms} \\
+    0 & x \in \mathbb{R} \setminus \mathbb{Q} \end{cases}$. We claim that
+    $t$ is continuous on $\mathbb{R} \setminus \mathbb{Q}$ and $t$ is not continuous at each $x \in \mathbb{Q}$.
+    
+    To show that $t$ is not continuous at any $x \in \mathbb{Q}$, let $x \in \mathbb{Q}$. 
+    Then $t(x) = \dfrac{1}{n}$ for some $n \in \mathbb{N}$. Let $(x_n)$ be a sequence of irrational numbers
+    in $\mathbb{R} \setminus \mathbb{Q}$ converging to $x$, which exists because $\mathbb{R} \setminus \mathbb{Q}$ is dense in $\mathbb{R}$.
+    But $t(x_n) = 0$ for all $n$ and $t(x) \neq 0$. So $(t(x_n))$ does not converge to $t(x)$, so
+    $t$ is not continuous at $x$. 
+    
+    To show that $t$ is continuous at every $a \in \mathbb{R} \setminus \mathbb{Q}$,
+    let $a \in \mathbb{R} \setminus \mathbb{Q}$. Let $\varepsilon > 0$. Consider 
+    $B = \{ x \in (a - 1, a + 1) : t(x) \geq \varepsilon \}$. We claim that $B$ contains finitely
+    many numbers. Note that $t(x) \geq \varepsilon$ if and only if $x = 0$ or $x = \dfrac{m}{n}$ where
+    $\dfrac{1}{n} \geq \varepsilon$. The latter occurs if and only if $n \leq \dfrac{1}{\varepsilon}$, but there
+    are finitely many $n$ satisfying this property. For each of these $n$, there are only finitely many $m$ such that
+    $\dfrac{m}{n}$ is in the interval $(a - 1, a + 1)$, proving the claim. So if $|x - a| < 1$, then
+    $t(x) < \varepsilon$ unless $x \in B$. So let $\delta = \min\limits_{1 \leq i \leq M} \{|x_i - a|, 1 \}$
+    where $x_1, \dots, x_M$ are the finitely many elements of $B$. Then for $|x - a| < \delta$, $t(x)
+    = |t(a) - 0| < \varepsilon$. So $t(x)$ is continuous at all $a \in \mathbb{R} \setminus \mathbb{Q}$.
+
+    We claim that $t$ is integrable on $[0, 1]$, and $\displaystyle \int_0^1 t = 0$. To show this, we will show that
+    $U(t) = L(t)$. Let $P= \{0 = x_0, x_1, \dots, x_n = 1 \}$ be a partition of $[0, 1]$. Then 
+    $L(t, P) = \displaystyle \sum\limits_{i = 1}^n m_i(x_i - x_{i - 1}) = 0$ since $m_i = 0$ for any subinterval
+    because $\mathbb{R} \setminus \mathbb{Q}$ is dense in $\mathbb{R}$. Hence $L(t) = 0$.
+    Let $2 > \varepsilon > 0$. Note that there exist finitely many $x \in [0, 1]$ such that $t(x) > \varepsilon/2$ since for each
+    $t(x) > \varepsilon/2$, we need $x = m/n$ where $t(x) = 1/n > \varepsilon/2$ if and only if $n < 2/\varepsilon$. Say $t(x) > \varepsilon/2$
+    if and only if $\{ x_1, x_2, \dots, x_R \}$. Let $P_\varepsilon = \left\{ 0, \dfrac{\varepsilon}{4R}, x_2 - \dfrac{\varepsilon}{4R}, x_2, x_2 + \dfrac{\varepsilon}{4R}, x_3 - \dfrac{\varepsilon}{4R}, x_3, \dots, x_R - \dfrac{\varepsilon}{4R}, x_R, x_R + \dfrac{\varepsilon}{4R}, 1 \right\}$.
+    Then $U(t, P_\varepsilon) = \displaystyle \sum\limits_{i = 1}^k M_i(x_i - x_{i - 1}) \leq
+    \displaystyle \varepsilon/2 + 1 \cdot \displaystyle \sum\limits_{j = 1}^R \dfrac{\varepsilon}{2R} = \varepsilon$.
+    So gven $\varepsilon > 0$, there exists $P_\varepsilon$ such that $U(t, P_\varepsilon) < \varepsilon$. Therefore
+    $U(t) = 0$.
+\end{remark}
+
+\begin{definition}[Measure Zero]
+    A set $A \subseteq \mathbb{R}$ has \emph{measure zero} if for all $\varepsilon > 0$, there exists
+    a finite or countable collection of open intervals $O_n \subseteq \mathbb{R}$ such that
+    $A \subseteq \displaystyle \bigcup\limits_{n = 1}^\infty O_n$ and $\displaystyle \sum\limits_{n = 1}^\infty |O_n| < \varepsilon$,
+    where $|O_n|$ denotes the length of $O_n$.
+\end{definition}
+
+\begin{proposition}
+    Any countable set $A$ has measure $O$.
+\end{proposition}
+\begin{proof}
+    Write $A = \{ a_1, a_2, a_3, \dots \}$. Let $\varepsilon > 0$. For each $i \in \mathbb{N}$, let
+    $O_i = \left( a_i - \dfrac{\varepsilon}{2^{i + 1}}, a_i + \dfrac{\varepsilon}{2^{i+1}} \right)$.
+    Then $A \subseteq \displaystyle \bigcup\limits_{i = 1}^\infty O_n$, and
+    $\displaystyle \sum\limits_{i = 1}^\infty |O_i| = \sum\limits_{i = 1}^\infty \dfrac{\varepsilon}{2^i} = \varepsilon$.
+\end{proof}
+
+\begin{theorem}[Lebesgue's Criterion for Riemann Integrability]
+    Let $f$ be bounded on $[a, b]$. Then $f$ is Riemann integrable if and only if the set of points
+    at which $f$ is discontinuous has measure zero.
+\end{theorem}

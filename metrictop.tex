@@ -1,0 +1,1199 @@
+\chapter{Metric Spaces and Topology}
+\section{Metric Spaces}
+\begin{definition}[Metric Space]
+    A metric space is a pair $(X, d_X)$ where $X$ is a set equipped with a metric
+    $d_X: X \times X \to [0, \infty)$ satisfying
+    \begin{enumerate}
+    \item $d_X(p, q) = 0$ if and only if $p = q$ for all $p, q \in X$
+    \item $d_X(p, q) = d_X(q, p)$ for all $p, q \in X$
+    \item $d_X(p, q) \leq d_X(p, r) + d_X(r, q)$ for all $p, q, r \in X$
+    \end{enumerate}
+\end{definition}
+
+\begin{definition}[Subspace]
+    If $(X, d_X)$ is a metric space, let $Y \subseteq X$. We then define
+    $d_Y = d_X\big|_{Y \times Y}$. Then $(Y, d_Y)$ is a metric space, and we call it 
+    a \emph{subspace} of $(X, d_X)$.
+\end{definition}
+
+\begin{definition}[Convex]
+    A subspace $Y$ of $\mathbb{R}^n$ is \emph{convex} if for any $p, q \in Y$, the straight line segment
+    $tp + (1 - t)q$ for $t \in [0, 1]$ is contained in $Y$.
+\end{definition}
+
+\begin{definition}[Convex Hull]
+    Given a collection of points $P = \{ p_0, \dots, p_k \} \subseteq \mathbb{R}^n$, the \emph{convex hull}
+    of $P$ is the subspace $$\mathrm{conv}(P) = \left\{ \displaystyle \sum\limits_{i = 0}^k c_i p_i \Bigg| \displaystyle \sum\limits_{i = 0}^k c_i = 1, c_i \geq 0 \;\; \forall i \right\}.$$
+\end{definition}
+
+\begin{proposition}
+    Let $P \subseteq \mathbb{R}^n$. Then $\mathrm{conv}(P)$ is convex.
+\end{proposition}
+\begin{proof}
+    Let $P = \{ p_0, \dots, p_k \} \subseteq \mathbb{R}^n$. If $q, r \in \mathrm{conv}(P)$, then $q = \displaystyle \sum\limits_{i = 0}^k c_ip_i$ for
+    some $c_i$ and $r = \displaystyle \sum\limits_{j = 0}^k d_i p_i$ for some $d_i$. Then
+    $tq + (1 - t)r = t\displaystyle \sum\limits_{i = 0}^k c_ip_i + (1-t)\displaystyle \sum\limits_{i = 0}^k d_ip_i = \displaystyle \sum\limits_{i = 0}^k \left( tc_i + (1-t)d_i \right) p_i$.
+    Then examining the coefficients, $\displaystyle \sum\limits_{i = 0}^k tc_i + (1 - t)d_i = t \displaystyle \sum\limits_{i = 0}^k c_i + (1 - t) \displaystyle \sum\limits_{i = 0}^k d_i
+    = t + (1 - t) = 1$, and $t \geq 0$ and $1 - t \geq 0$ for $t \in [0, 1]$, so the straight line segment between $q$ and $r$ is contained
+    in $\mathrm{conv}(P)$. Thus $\mathrm{conv}(P)$ is convex.
+\end{proof}
+
+\begin{definition}[General Position]
+    Let $0 \leq k \leq n$. A collection of points $P = \{ p_0, \dots, p_k \} \subseteq \mathbb{R}^n$ is in 
+    \emph{general position} if for each $\ell \in \{0, \dots, k \}$, $\mathrm{conv}\left( \{ p_0, \dots, \hat{p_\ell}, \dots, p_k \} \right) \neq \mathrm{conv}(P)$.
+\end{definition}
+\begin{proposition}
+Let $0 \leq k \leq n$. A collection of points $P = \{ p_0, \dots, p_k \} \subseteq \mathbb{R}^n$ is in 
+general position if and only if for all $\ell \in \{ 0, \dots, k \}$, $\newline p_\ell \notin \mathrm{conv}\left( \{ p_0, \dots, \hat{p_\ell}, \dots, p_k \} \right)$.
+\end{proposition}
+
+\begin{definition}[Affine Independence]
+    Points $p_0, p_1, \ldots, p_k \in \mathbb{R}^n$ are \emph{affinely independent} if the vectors $\{p_1 - p_0, \ldots, p_k - p_0\}$ are linearly independent.
+\end{definition}
+
+\begin{definition}[Geometric $k$-simplex]
+    A \emph{geometric $k$-simplex} is the convex hull $\sigma = \mathrm{conv}(\{p_0, p_1, \dots, p_k \})$
+    of $k+1$ affinely independent points in $\mathbb{R}^n$, called the \emph{vertices} of $\sigma$. A \emph{face} of $\sigma$
+    is the convex hull of any nonempty subset of its vertices.
+    The face is \emph{proper} if it is not empty and it is not $\sigma$.
+\end{definition}
+
+\begin{definition}[Geometric Simplicial Complex]
+    A \emph{geometric simplicial complex} in $\mathbb{R}^n$ is a collection $\Sigma = \{ \sigma_a \}_{a \in A}$
+    such that
+    \begin{enumerate}
+        \item For all $a \in A$, $\sigma_a$ is a geometric $k_a$-simplex in $\mathbb{R}^n$.
+        \item For all $a \in A$, $\tau$ is a face of $\sigma_a$ implies $\tau \in \Sigma$. This is known as \emph{downward closure}.
+        \item For all $a, a' \in A$, $\sigma_a \cap \sigma_{a'}$ is a face of $\sigma_a$ and $\sigma_{a'}$.
+    \end{enumerate}
+\end{definition}
+
+\begin{definition}[Convex Polygon]
+    A \emph{convex polygon} in $\mathbb{R}^2$ is $\mathrm{conv}(\{ p_1, \dots, p_n \})$ for any
+    $p_1, \dots, p_n \in \mathbb{R}^2$. The \emph{vertices} are the $p_i$ such that
+    $\mathrm{conv}(\{ p_1, \dots, \hat{p_i}, \dots, p_n \}) \neq \mathrm{conv}(\{ p_1, \dots, p_n \}).$
+\end{definition}
+
+\begin{definition}[Triangulation]
+    If $Y \subseteq \mathbb{R}^n$, a \emph{triangulation} of $Y$ is a simplicial complex
+    $\{ \sigma_a \}_{a \in A}$ such that $\displaystyle \bigcup\limits_{a \in A} \sigma_a = Y$.
+\end{definition}
+
+\begin{definition}[Open Ball]
+    Let $(X, d_X)$ be a metric space and $\varepsilon > 0$. Then the \emph{open ball}
+    of radius $\varepsilon$ around $x \in X$ is
+    $$B_\varepsilon(x) = \{ y \in X \mid d_X(x, y) < \varepsilon \}.$$ The \emph{closed disk}
+    of radius $\varepsilon$ around $x$ is
+    $$D_\varepsilon(x) = \{ y \in X \mid d_X(x, y) \leq \varepsilon \}.$$
+\end{definition}
+
+\begin{definition}[Bounded]
+    A subspace $Y$ of metric space $X$ is \emph{bounded} if there exists $x \in X$ and $\varepsilon > 0$ such that
+    $Y \subseteq B_\varepsilon (x)$.
+\end{definition}
+
+\begin{definition}[Accumulation Point]
+    Let $U \subseteq X$ be a subspace. A point $x \in X$ is an \emph{accumulation point} or a 
+    \emph{limit point} of $U$ if $\forall \varepsilon > 0 \;\; B_\varepsilon(x) \cap U \setminus \{ x \} \neq \varnothing.$ The set of accumulation points
+    of $U$ is denoted $U'$.
+\end{definition}
+
+\begin{definition}[Isolated Point]
+    A point $x \in X$ is \emph{isolated} if $\exists \varepsilon > 0 \;\; B_\varepsilon(x) \cap U = \{ x \}$.
+\end{definition}
+
+\begin{definition}
+    Let $U \subseteq X$ be a subspace. A point $x \in X$ is \emph{interior} to $U$ if 
+    $\exists \varepsilon > 0 \;\; B_\varepsilon(x) \subseteq U.$
+\end{definition}
+
+\begin{proposition}
+    Let $U \subseteq X$ be a subspace. If $x \in X$ is interior to $U$, then $x$ is an accumulation point of $U$.
+\end{proposition}
+\begin{proof}
+    Let $X$ be a metric space and $U$ be a subspace of $X$. Suppose $x \in X$ is interior to $U$. Then
+    there exists $\varepsilon_0 > 0$ such that $B_{\varepsilon_0}(x) \subseteq U.$ If $\varepsilon \geq \varepsilon_0$, then
+    $B_{\varepsilon_0}(x) \subseteq B_\varepsilon(x)$ so it must be the case that $B_\varepsilon(x) \cap U \neq \varnothing$
+    as both regions include $B_{\varepsilon_0}(x)$. If $\varepsilon < \varepsilon_0$, then it must be that $B_\varepsilon(x) \subseteq U$, so
+    $B_\varepsilon(x) \cap U \neq \varnothing.$ So in both cases, $B_\varepsilon(x) \cap U \neq \varnothing$, so $x$ is an accumulation point of 
+    $U$.
+\end{proof}
+
+\begin{definition}[Open]
+    A subspace $U \subseteq X$ is \emph{open} if for all $x \in U$, $x$ is not an accumulation point of $U^c$. Equivalently, 
+    $\exists \varepsilon > 0 \;\; B_\varepsilon(x) \cap U^c = \varnothing \iff \exists \varepsilon > 0 \;\; B_\varepsilon(x) \subseteq U$.
+\end{definition}
+
+\begin{proposition}
+    Let $U \subseteq X$ be a subspace. Then $x$ is not an accumulation point of $U^c$ if and only if
+    $x$ is interior to $U$.
+\end{proposition}
+
+\begin{proof}
+    Let $X$ be a metric space and $U$ be a subspace of $X$. Note that $x$ is not an accumulation point of $U^c$ is 
+    equivalent to saying there exists $\varepsilon > 0$ such that $B_\varepsilon(x) \cap U^c = \varnothing$. Equivalently, $B_\varepsilon(x) \subseteq U$.
+    That is, $x$ is interior to $U$.
+\end{proof}
+
+\begin{definition}[Neighborhood]
+    Let $X$ be a metric space. A \emph{neighborhood} of $x \in X$ is any open set $U$ containing $x$.
+\end{definition}
+
+\begin{definition}[Closed]
+    A subspace $U \subseteq X$ is \emph{closed} if it contains all of its accumulation points. Equivalently, $U$ is closed
+    if $U' \subseteq U$.
+\end{definition}
+
+\begin{definition}[Closure]
+    Let $A \subseteq X$ be a subspace. The \emph{closure} of $A \subseteq X$ is $\overline{A} = A \cup A'$. Equivalently, 
+    $\overline{A}$ is the smallest closed set containing $A$.
+\end{definition}
+
+\begin{remark}
+Arbitrary unions and finite intersections of open sets are open, and arbitrary intersections and finite unions of closed sets are closed.
+\end{remark}
+
+\begin{proposition}
+    Let $U \subseteq X$ be a subspace. Then $U$ is open if and only if $U^c$ is closed.
+\end{proposition}
+\begin{proof}
+    Let $X$ be a metric space and $U$ be a subspace of $X$. First suppose $U$ is open. Let $x$ be an accumulation point of $U^c$.
+    Since $U$ is open, this means $x \notin U$. But this means that $x \in U^c$, so $U^c$ is closed. The converse direction can be proven easily by using
+    the forward direction to show that if $U^c$ is open then $(U^c)^c = U$ is closed.
+\end{proof}
+
+\begin{definition}[Clopen]
+    If a subspace is both open and closed, it is \emph{clopen}
+\end{definition}
+
+\begin{definition}[Metric Continuity]
+    Let $f: (X, d_X) \to (Y, d_Y)$. Then $f$ is \emph{metrically continuous} at $x$ if
+    $$\forall \varepsilon > 0 \; \exists \delta > 0 \;\; f(B_\delta(x)) \subseteq B_\varepsilon(f(x)).$$
+\end{definition}
+
+\begin{definition}[Continuity]
+    Let $f: (X, d_X) \to (Y, d_Y)$. Then $f$ is \emph{continuous} at $x \in X$ if for every $A \subseteq X$, $x \in \overline{A}$
+    implies $f(x) \in \overline{f(A)}$. Equivalently, $x \in A'$ implies $f(x) \in \overline{f(A)}$. $f$ is \emph{continuous} if it is continuous
+    at every $x \in X$.
+\end{definition}
+
+\begin{proposition}[Equivalence of Continuity Definitions]
+    $f: (X, d_X) \to (Y, d_Y)$ is continuous if and only if $f^{-1}(U)$ is open in $X$ for every open $U \subseteq Y$.
+\end{proposition}
+\begin{proof}
+    Let $(X, d_X)$ and $(Y, d_Y)$ be metric spaces.
+
+    ($\Rightarrow$) Suppose $f$ is continuous. Let $U \subseteq Y$ be open and let
+    $x \in f^{-1}(U)$, so $f(x) \in U$. Set $A = X \setminus f^{-1}(U)$. Suppose for contradiction that $x \in A'$.
+    Then $f(x) \in \overline{f(A)}$ by continuity. Note that we have $f(A) \subseteq Y \setminus U$, so
+    $\overline{f(A)} \subseteq \overline{Y \setminus U}$. Because $U$ is open, $Y \setminus U$ must be closed, and so we have
+    $f(x) \in Y \setminus U$, contradicting that $f(x) \in U$. So $x \notin A'$. That is, $x$ is not an accumulation point of
+    the complement of $f^{-1}(U)$. Hence $f^{-1}(U)$ is open.
+
+    ($\Leftarrow$) Suppose $f^{-1}(U)$ is open for every open $U \subseteq Y$. Let $A \subseteq X$ and $x \in A'$.
+    Suppose for contradiction that $f(x) \notin \overline{f(A)}$. Let $\varepsilon > 0$ and consider $B_\varepsilon(f(x))$, which is open. Then
+    $f^{-1}(B_\varepsilon(f(x)))$ is open and contains $x$. Since $x \in A'$, $f^{-1}(B_\varepsilon(f(x))) \cap (A \setminus \{ x \}) \neq \varnothing$.
+    Thus there exists $a \in A$, $a \neq x$ such that $f(a) \in B_\varepsilon(f(x))$. Hence $B_\varepsilon(f(x)) \cap (f(A) \setminus \{ f(x) \}) \neq \varnothing$, so
+    $f(x) \in \overline{f(A)}$. So $f$ is continuous.
+\end{proof}
+
+\begin{definition}[Identity Function]
+    The \emph{identity function} $\mathrm{Id}_U: U \to U$ is the function defined by
+    $\mathrm{id}_U(x) = x$.
+\end{definition}
+
+\begin{definition}[Invertible]
+    A function $f : U \to U$ is \emph{invertible} if there exists a function $g : V \to U$ such that
+    $f \circ g = \mathrm{id}_V$ and $g \circ f = \mathrm{id}_U$.
+\end{definition}
+
+\begin{definition}[Homeomorphic]
+    A \emph{homeomorphism} is a continuous function with a continuous inverse. Two metric spaces
+    are \emph{homeomorphic} if there exists a homeomorphism between them.
+\end{definition}
+
+\begin{definition}[Connected and Separated]
+    A subspace $Z \subseteq X$ is \emph{separated} if there exist nonempty open subsets $U, V \subseteq X$ such that
+    $U \cap V = \varnothing$ and $U \cup V = Z$. If a subspace is not separated, it is \emph{connected}
+\end{definition}
+
+\begin{lemma}
+    Any interval $I \subseteq \mathbb{R}$ is connected.
+\end{lemma}
+\begin{proof}
+    Suppose $I \subseteq \mathbb{R}$ is an interval and that $I = A \cup B$ with $A, B$ nonempty and disjoint.
+    Choose $a \in A$, $b \in B$ with $a < b$. Let $s = \sup \{ A \cap [a, b] \}$. Since $s \in \overline{A}$ and
+    $A' \cap B = \varnothing$, we have $s \notin B$, so $s \in A$. But then every $B_\varepsilon(s) = (s - \varepsilon, s + \varepsilon)$ meets
+    $B$ as otherwise $s$ is not the supremum, so $s \in B'$, contradicting that $A' \cap B = \varnothing$.
+\end{proof}
+
+\begin{theorem}[Connectedness is a Topological Invariant]
+Let $f: X \to Y$ be a continuous function. If $S \subseteq X$ is connected, then $f(S)$ is connected.
+\end{theorem}
+\begin{proof}
+    We proceed by contrapositive. Suppose $f(S) = A \cup B$ with $A, B$ nonempty and disjoint. Set $U = f^{-1}(A) \cap S$ and
+    $V = f^{-1}(B) \cap S$. These are nonempty and partition $S$. Since $f$ is continuous and $A$ is closed in $A \cup B$,
+    $f^{-1}(\overline{A})$ is closed in $X$, so $U' \cap V \subseteq f^{-1}(A') \cap f^{-1}(B) \subseteq f^{-1}(\overline{A} \cap B) = \varnothing$.
+    Similarly $U \cap V' = \varnothing$, so $U$ and $V$ are disjoint.
+\end{proof}
+
+\begin{proposition}[Clopen Characterization]
+    A metric space $X$ is connected if and only if its only clopen subsets are $\varnothing$ and $X$.
+\end{proposition}
+\begin{proof}
+    If $U$ is nonempty, proper, and clopen, then $X = U \cup (X \setminus U)$ is a separation. Conversely, if $X = A \cup B$ is a separation,
+    then $A$ is clopen: $A$ is open by hypothesis, and $A = X \setminus B$ is closed since $B$ is open.
+\end{proof}
+
+\begin{definition}[Path]
+    A \emph{path} in a metric space $X$ from $x$ to $y$ is a continuous map $\gamma: [0, 1] \to X$ with
+    $\gamma(0) = x$ and $\gamma(1) = y$.
+\end{definition}
+
+\begin{definition}[Cell]
+    An $n$-cell is a subspace of $\mathbb{R}^n$ homeomorphic to the closed disk $\{ x \in \mathbb{R}^n : d(x, 0) \leq 1 \}$.
+\end{definition}
+
+\begin{definition}[Path-Connected]
+    A metric space $X$ is \emph{path-connected} if for every $x, y \in X$, there exists a path from $x$ to $y$.
+\end{definition}
+
+\begin{proposition}
+    If a metric space $X$ is path-connected, then $X$ is connected.
+\end{proposition}
+\begin{proof}
+    Suppose $X = A \cup B$ is a separation ($A$, $B$ open, nonempty, disjoint). Fix $a \in A$, $b \in B$, and let
+    $\gamma: [0, 1] \to X$ be a path from $a$ to $b$. Then $[0, 1] = \gamma^{-1}(A) \cup \gamma^{-1}(B)$. Since $\gamma$ is
+    continuous and $A, B$ are open, $\gamma^{-1}(A)$ and $\gamma^{-1}(B)$ are open, nonempty, and disjoint. This contradicts the connectedness
+    of $[0, 1]$.
+\end{proof}
+
+\begin{remark}
+    The converse fails. See the topologist's sine curve: $S = \{ (x, sin(1/x)) \mid x > 0 \} \cup (\{ 0 \} \times [-1, 1]) \subseteq \mathbb{R}^2$ is connected but not path-connected.
+\end{remark}
+
+\begin{definition}[Path-Connected Subspace]
+    A subspace $U \subseteq X$ is \emph{path-connected} if for all $x, y \in U$, there exists a path from $x$ to $y$ in 
+    $U$.
+\end{definition}
+
+\begin{proposition}
+    The relation defined by $x \sim y$ if and only if there is a path from $x$ to $y$ in $X$ for all $x, y \in X$ is an equivalence relation.
+\end{proposition}
+
+\begin{definition}[Path-Component]
+    A \emph{path-component} of a metric space $X$ is an equivalence class under the relation defined above. The set of all path components of
+    $X$ is denoted $\pi_0(X)$. $X$ is path-connected if and only if $|\pi_0(X)| = 1$.
+\end{definition}
+
+\begin{proposition}
+    A continuous map between metric spaces $f: X \to Y$ induces a well-defined map
+    $f_* : \pi_0(X) \to \pi_0(Y)$ sending $[x]$ to $[f(x)]$. Moreover, if $g: Y \to Z$ is a continuous map, $(g \circ f)_* = g_* \circ f_*$ and
+    $(\mathrm{id}_X)_* = \mathrm{id}_{\pi_0(X)}$.
+\end{proposition}
+\begin{proof}
+    Let $f: X \to Y$ be a continuous map between metric spaces. Attempt to define the map $f_* : \pi_0(X) \to \pi_0(Y)$ sending $[x]$ to $[f(x)]$.
+    Suppose $[x] = [x']$. Then there exists a path $\gamma: [0, 1] \to X$ with $\gamma(0) = x$, $\gamma(1) = x'$. Since
+    $f$ is continuous, $f \circ \gamma: [0, 1] \to Y$ is continuous, and $(f \circ \gamma)(0) = f(x)$, $(f \circ \gamma)(1) = f(x')$.
+    So $f(x)$ and $f(x')$ are connected by a path in $Y$, and hence $[f(x)] = [f(x')]$. Therefore $f_*$ is well-defined. Now let
+    $g : Y \to Z$ be continuous. For any $[x] \in \pi_0(X)$, $(g \circ f)_*([x]) = [(g \circ f)(x)] = [g(f(x))]$. On the other hand,
+    $(g_* \circ f_*)([x]) = g_*([f(x)]) = [g(f(x))]$. Thus $(g \circ f)_* = g_* \circ f_*$. Finally, note that
+    $(\mathrm{id}_X)_*([x]) = [\mathrm{id}_X(x)] = [x]$, so $(\mathrm{id}_X)_* = \mathrm{id}_{\pi_0(X)}$.
+\end{proof}
+
+\begin{corollary}
+    If $f: X \to Y$ is a homeomorphism with inverse $g$, then there is a bijection between $\pi_0(X)$ and $\pi_0(Y)$.
+\end{corollary}
+\begin{proof}
+    Let $f: X \to Y$ be a homeomorphism with inverse $g : Y \to X$. From the previous results, $f$ and $g$ induce maps
+    $f_*: \pi_0(X) \to \pi_0(Y)$ and $g_*: \pi_0(Y) \to \pi_0(X)$. Then $g_* \circ f_* = (g \circ f)_* = (\mathrm{id}_X)_* = \mathrm{id}_{\pi_0(X)}$,
+    and $f_* \circ g_* = (\mathrm{id}_Y)_* = \mathrm{id}_{\pi_0(Y)}$. Thus $f_*$ is a bijection.
+\end{proof}
+
+\begin{remark}
+    $\pi_0$ is a functor from teh category
+\end{remark}
+
+\section{Topological Spaces}
+\begin{definition}
+    A \emph{topological space} is a pair $(X, \tau)$ where $X$ is a set and $\tau \subseteq \mathcal{P}(X)$, called the 
+    \emph{topology} on $X$, satisfies
+    \begin{enumerate}
+        \item $\varnothing, X \in \tau$
+        \item $\tau$ is closed under arbitrary unions
+        \item $\tau$ is closed under finite intersections.
+    \end{enumerate}
+    Elements of $\tau$ are called \emph{open sets} and complements of open sets are called \emph{closed sets}.
+\end{definition}
+
+\begin{remark}
+    Every metric space $(X, d_X)$ is a topological space: declare $U$ open if and only if for every $x \in U$
+    there exists $\varepsilon > 0$ with $B_\varepsilon(x) \subseteq U$. Not every topological space arises from a metric (such spaces
+    are called non-metrizable).
+\end{remark}
+
+\begin{example}[Sierpi\'nski Space]
+    Let $X = \{ 0, 1\}$ with topology $\tau = \{ \varnothing, \{ 1 \}, \{ 0, 1 \}\}$. Then $\{1 \}$ is open but $\{ 0 \}$ is not.
+    The closed sets are $\{ \varnothing, \{ 0 \}, \{ 0, 1 \} \}$. Note that $X$ is connected because its only clopen setse are
+    $\varnothing$ and $X$.
+\end{example}
+
+\begin{example}[Sorgenfrey Line]
+    On $\mathbb{R}$, take a basis as the half-open intervals $[a, b)$ for $a < b$. The resulting topology $\tau_\ell$ is strictly finer
+    than the standard topology on $\mathbb{R}$ (every standard open set is open in $\tau_\ell$ but $[0, 1)$ is open in $\tau_\ell$ and not in 
+    $\tau_{\mathrm{std}}$). In $(\mathbb{R}, \tau_\ell)$, each $[a, b)$ is clopen: open by definition, and the complement $(-\infty, a) \cup [b, \infty)$
+    is a union of basis elements, hence open. Consequently, $(\mathbb{R}, \tau_\ell)$ is totally disconnected: every connected subset is a single point.
+\end{example}
+
+\begin{definition}[Subspace Topology]
+    Let $(X, \tau)$ be a topological space and $A \subseteq X$. The \emph{subspace topology} on $A$ is 
+    $\tau_A = \{ U \cap A : U \notin \tau \}$. The pair $(A, \tau_A)$ is a topological space and the inclusion
+    $\iota : (A, \tau_A) \hookrightarrow (X, \tau)$ is continuous.
+\end{definition}
+
+\begin{remark}
+    For a metric space $(X, d_X)$ and subspace $A \subseteq X$, the subspace topology on $A$ induced by
+    $\tau_{d_X}$ coincides with the metric topology of $(A, d_{X} \big| _A)$.
+\end{remark}
+\begin{definition}[Compact]
+    Let $K$ be a topological space and $K \subseteq K$. An \emph{open cover} of $K$ is a collection 
+    $\{ U_\alpha \}_{\alpha \in I }$ of open sets with $K \subseteq \displaystyle \bigcup\limits_{\alpha \in I} U_\alpha$.
+    $K$ is \emph{compact} if every open cover of $K$ has a has a finite subcover: for every open cover $\{ U_\alpha \}$, there exist
+    $\alpha_1, \dots, \alpha_n$ such that $K \subseteq U_{\alpha_1} \cup \cdots \cup U_{\alpha_n}$.
+\end{definition}
+
+\begin{theorem}[Compactness is a Topological Invariant]
+    Let $X, Y$ be topological spaces. If $f: X \to Y$ is continuous and $X$ is compact, then $f(X)$ is compact.
+\end{theorem}
+\begin{proof}
+Let $X, Y$ be topological spaces. Let $f: X \to Y$ be continuous and $X$ be compact. Then
+let $\{ U_\alpha \}_{\alpha \in A}$ be an open cover of $f(x)$ in $Y$. Since $f$ is continuous,
+$f^{-1}(U_\alpha)$ is open in $X$ for all $\alpha \in A$. Further, for all $x \in X$, $f(x) \in f(X)$.
+Thus $f(x) \in U_\alpha$ for some $\alpha$, so $\{f^{-1}(U_\alpha) \}_{\alpha \in A}$ coverx $X$.
+Thus there is a $B \subset A$ with $|B| < \infty$ such that
+$\{ f^{-1}(U)_\alpha) \}_{\alpha \in B}$ covers $X$, so
+$\{ f (f^{_1}(U_\alpha)) \}_{\alpha \in B} = \{ U_\alpha \}_{\alpha \in B}$ covers $f(X)$.
+\end{proof}
+
+\begin{corollary}
+    Let $X, Y$ be metric spaces. If $X$ is homeomorphic to $Y$ and $X$ is compact,
+    then $Y$ is compact.
+\end{corollary}
+\begin{proof}
+    Let $X$ and $Y$ be homeomorphic metric spaces. Then there exists a bijection $f$ between them,
+    meaning that $f(X) = Y$. If $X$ is compact, then $Y$ must be compact. Conversely, if $Y$ is compact,
+    there exists a bijection $g: Y \to X$, and applying the above theorem tells us that $X$ must be compact.
+\end{proof}
+
+\begin{proposition}
+If $K \subseteq (X, d_X)$ is compact, then $K$ is bounded.
+\end{proposition}
+\begin{proof}
+    Consider $\{ B_1(x) \cap K \mid x \in K \}$. This is an open cover of $K$ in $X$.So there is a finite set of points
+    $\{ x_1, \dots, x_n \} \subseteq K$ such that $\{ B_1(x_i) \cap K \mid i = 1, \dots, n \}$ covers $K$.
+    Now consider $B_\omega(x_1)$ such that $w \gg d(x_1,x_j)$ for $j = 2, \dots, n$. Then
+    $B_1(x_j) \subseteq B_\omega(x_1) \implies K \subseteq B_\omega(x_1)$.
+\end{proof}
+
+\begin{theorem}[Heine--Borel Theorem]
+    A subset $K \subseteq \mathbb{R}^n$ is compact if and only if $K$ is closed and bounded.
+\end{theorem}
+
+\begin{definition}[Abstract Simplicial Complex]
+    An \emph{abstract simplicial complex} is a pair $K = (V, S)$ where $V$ is a finite set of 
+    \emph{vertices} and $S$ is a collection of finite nonempty subsets of $V$ such that if $\sigma \in S$ and
+    $\varnothing \neq \tau \subseteq \sigma$, then $\tau \in S$. An element $\sigma \in S$ with $|\sigma| = k + 1$ is a
+    \emph{$k$-simplex} of \emph{dimension} $k$. The \emph{dimension} of $K$ is $\dim K = \sup \{ k : S_k \neq \varnothing \}$. 
+    A \emph{subcomplex} of $K$ is a subcollection $L \subseteq S$ that is itself a simplicial complex. We write
+    $S_k = S_k(K)$ for the set of $k$-simplices of $K$, and $|S_k|$ for the number of $k$-simplices. When
+    $K$ is clear from context we write $K = (V, S)$ and identify $S_k$ as the $k$-dimensional stratum of $S$.
+\end{definition}
+
+
+\begin{definition}[Geometric Realization]
+   Let $K$ be a finite abstract simplicial complex with vertex set $V = \{ v_0, \dots, v_N \}$. Identify each $v_i$
+   with the standard basis vector $e_i \in \mathbb{R}^{N + 1}$. The \emph{geometric realization} of $K$ is
+   $$|K| = \bigcup_{\sigma \in K} \mathrm{conv}(\{ e_i \mid v_i \in \sigma \} ) \subseteq \mathbb{R}^{N + 1}, $$
+   with the subsapce topology inherited from $\mathbb{R}^{N + 1}$.
+\end{definition}
+\begin{remark}
+Two distinct abstract simplicial complexes may have the same homeomorphic geometric realization.
+\end{remark}
+
+\begin{proposition}
+    Every geometric simplicial complex $K \subseteq \mathbb{R}^n$ is homeomorphic to the geometric realization of an abstract simplicial complex $K_{\text{abs}}$.
+\end{proposition}
+\begin{proof}
+TODO
+
+Send simplices to simplices linearly (respects convex hull structure).
+\end{proof}
+
+\begin{definition}[Topological Triangulation]
+    A \emph{topological triangulation} of a topological space $X$ is a pair $(K, h)$ where $K$ is an abstract simplicial complex
+    and $h : |K| \xrightarrow{\cong} X$ is a homeomorphism. When such a pair exists, $X$ is \emph{triangulable}.
+\end{definition}
+
+\begin{definition}[Graphs]
+    A \emph{graph} is a $1$-dimensional simplicial complex $G = (V, S)$. That is, $\dim G \leq 1$. The elements
+    of $S_0$ are the \emph{vertices} and the elements of $S_1$ are the \emph{edges}.
+\end{definition}
+\begin{definition}[Embedding]
+    An \emph{embedding} of $G$ in $\mathbb{R}^n$ is a continuous function $\varphi: |G| \to \mathbb{R}^n$ which is a homeomorphism
+    onto its image. A graph $G$ is \emph{planar} if it embeds in $\mathbb{R}^2$.
+\end{definition}
+\begin{remark}
+    An embedding of $|G|$ with vertices at distinct points and edges as straight line segments meeting only at endpoints
+    gives a geometric simplicial complex.
+\end{remark}
+
+\begin{definition}[Euler Characteristic]
+    Let $K = (V, S)$ be a finite simplicial complex. The \emph{Euler characteristic} of $K$ is
+    $$\chi(K) = \sum\limits_{k \geq 0} (-1)^k |S_k| = |S_0| - |S_1 | + |S_2| - |S_3| + \cdots$$
+\end{definition}
+
+\begin{definition}[Faces of Planar Graphs]
+    For a connected planar grpah $G$ embedded in $\mathbb{R}^2$, the \emph{faces} of $G$ are the connected components of 
+    $\mathbb{R}^2 \setminus |G|$. Exactly one face is unbounded, and it is called the \emph{outer face}. Write $|S_2(G)|$ for the number of faces.
+\end{definition}
+
+\begin{definition}[Tree]
+    A graph $G = (V, S)$ is a \emph{tree} if $|G|$ is path connected and removing any edge disconnects it. That is,
+    for every $e \in S_1$, the space $|(V, S \setminus \{ e \}) |$ is not path connected. A \emph{spanning tree} of $G$ is a 
+    subgraph $T = (V, S')$ with $S' \subseteq S_1$ that is a tree on the same vertex set $V$.
+\end{definition}
+
+\begin{proposition}
+Every connected graph $G = (V, S)$ contains a \emph{spanning tree}
+$T = (V, S')$ with $S' = S_0 \cup S_1', S_1' \subseteq S_1$.
+\end{proposition}
+
+\begin{proposition}
+Every tree is planar.
+\end{proposition}
+\begin{proof}
+    We construct an embedding of the tree in $\mathbb{R}^2$ inductively. 
+    Begin by placing an arbitrary vertex $v_0$ at some point in $\mathbb{R}^2$. Suppose we have already embedded a connected subgraph of the tree. Because the tree is connected, there exists a vertex $v$ not yet embedded that is adjacent to a vertex $u$ that has already been placed.
+    Choose a point in $\mathbb{R}^2$ distinct from all previously used points and not lying on any previously drawn edge, and assign it to $v$. We then connect the point representing $v$ to the point representing $u$ by a curve that does not intersect any existing vertices or edges except at $u$.
+    Such a curve always exists: if it did not, the existing embedding would separate the plane in such a way that every path from $v$ to $u$ must cross a previously drawn edge, which would imply the presence of a cycle. This contradicts the fact that a tree contains no cycles (equivalently, that removing any edge disconnects the tree).
+    Continuing this process for all vertices yields a planar embedding of the tree.
+\end{proof}
+
+\begin{proposition}
+If $G$ is a tree, then $|S_0| - |S_1| = 1$.
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on $|S_0|$. As a base case, consider
+$|S_0| = 1$. Necessarily, $|S_1| = 0$ because $\binom{V}{2} = \varnothing$. Suppose
+$|S_0| - |S_1| = 1$ for $|S_0| = n$. Introducing another vertex
+$S_0' = S_0 \cup \{ v \}$, we have $|S_0'| = n+1$. If $S_1' = S_1$, then
+the new graph is disconnected. So $S_1'$ contanis at least one new edge containing $v$, say
+$\{ v, w \}$, $w \in S_0$. Adding another edge woudl make the new graph not a tree, so $|S_1'| = |S_1| + 1$.
+\end{proof}
+
+\begin{theorem}[Euler's Characteristic Formula]
+    Let $G$ be a connected planar graph. Then $|S_0| - |S_1| + |S_2| = 2$, where $|S_2|$ counts all faces including the outer face.
+\end{theorem}
+\begin{proof}
+    Let $T$ be a spanning tree of $G$. By the previous proposition, $\chi(T) = 1$ and $T$ has exactly one face in the given planar embedding
+    of $G$. Restore the $|S_1| - (|S_0| - 1)$ remaining edges of $G$ one at a time. Each added edge connects two vertices already in the graph; together
+    with the unique path in the current graph between those endpoints, it bounds a new face, splitting one existing face into two. Each addition
+    increments $|S_1|$ and $|S_2|$ each by $1$, leaving $|S_0| - |S_1| + |S_2|$ unchanged. After all edges are restored, $|S_0| - |S_1| + |S_2| = 2$.
+\end{proof}
+
+\begin{remark}
+    For a disconnected planar graph with $c$ connected components, $|S_0| - |S_1| + |S_2| = c + 1$.
+\end{remark}
+
+\begin{definition}[Stereographic Projection]
+    Let $S^2 = \{ (x, y, z) \in \mathbb{R}^3 \mid x^2 + y^2 + z^2 = 1 \}$ and $N = (0, 0, 1)$ be the north pole. The 
+    \emph{stereographic projection} is the map $\pi: S^2 \setminus \{ N \} \to \mathbb{R}^2$ defined by
+    $\pi(x,y,z) = \dfrac{1}{1-z}(x,y)$. Geometrically, $\pi(p)$ is the intersection of the line through $N$ and $p$ with the plane $z = 0$.
+\end{definition}
+\begin{lemma}
+    $\pi$ is a homeomorphism with inverse $\newline \pi^{-1}(u,v) = \dfrac{1}{u^2 +v^2 + 1}(2u, 2v, u^2 + v^2 - 1)$.
+\end{lemma}
+\begin{proof}
+Direct computation gives $\pi \circ \pi^{-1} = \text{id}_{\mathbb{R}^2}$ and $\pi^{-1} \circ \pi = \text{id}_{S^2 \setminus \{ N \}}$. Both maps are continuous 
+rational functions with nonvanishing denominators on their domains, so $\pi$ is a homeomorphism.
+\end{proof}
+
+\begin{remark}
+    Adding a single point $N$ ("the point at infinity") to $\mathbb{R}^2$ gives a space homeomorphic to $S^2$. Any triangulation of $S^2$ restricts, after
+    removing the interior of one $2$-simples and applying $\pi$, to a connected planar graph in $\mathbb{R}^2$.
+\end{remark}
+
+\begin{proposition}
+For any triangulation $K$ of $S^2$, $\chi(K) = 2$.
+\end{proposition}
+\begin{proof}
+    Let $\sigma_0 \in K$ be a $2$-simplex and choose $p \in \text{int}(|\sigma_0|)$. Stereographic projection from $p$ gives a homeomorphism 
+    $S^2 \setminus \{ p \} \cong \mathbb{R}^2$; since $p \notin |K \setminus \{ \sigma_0 \}|$, this restricts to a connected planar graph $G$ in $\mathbb{R}^2$ with
+    $|S_0(K)|$ vertices, $|S_1(K)|$ edges, and $|S_2(K)| - 1$ bounded faces (the images of the $2$-simplices other than $\sigma_0$) plus one outer face corresponding to
+    $\sigma_0$. By Euler's characteristic formula, $|S_0(K)| - |S_1(K)| + |S_2(K)| = 2$.
+\end{proof}
+
+\begin{proposition}
+Let $P$ be a finite cell decomposition of $S^2$ in which ever $2$-cell is homeomorphic to a closed disk. Then $|S_0| - |S_1| + |S_2| = 2$.
+\end{proposition}
+\begin{proof}
+    For each face with $n_i$ boundary edges, insert a new vertex in its interior and connect it by edges to each of the $n_i$ boundary vertices, subdividing that face
+    into $n_i$ triangles. The resulting complex $K'$ is a triangulation of $S^2$ with
+    $$|S_0(K')| = |S_0| + |S_2|, \quad |S_1(K')| = |S_1| + \sum\limits_i n_i, \quad |S_2(K')| = \sum\limits_i n_i.$$
+    Since each edge borders exactly two faces, $\displaystyle \sum\limits_i n_i = 2|S_1|$, so $|S_1(K')| = 3|S_1|$ and
+    $|S_2(K')| = 2|S_1$. Thus $\chi(K') = (|S_0| + |S_2|) - 3|S_1| + 2|S_1| = |S_0| - |S_1| + |S_2|$. By the previous proposition,
+    $\chi(K') = 2$, hence $|S_0| - |S_1| + |S_2| = 2$.
+\end{proof}
+
+\begin{example}
+The five Platonic solids each give a cell decomposition of $S^2$:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Solid} & $|S_0|$ & $|S_1|$ & $|S_2|$ & $\chi$ \\
+\hline
+Tetrahedron   & 4  & 6  & 4  & 2 \\
+Cube          & 8  & 12 & 6  & 2 \\
+Octahedron    & 6  & 12 & 8  & 2 \\
+Dodecahedron  & 20 & 30 & 12 & 2 \\
+Icosahedron   & 12 & 30 & 20 & 2 \\
+\hline
+\end{tabular}
+\end{center}
+\end{example}
+
+\begin{theorem}[Twelve Pentagons Theorem]
+    Let $P$ be a cell decomposition of $S^2$ in which every face is a pentagon or hexagon and every vertex has degree $3$. Then
+    $P$ contains exactly twelve pentagons.
+\end{theorem}
+\begin{proof}
+    Let $p$ and $h$ be the number of pentagons and hexagons, so $|S_2| = p + h$. Since each edge borders exactly two faces, we have
+    $2|S_1| = 5p + 6h$. Since each vertex has degree 3, $2|S_1| = 3|S_0| \implies |S_0| = \dfrac{2|S_1|}{3}$. Since $\chi(S^2) = 2$, we have
+    $\dfrac{2|S_1|}{3} - |S_1| + (p + h) = 2 \implies -\dfrac{|S_1|}{3} + p + h = 2$. Substituting $|S_1| = \dfrac{5p + 6h}{2}$ gives
+    $-\dfrac{5p + 6h}{6} + p + h = 2 \implies p = \dfrac{5p}{6} = 2 \implies \dfrac{p}{6} = 2 \implies p = 12$.
+\end{proof}
+
+\begin{definition}[Subdivision]
+    A \emph{subdivisoin} of a simplicial complex $K$ is a simplicial comples $K'$ with $|K'| = |K|$ such that every simplex of $K'$ is contained in some simplex of $K$.
+\end{definition}
+
+\begin{remark}[The Hauptvermutung]
+    The \emph{Hauptvermutung} ("main conjecture") is the statement that any two triangulations of the same compact space admit a common subdivision. We have
+    effectively shown that the Hauptvermutung holds for triangulable $1$-manifolds. Rad\'{o} proved the Hauptvermutung for $2$-manifolds, and 
+    Moise proved the $3$-dimensional case. However, the Hauptvermutung fails in dimensions $4$ and higher.
+\end{remark}
+
+\begin{definition}[Surface]
+    A \emph{surface} or \emph{compact $2$-manifold without boundary} is a compact topological space $\Sigma$ such that every point
+    has an open neighborhood homeomorphic to $\mathbb{R}^2$.
+\end{definition}
+
+\begin{definition}[Surface with Boundary]
+    A \emph{compact surface with boundary} is a compact space in which every point has a neighborhood homeomorphic to either
+    $\mathbb{R}^2$ or the upper half-plane. Points with half-plane neighborhoods form the boundary $\partial \Sigma$.
+\end{definition}
+
+\begin{remark}
+    Every compact surface can be obtained by identifying edges of a polygon in pairs. We record such identifications as a word:
+    label the edges of a $2n$-gon $a_1, a_2, \dots$ and write the label with exponent $-1$ if the edge is traversed in the reverse direction. Given a word,
+    the Euler characteristic of the resulting space can be computed from the induced cell structure: count the equivalence classes of vertices ($|S_0|$), edges
+    ($|S_1|$, one per distinct label), and faces ($|S_2| = 1$), then $\chi = |S_0| - |S_1| + |S_2|$.
+\end{remark}
+
+\begin{definition}[Torus]
+    The word $aba^{-1}b^{-1}$ on a square yields a surface called the\emph{torus}, denoted $T^2$. It has $\chi(T^2) = 0$.
+\end{definition}
+
+\begin{definition}[Projective Plane]
+    The word $abab$ on a square yields a surface called the \emph{projective plane}, denoted $\mathbb{R}P^2$. A simpler
+    presentation is given by the word $aa$ on a $2$-gon (both edges of the digon are identified in the same direction). $\chi(\mathbb{R}P^2) = 1$.
+\end{definition}
+
+\begin{definition}[Klein Bottle]
+    The word $abab^{-1}$ on a square yields a surface called the \emph{Klein bottle}, denoted $K$. $\chi(K) = 0$, and $K$
+    cannot be embedded in $\mathbb{R}^3$ without self-intersection.
+\end{definition}
+
+\begin{definition}[Connected Sum]
+    The connected sum $\Sigma_1 \# \Sigma_2$ of two surfaces is formed by removing an open disk from each and gluing the resulting
+    boundary circles together.
+\end{definition}
+
+\begin{proposition}
+    For any surfaces $\Sigma_1, \Sigma_2$, $\chi(\Sigma_1 \# \Sigma_2) = \chi(\Sigma_1) + \chi(\Sigma_2) - 2$.
+\end{proposition}
+\begin{proof}
+    Triangulate $\Sigma_1$ and $\Sigma_2$ so that the removed disks are triangulated subcomplexes. Removing an open disk (a single $2$-simplex and its interior) reduces
+    $|S_2|$ by $1$ and leaves $|S_0|$, $|S_1|$ unchanged, so $\chi$ decreases by $1$. Gluing along the boundary circle identifies the boundary edges and vertices; this identification adds
+    no new simplices, so $\chi$ of the union is $(\chi(\Sigma_1) - 1) + (\chi(\Sigma_2) - 1) = \chi(\Sigma_1) + \chi(\Sigma_2) - 2$.
+\end{proof}
+
+\begin{proposition}
+    All cloesd surfaces admit a triangulation.
+\end{proposition}
+
+\begin{definition}[Orientation of a Simplex]
+    An \emph{orientation} of a $2$-simplex $[v_0, v_1, v_2]$ is a choice of cyclic ordering of its vertices, up to even permutation.
+    There are two orientations: the class of $(v_0, v_1, v_2)$ (counterclockwise) and the class of $(v_0, v_2, v_1)$ (clockwise). We say two adjacent triangles
+    sharing an edge $[v_i, v_j]$ have \emph{compatible} orientations if one traverses the shared edge as $v_i \to v_j$ and the other as $v_j \to v_i$. In general, an \emph{orientation} of a simplex
+    is a total orderinf on its set of vertices up to even permutation.
+\end{definition}
+
+\begin{definition}[Orientable Surface]
+    A triangulated surface $\Sigma$ is \emph{orientable} if its $2$-simplices can be simultaneously oriented so that every shared edge
+    is traversed in opposite directions by the two triangles containing it. Such a choice of orientations is called an \emph{orientation} of $\Sigma$. A surface that admits no such global
+    orientation is \emph{non-orientable}.
+\end{definition}
+
+\begin{theorem}[Classification of Compact Surfaces]
+    Every compact surface without boundary is homeomorphic to exactly one of:
+    \begin{enumerate}
+        \item the sphere $S^2$,
+        \item a connected sum of $g \geq 1$ tori, $\Sigma_g = T^2 \# \cdots \# T^2$ ($g$ times), or
+        \item a connected sum of $k \geq 1$ projective planes, $N_k = \mathbb{R}P^2 \# \cdots \# \mathbb{R}P^2$ ($k$ times).
+    \end{enumerate}C
+    Cases (1) and (2) are orientable, while case (3) is non-orientable.
+\end{theorem}
+
+\begin{proposition}
+    The Euler characteristics of the surfaces in the above classification are $\chi(S^2) = 2$, $\chi(\Sigma_g) = 2 - 2g$, and
+    $\chi(N_k) = 2 - k$.
+\end{proposition}
+\begin{proof}
+    We have shown that $\chi(S^2) = 2$ in a previous proposition. The connected-sum formula $\chi(\Sigma_1 \# \Sigma_2) = \chi(\Sigma_1) + \chi(\Sigma_2) - 2$ gives
+    $\chi(\Sigma_g)$ by induction: starting from $\chi(\Sigma_1) = \chi(T^2) = 0$, each connected sum with $T^2$ (which has $\chi = 0$) reduces $\chi$ by $2$, giving 
+    $\chi(\Sigma_g) = 0 \cdot g - 2(g - 1) - 2 = 2 - 2g$. Similarly, $\chi(\mathbb{R}P^2) = 1$, so each connected sum with $\mathbb{R}P^2$ reduces
+    $\chi$ by $1$, giving $\chi(N_1) = 1$ and $\chi(N_k) = 1 - (k - 1) = 2 - k$.
+\end{proof}
+
+\begin{remark}
+    A \emph{complete topological invariant for compact surfaces without boundary} is the pair $(\chi, \text{orientable/non-orientable})$.
+\end{remark}
+
+\begin{definition}[Elementary Surgery Operations]
+    Let $P$ be a polygon with boundary word $w$.
+    \begin{enumerate}
+        \item \emph{Cyclic permutation}: If $w = uv$ for some words $u, v$, then $w \sim vu$. This is because relabeling the initial vertex of the polygon does not change the identification of the resulting surface.
+        \item \emph{Edge relabeling}: Replace every occurence of a letter $a$ (and $a^{-1}$) with a new letter $b$ (and $b^{-1}$, respectively). This is a trivial renaming and does not change the surface.
+        \item \emph{Cancellation}: If $w = u \cdot xx^{-1} \cdot v$ (or $u \cdot x^{-1}x \cdot v$) and the resulting word $uv$ has at least two letters, then $w \sim uv$. This is because the two edges labeled $x$ and $x^{-1}$ are being identified to a single edge; after identification, they form a signle interior arc that can be collapsed, reducing the polygon bny two sides without changing the homemorphism type of surface.
+        \item \emph{Cutting and gluing}: Introduce a new edge $c$ cutting the polygon $P$ into smaller polygons $P_1$ and $P_2$, each with one boundary edge labeled $c$ or $c^{-1}$. Conversely, two polygons $P_1$ and $P_2$ sharing a common edge label $c$ (one as $c$, the other as $c^{-1}$) can be glued along $c$ to form a single larger polygon. When cutting and gluing preserves the total identification, the quotient surface is unchanged.
+    \end{enumerate}
+\end{definition}
+
+\begin{remark}
+    After a cut with introduces a new edge $c$, we may choose to reglue two pieces along a different identifiaction
+    than the cut, producing a polygon word with a different arrangement of the letters.
+\end{remark}
+
+
+\begin{example}[Surgery on the Torus]
+    Consider the torus word $aba^{-1}b^{-1}$ (square, vertices $P_0, P_1, P_2, P_3$ going clockwise: edge $a$ from $P_0$ to $P_1$, 
+    edge $b$ from $P_1$ to $P_2$, edge $a^{-1}$ from $P_2$ to $P_3$, and edge $b^{-1}$ from $P_3$ to $P_0$). Cut along the diagonal
+    $c$ from $P_0$ to $P_2$, producing a triangle with word $a \cdot b \cdot c^{-1}$ and a triangle with word
+    $c \cdot a^{-1} \cdot b^{-1}$. Reguling the two triangelrs along $c$ gives back the square with word $aba^{-1}b^{-1}$, with no change.
+    But regluing along $a$ instead gives a square with word $bca^{-1}b^{-1} \dots$, and we can cancel the $cc^{-1}$
+    if they are adjacent after further cyclic rotation.
+\end{example}
+
+\begin{definition}[Connected Word]
+    A polygon word is \emph{connected} if, after all edge identifications (but before identifying vertices), the
+    $1$-skeleton of the resulting CW complex is connected. Equivalently, there is no proper subword $u$ of $w$ (cyclically)
+    such that the set of letter labels in $u$ is disjoint from the ltter labels in the complementary subword $w \setminus u$.
+\end{definition}
+
+\begin{remark}
+    Any non-connected word can be made connected by a folding operation: if $w = u \cdot a \cdot v \cdot a^{-1}$ and
+    $a$ is the only connection between the $u$-portion and the $v$-portion fo the polygon, cutting a long a diagonal from the start
+    of $u$ to the start of $v$ and regluing gives a connected word. From now on, we assume all words are connected.
+\end{remark}
+
+\begin{proposition}[Maximal Cancellation]
+    Every connectedp olygon word $w$ with $2n$ letters can be reduced by repeated application of the cancellation
+    operation to a word $w'$ in which no adjacent pair $xx^{-1}$ or $x^{-1}x$ appears.
+\end{proposition}
+\begin{proof}
+    Each application of the cancellation operation reduces the number of letters by $2$. Since the word is finite, the process
+    terminates. We must check that cancelling $xx^{-1}$ preserves connectivity: if the word has at least $4$ letters, the cancellation identifies
+    the two endpoints of teh adjacent pair $xx^{-1}$ and removes both edges, and the remaining word is still conected as long as it is non-empty. In the degenerate
+    case $w = aa^{-1}$, the quotient is $S^2$ (a $2$-gon with both edges glued by the identity gives a sphere); we regard this
+    as the standard form for $S^2$.
+\end{proof}
+
+\begin{definition}[Crosscap and Handle Pairs]
+    Let $w$ be a reduced connected polygon word. A letter $a$ whose two occurences both appear with the same sign
+    is called a \emph{crosscap letter}; its two occurances form a \emph{crosscap pair}. A letter $a$ whose two occurences
+    appear with opposite signs is called a \emph{handle letter}. If $a$ and $b$ are handle letters and their four occurances are
+    interlaced in cyclic order (i.e., they appear as $a \dots b \dots a^{-1} \dots b^{-1}$ cyclically), we say $a$ and $b$ form a \emph{handle pair}.
+\end{definition}
+
+\begin{definition}[Orientability of a Word]
+    A reduced connected polygon word $w$ is \emph{orientable} if it contains no crosscap letters; otherwise, it is 
+    \emph{non-orientable}.
+\end{definition}
+
+\begin{proposition}
+    A connected polygon word reduces to the empty word if and only if the surface is homeomorphic to $S^2$.
+\end{proposition}
+\begin{proof}
+    If every adjacent pair can be cancelled and the word is fully cancelled to $aa^{-1}$ (a $2$-gon), the quotient identifies
+    two edges of a bigon to give $S^2$. Conversely, $S^2$ has $\chi = 2$ and is orientable, so it is not $\sum_g$ or $N_k$. So the uniqueness of the classification of surfaces gives
+    the claim.
+\end{proof}
+
+\begin{remark}
+    From now one we assume the polygone word has been reduced as far as possible by cancellation and that the surface is not $S^2$. Every remaining letter therefore appears
+    in a crosscap pair or as part of an interlaced handle pair (after further surgery).
+\end{remark}
+
+\begin{lemma}[Adjacency of Crosscap Pairs]\label{lem:crosscap-adjacent}
+    If $w$ contains a cross cap letter $a$, then by cutting and gluing we can transform $w$ to a word in which the two occurances of $a$
+    are adjacent.
+\end{lemma}
+\begin{proof}
+    Write $w = A \cdot a \cdot B \cdot a \cdot C$ cyclically, where $A, B, C$ are (possibly empty) subwords. If $B$ is empty, $a$ is already adjacent.
+    Otherwise, introduce a new edgge $d$ connecting the vertex just before the first $a$ to the vertex just after the second $a$:
+    $P_1: B \cdot a \cdot d^{-1}$, $P_2: d \cdot a \cdot C \cdot A$. Now $P_1$ contains the subword $a \cdot d^{-1}$ at its end and $B$ before it. Glue
+    $P_1$ and $P_2$ along a, identifying the two copies of $a$, one from each piece. The result is a single polygon with word $B \cdot aa \cdot C \cdot A$, in which the
+    two $a$'s are adjacent. We can apply cyclic permutation to rearrange.
+\end{proof}
+
+\begin{corollary}\label{cor:crosscaps-together}
+    If $w$ has crosscap letters $a_1, \dots, a_k$, then by repeated surgery $w$ can be transformed to a word of the form
+    $a_1 a_1 a_2 a_2 \cdots a_k a_k \cdot R$ where $R$ is an orientable subword (i.e., contains no crosscap letters).
+\end{corollary}
+\begin{proof}
+    Apply the previous lemma to move $a_1's$ pairs adjacent; then cyclically permute to put $a_1a_1$ at the front. Repeat for
+    $a_2, \dots, a_k$, noting that the surgery in the previous lemma may introduce new pairs but does not increase
+    the number of crosscap letters.
+\end{proof}
+
+\begin{lemma}[Handle Form]\label{lem:handle-form}
+    Suppose $R$ is a reduced orientable word. Then there exist letters $a_1, b_1, \dots, a_g, b_g$ such that
+    $$R \sim a_1b_1 a_1^{-1} b_1^{-1} \cdot a_2 b_2 a_2^{-1} b_2^{-1} \cdots a_gb_g a_g^{-1} b_g^{-1}.$$
+\end{lemma}
+
+\begin{proof}
+    We proceed by induction on the number of letters in $R$. If $R = aa^{-1}$ (or is empty after cancellation), the
+    surface is $S^2$; handled separately. Otherwise, since $R$ is orientable, every letter appears once with each sign. Choose any letter
+    $a$. Since $R$ is reduced, the two occurrences $a$, $a^{-1}$ are not adjacent.
+
+    Consider the case where $a$ is not interlaced with any other letter. Then there exist subwords $B, C$ such that
+    $R = a \cdot B \cdot a^{-1} \cdot C$ cyclically, with no letter of $B$ occurring in $C$. In this case, we can perform surgery to separate
+    $R$ into two pieces: one containing $a$ and the letters of $B$, and one containing the letters of $C$. But this contradicts the connectivity of $R$ unless
+    $B$ or $C$ is empty; if $B$ is empty, then $R = aa^{-1} \cdot C$ and we can cancel, reducing the word length. If $C$ is empty, then $R = a \cdot B \cdot a^{-1}$, but then the letter
+    $a$ is not interlaced with anything, meaning the surface splits, again contradicting connectivity. So this case cannot occur.
+
+    Consider the case where $a$ is interlaced with some letter $b$. Replace $b$ by $b^{-1}$ if necessary to get cyclic order
+    $a, b, a^{-1}, b^{-1}$, which is valid by edge relabeling. Write $R = a \cdot A_1 \cdot b \cdot A_2 \cdot a^{-1} \cdot A_3 \cdot b^{-1} \cdot A_4$ cyclically, where
+    $A_i$ are subwords not involving $a$ or $b$. Introduce a cut $c$ connecting the vertex before $a$ to the vertex before $a^{-1}$:
+    $$P_1: a \cdot A_1 \cdot b \cdot c^{-1}, \quad P_2: c \cdot A_2 \cdot a^{-1} \cdot A_3 \cdot b^{-1} \cdot A_4.$$ 
+    Glue $P_1$ along its $b$ edge to the $b^{-1}$ edge in $P_2$. The result is a polygon whose word contains $aba^{-1}b^{-1}$ as a subword, followed by
+    $A_1, A_2, A_3, A_4$, which is all remaining letters, none involving $a, b$. Cut off the $aba^{-1}b^{-1}$ block from the remaining subword using one more cut, yielding
+    two polygons identified along a single new edge $d$: one polygon is a torus (word $(aba^{-1}b^{-1}d)$) and one contains the remaining letters
+    plus $d$ (word $d \cdot A_1A_2A_3A_4$). The full surface is this $T^2 \# \Sigma'$ where $\Sigma'$ has fewer letters. By induction,
+    $\Sigma'$ is $S^2$ or a surface in handle form, giving the claim.
+\end{proof}
+
+\begin{corollary}[Classification of Orientable Surfaces]
+    Every closed orientable surface is homeomorphic to $S^2$ or $\Sigma_g$ for some $g \geq 1$.
+\end{corollary}
+\begin{proof}
+    Starting from any polygon word for an orientable surface, ensure connectivity. Apply maximal cancellation to eliminate all adjacent inverse pairs.
+    If teh result is the $2$-gon $aa^{-1}$, the surface is $S^2$. Otherwise, apply Lemma~\ref{lem:handle-form} to put the word in
+    handle form $a_1b_1a_1^{-1}b_1^{-1} \cdots a_gb_ga_g^{-1}b_g^{-1}$. This word represents $\Sigma_g$.
+\end{proof}
+
+\begin{example}
+    Consider the word $cabc^{-1}a^{-1}b^{-1}$. We can check that it is orientable because each letter appears once wth each sign. 
+    Further, there are no adjacent inverse pairs. Letters $c$ and $a$ are interlaced, so we begin with the pair $(c, a)$. After one surgery
+    of the type in Lemma~\ref{lem:handle-form}, we obtain a word with $cac^{-1}a^{-1}$ as a subword followed by a word in $b$: the remaining subword is $bb^{-1}$, which cancels.
+    Thus, the result is the word $cac^{-1}a^{-1}$, which is the torus $\Sigma_1$.
+\end{example}
+
+\begin{lemma}[Key Lemma]\label{lem:key-lemma}
+    $T^2 \# \mathbb{R}P^2 \cong \mathbb{R}P^2 \# \mathbb{R}P^2 \# \mathbb{R}P^2$. Equivalently, in terms of polygon words:
+    $$aba^{-1}b^{-1} \cdot cc \sim xx \cdot yy \cdot zz.$$
+\end{lemma}
+\begin{remark}
+    The Key Lemma says if a word contains both a handle pair and a crosscap pair, the handle can be eliminated at the cost of adding two more crosscap pairs.
+    Equivalently, $T^2 \# \mathbb{R}P^2 \cong N_3$.
+\end{remark}
+
+\begin{corollary}[Classifcation of Non-Orientable Surfaces]
+    Every closed non-orientable surface is homeomorphic to $N_k$ for some $K \geq 1$.
+\end{corollary}
+\begin{proof}
+    After collecting crosscap pairs according to Corollary~\ref{cor:crosscaps-together} and putting the orientable part in handle form
+    by Lemma~\ref{lem:handle-form}, the word is
+    $$a_1a_1 \cdots a_ka_k \cdot b_1c_1b_1^{-1}c_1^{-1} \cdots b_gc_gb_g^{-1} c_g^{-1}.$$
+    Apply the Key Lemma $g$ times, each time converting one handle pair into two additional crosscap pairs using the existing
+    crosscaps:
+    $$\underbrace{a_1a_1 \cdots a_ka_k}_{k} \cdot b_1c_1b_1^{-1}c_1^{-1} \underbrace{a_1a_1 \cdots a_ka_k \cdot d_1d_1 \cdot e_1e_1}_{k +2}.$$
+    Repeating for each pair of the $g$ handle pairs gives a word $f_1f_1 \cdots f_{k + 2g}f_{k + 2g}$ in purely crosscap form. This represents
+    $N_{k + 2g}$.
+\end{proof}
+
+\begin{theorem}[Classification of Compact Surfaces]\label{thm:classifcation}
+    Every compact surface withotu boundary is homeomorphic to exactly one of:
+    \begin{enumerate}
+        \item the sphere $S^2$;
+        \item an orientable surface $\Sigma_g$ $(g \geq 1)$, with word $a_1b_1a_1^{-1}b_1^{-1} \cdots a_gb_ga_g^{-1}b_g^{-1}$;
+        \item a non-orientable surface $N_k$ ($k \geq 1)$, with word $a_1a_1a_2a_2 \cdots a_ka_k$.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}
+    Given any compact surface $\Sigma$, represent it by a polygon word $w$. Apply the following algorithm: if $w$ is not connected, perform a folding surgery
+    to make it connected. Repeat until the word is connected. Apply cancellation repeatedly to cancel all adjacent pairs $xx^{-1}$.
+    If the result is the $2$-gon $aa^{-1}$, output $S^2$ and stop. If any letter appears twice with the same sign, the surface is non-orientable.
+    Apply Lemma~\ref{lem:crosscap-adjacent} repeatedly to produce a word of the form
+    $$a_1a_1a_2a_2 \cdots a_ka_k \cdot R$$
+    where $R$ is an orientable subword. Apply Lemma~\ref{lem:handle-form} to put $R$ in handle form:
+    $$a_1a_1 \cdots a_ka_k \cdot b_1c_1b_1^{-1}c_1^{-1} \cdots b_gc_g b_g^{-1} c_g^{-1}.$$
+    If $k \geq 1$ and $g \geq 1$, apply the Key Lemma $g$ times to convert all handle pairs to crosscap pairs.
+    The result is $a_1a_1 \cdots a_{k + 2g}a_{k + 2g}$ representing $N_{k + 2g}$. If $k = 0$, the word represents
+    $\Sigma_g$.
+
+    We show no two surfaces in the list are homeomorphic using the invariants $\chi$ and oreintability.
+    $\chi(S^2) = 2; \chi(\Sigma_g) = 2 - 2g$ (so $\chi \in \{ 0, -2, -4, \dots \}$ for $g \geq 1$); $\chi(N_k) = 2 - k$ (so 
+    $\chi \in \{ 1, 0, -1, -2, \dots \}$ for $k \geq 1$). The values $\chi(S^2) = 2$ and $\chi(\Sigma_g) = 2 - 2g \leq 0$ are distinct from
+    $\chi(N_k) \leq 1$ except at $\chi = 0$: $T^2$ and $N_2$ are distinguished by orientability. Within each family, $\chi$ uniquely
+    determines $g$ or $k$. Hence no two surface in the list are homeomorphic.
+\end{proof}
+
+\begin{proposition}\label{prop:word-invariants}
+    Given a polygon word $w$ for a surface $\Sigma$: $|S_1|$ equals the number of distinct edge labels; $|S_2| = 1$; $|S_0|$ equals the number
+    of vertex equivalence classes under the identification; $\chi = |S_0| - |S_1| + 1$; and $\Sigma$ is orientable if and only if no letter appears twice with the same sign.
+\end{proposition}
+
+\begin{definition}[Genus]
+    The \emph{genus} of a surfaace is the topological handle count: $g$ for $\Sigma_g$ (orientable genus), and $k/2$ is sometimes used informally
+    for $N_k$ (non-orientable genus or crosscap number $k$). For orientable surfaces, $\chi = 2 - 2g$, so $g = (2 - \chi)/2$.
+\end{definition}
+
+\section{Homology}
+
+\begin{definition}[Oriented Simplex]
+    An \emph{oriented $k$-simplex} is a $k$-simples $\sigma = [v_0, v_1, \dots, v_k]$ together with an ordering of its vertices, considered up to even permutations.
+    Two orderings related by an odd permutation give the \emph{oppositely oriented} simplex, denoted $-\sigma$.
+\end{definition}
+
+\begin{definition}[$k$-Chain Group]
+    Let $K = (V, S)$ be a finite simplicial complex and $\mathbb{F}$ a field. The \emph{$k$-chain group} $C_k(K; \mathbb{F})$ is the vector space
+    over $\mathbb{F}$ with one basis vector $[\sigma]$ for each oriented $k$-simples of $K$, subject to the relation $[-\sigma] = -[\sigma]$ (opposite orientation equals the
+    additive inverse). An element of $C_k(K; \mathbb{F})$ is a \emph{$k$-chain}: a formal $\mathbb{F}$-linear combination $\displaystyle \sum\limits_i c_i[\sigma_i]$ of oriented $k$-simplices, $c_i \in \mathbb{F}$.
+    We set $C_k(K; \mathbb{F}) = 0$ for $k < 0$ or $K > \dim K$.
+\end{definition}
+
+\begin{remark}
+    After choosing one orientation for each $k$-simplex of $K$, the chosen simplices form a basis for $C_k(K; \mathbb{F})$, so
+    $$C_k(K; \mathbb{F}) \cong \mathbb{F}^{|S_k|}.$$
+    Changing an orientation replaces the basis vector $[\sigma]$ by $-[\sigma]$, which is an automorphism. The space
+    $C_k(K; \mathbb{F})$ is therefore well-defined up to isomorphism regardless of orientation choices. When $\mathbb{F} = \mathbb{F}_2$,
+    the relation $[-\sigma] = -[\sigma]$ becomes $[-\sigma] = [\sigma]$, so orientation does not matter: every simplex has a unique class.
+\end{remark}
+
+\begin{definition}[Boundary]
+    The \emph{boundary} of the oriented $1$-simplex $[v_0, v_1]$ is the $0$-chain
+    $$\partial_1 [v_0, v_1] = [v_1] - [v_0].$$
+    Extended linearly, $\partial_1 : C_1(K; \mathbb{F}) \to C_0(K; \mathbb{F})$ is the \emph{bonudary operator} in degree $1$.
+    The \emph{boundary} of the oriented $2$-simplex $[v_0, v_1, v_2]$ is the $1$-chain
+    $$\partial_2 [v_0, v_1, v_2] = [v_1, v_2] - [v_0, v_2] + [v_0, v_1].$$
+    Extended linearly, $\partial_2 : C_2(K ; \mathbb{F}) \to C_1(K; \mathbb{F})$ is the \emph{boundary operator} in degree $2$.
+\end{definition}
+
+\begin{example}
+    Let $K$ triangulate the boundary of a triangle: vertices $v_0, v_1, v_2$, edges $[v_0, v_1], [v_1, v_2], [v_0, v_2]$. The $1$-chain
+    $c = [v_0, v_1] + [v_1, v_2] - [v_0, v_2]$ has
+    $$\partial_1 c = ([v_1] - [v_0]) + ([v_2] - [v_1]) - ([v_2] - [v_0]) = 0.$$
+    Such a chain with zero boundary is a \emph{cycle}. Note that all arithmetic here is in $\mathbb{F}$.
+\end{example}
+
+\begin{definition}[Boundary Operator]
+    Let $K = (V, S)$ be a finite simplicial complex and $\mathbb{F}$ a field. The \emph{boundary operator}
+    $\partial_k : C_k(K; \mathbb{F}) \to C_{k - 1} (K ; \mathbb{F})$ is the $\mathbb{F}$-linear map defined on oriented $k$-simplices by
+    $$\partial_k[v_0, v_1, \dots, v_k] = \displaystyle \sum\limits_{i = 0}^k (-1)^i[v_0, \dots, \hat{v}_i, \dots, v_k].$$
+\end{definition}
+\begin{remark}
+    Each term $[v_0, \dots, \hat{v}_i, \dots, v_k]$ is a $(k-1)$-simplex of $K$ (the face opposite $v_i$). The sign $(-1)^i$ is chosen
+    so that opposite faces of adjacent simplices cancel: if two $k$-wimplices share a $(k-1)$-face $\tau$, then $\tau$ appears in the boundary of each
+    with opposite sign.
+\end{remark}
+
+\begin{lemma}[The Fundamental Identity of Homology]
+    For all $k$, $\partial_{k - 1} \circ \partial_k = 0$ as a linear map $C_k(K; \mathbb{F}) \to C_{k - 2}(K; \mathbb{F})$.
+\end{lemma}
+\begin{proof}
+    Expanding $\partial_{k - 1}\partial_k [v_0, \dots, v_k]$ gives a sum of $(k - 2)$-simplices, each obtained by omitting two vertices
+    $v_i$ and $v_j$ with $j < i$. Each such face appears exactly twice in the double sum: once from omitting $v_i$ first and then $v_j$, and once in the reverse order, with signs
+    $(-1)^{i + j}$ and $(-1)^{i + j +1}$ respectively. The signs are opposite and the terms cancel. The cancellation holds over any field $\mathbb{F}$ because
+    $1 + (-1) = 0$.
+\end{proof}
+
+\begin{remark}
+    The identity $\partial^2 = 0$ encodes the fundamental geometric fact that the boundary of a boundary is emptY: every face of a simplex has a boundary that cancels with the boundaries of adjacent faces.
+    Algebraically, it says that $\mathrm{im} \partial_{k + 1} \subseteq \ker \partial_k$ for all $k$, which is the condition that makes homology well-defined.
+\end{remark}
+
+\begin{definition}[Chain Complex]
+    A \emph{chain complex} $(C_\bullet, \partial)$ over a field $\mathbb{F}$ is a sequence of $\mathbb{F}$-vector spaces and linear maps
+    $$ \cdots \xrightarrow{\partial_{k +1}} C_k \xrightarrow{\partial_k} C_{k - 1} \xrightarrow{\partial_{k - 1}} \cdots 
+    \xrightarrow{\partial_1} C_0 \xrightarrow{\partial_0} 0$$
+    satisfying $\partial_{k - 1} \circ \partial_k = 0$ for all $k$.
+\end{definition}
+
+\begin{example}
+    Let $K$ be the filled triangle with vertices $v_0, v_1, v_2$, edges $[v_0, v_1], [v_1, v_2], [v_0, v_2]$, and one $2$-simplex
+    $[v_0, v_1, v_2]$. The chain copmlex is
+    $$0 \to C_2(K ; \mathbb{F}) \xrightarrow{\partial_2} C_1(K ; \mathbb{F}) \xrightarrow{\partial_1} C_0(K; \mathbb{F}) \to 0$$
+    with $C_2(K ; \mathbb{F}) \cong \mathbb{F}$, $C_1(K ; \mathbb{F}) \cong \mathbb{F}^3$, and $C_0(K ; \mathbb{F}) \cong \mathbb{F}^3$. With edges ordered
+    $[v_0, v_1], [v_1, v_2], [v_0, v_2]$ as columns and vertices $v_0, v_1, v_2$ as rows, the matrix of $\partial_1$ over $\mathbb{F}$ is
+    $$[\partial_1] = \begin{pmatrix} -1&0&1\\1&-1&0\\0&1&1\end{pmatrix}.$$
+    The single $2$-simplex maps to $\partial_2[v_0, v_1, v_2] = [v_1, v_2] - [v_0, v_2] + [v_0, v_1]$.
+\end{example}
+
+\begin{example}
+    Triangulate $S^2$ as the bounadry of the octahedron: vertices at $\pm e_1, \pm e_2, \pm e_2 \in \mathbb{R}^3$, with $e_1, e_2, e_3$ the standard
+    basis vectors. The $8$ faces are triangles obtained by choosing one sign froim each coordinate; e.g., $[e_1, e_2, e_3], [-e_1, e_2, e_3], [e_1, -e_2, e_3]$, and so on, one per orthant.
+    This gives $|S_0| = 6$, $|S_1, = 12$, $|S_2| = 8$, and $\chi = 6 - 12 + 8 = 2$. The chain complex over $\mathbb{F}$ is
+    $$0 \to \mathbb{F}^8 \xrightarrow{\partial_2} \mathbb{F}^{12} \xrightarrow{\partial_1} \mathbb{F}^6 \to 0.$$
+\end{example}
+
+\begin{definition}[Quotient Vector Space]
+    Let $V$ be a vector space over a field $\mathbb{F}$ and $W \subseteq V$ a subspace. The \emph{quotient vector space} $V/W$ is the set
+    of cosets $\{ v + W : v \in V \}$, with scalar multiplication $c(v + W) = cv + W$ and addition
+    $(v_1 + W) + (v_2 + W) = (v_1 + v_2) + W$. Two vectors $v_1, v_2 \in V$ represent the same coset if and only if $v_1 - v_2 \in W$.
+\end{definition}
+
+\begin{remark}
+    The quotient $V/W$ is itself a vector space over $\mathbb{F}$, and
+    $$\dim (V / W) = \dim V - \dim W.$$
+    This is the first isomorphism theorem for vector spaces: the quotient map $V \to V/W$ is a surjective linear map with kernel $W$, so
+    $V/W \cong V/\ker$ has dimension $\dim V - \dim W$.
+\end{remark}
+
+\begin{definition}[Cycles and Boundaries]
+    Let $(C_\bullet, \partial)$ be the simplicial chain complex of $K$ over $\mathbb{F}$. The space of \emph{$k$-cycles} is
+    $Z_k(K; \mathbb{F}) = \ker \partial_k \subseteq C_k(K ; \mathbb{F}).$ The space of \emph{$k$-boundaries} is $B_k(K ; \mathbb{F})
+    = \mathrm{im} \partial_{k + 1} \subseteq C_k(K ; \mathbb{F})$. Since $\partial^2 = 0$, we have $B_k(K ; \mathbb{F}) \subseteq Z_k(K ; \mathbb{F})$, so
+    $B_k$ is a subspace of $Z_k$.
+\end{definition}
+
+\begin{definition}[Homology]
+    The \emph{$k$-th homology group} of $K$ with coefficients in $\mathbb{F}$ is the quotient vector space
+    $$H_k(K ; \mathbb{F}) = Z_k(K ; \mathbb{F}) / B_k(K ; \mathbb{F}) = \ker \partial_k / \mathrm{im} \partial_{k +1}.$$
+    Two cycles $z, z'$ are \emph{homologous} if $z - z' \in B_k(K ; \mathbb{F})$, i.e., if they differ by a boundary, they represent the same element of 
+    $H_k(K ; \mathbb{F}).$
+\end{definition}
+
+\begin{example}[$H_0$ and path components]
+    For any connected simplicial complex $K$, $H_0(K ; \mathbb{F}) \cong \mathbb{F}$, generated by the class of any vertex. More generally, $H_0(K ; \mathbb{F}) \cong \mathbb{F}^c$ where $c$ is the
+    number of path components of $K$. The proof sketch is as follows: every $0$-chain is an $\mathbb{F}$-linear combination of vertices. The image
+    $B_0 = \mathrm{im} \partial_1$ is spanned by differences $[v_j] - [v_i]$ over all edges $[v_i, v_j]$. In a connected complex, any two vertices
+    $v$ and $w$ are joined by a path, so $[v] - [w] \in B-0$: all vertices are homologous. Thus $H_0 = Z_0/B_0 \cong \mathbb{F}$, generated by the class of any vertex.
+\end{example}
+
+\begin{example}[$H_1(S^1)$]
+    Triangulate $S^1$ as $K = \{ \{ v_0 \}, \{ v_1 \}, \{ v_2 \}, \{ v_0, v_1 \}, \{ v_1, v_2 \}, \{ v_0, v_2 \} \}$. The chain 
+    $\gamma = [v_0, v_1] + [v_1, v_2] - [v_0, v_2]$ traverses all three edges consistently around the triangle. A direct computation
+    shows $\partial_1 \gamma = 0$, so $\gamma \in Z_1$. Moreover, $Z_1 = \mathrm{span} \{ \gamma \} \cong \mathbb{F}$ (any $1$-cycle is a scalar
+    multiple of $\gamma$, since the three edges form a single loop). Since $K$ has no $2$-simplices, $B_1 = \mathrm{im} \partial_2 = 0$. Hence 
+    $H_1(S^1; \mathbb{F}) = Z_1/0 \cong \mathbb{F}$, with $\gamma$ as a generator. This single generator captures the circular topology of $S^1$.
+\end{example}
+
+\begin{example}[$H_k$ of a filled triangle ($\cong D^2$)]
+    The \emph{closed disk} $D^2 = \{ (x, y) : x^2 + y^2 \leq 1 \}$ is triangulatted by the filled triangle $K$: one $2$-simplex
+    $[v_0, v_1, v_2]$, three edges, three vertices. $Z_1 = \ker \partial_1 = \mathrm{span} \{ \gamma \} \cong \mathbb{F}$ (same generator as above). 
+    $B_1 = \mathrm{im} \partial_2$: since $\partial_2[v_0, v_1, v_2] = \gamma$, we get $B_1 = \mathrm{span} \{ \gamma \}$. Hence 
+    $H_1 (K ; \mathbb{F}) = Z_1/B_1 = 0$: the loop $\gamma$ is a boundary of the $2$-chain $[v_0, v_1, v_2]$ and is therefore trivial in homology.
+    Also $Z_2 = \ker \partial_2 = 0$ because any nonzero multiple of $[v_0, v_1, v_2]$ has nonzero boundary, so $H_2(K ; \mathbb{F}) = 0$.
+\end{example}
+
+\begin{example}[$H_k(S^2)$]
+    Triangulate $S^2$ as the boundary of the tetrahedron $[v_0, v_1, v_2, v_3]$: four $2$-simplices, six edges, four vertices. Then
+    $H_0(S^2 ; \mathbb{F}) \cong F$ since $S^2$ is conneted. $H_1(S^2; \mathbb{F}) = 0$ since every loop bounds a disk; one verifies
+    $Z_1 = B_1$. $H_2(S^2;\mathbb{F}) \cong \mathbb{F}$, as it is generated by the fundamental class $[S^2] = [v_1, v_2, v_3] - [v_0, v_2, v_3] + 
+    [v_0, v_1, v_3] - [v_0, v_1, v_2]$, the coherently oriented sum of all four triangles. $H_k(S^2;\mathbb{F}) = 0$ for $k \geq 3$.
+\end{example}
+
+\begin{example}[$H_k(T^2)$]
+    Using the $3 \times 3$ grid triangulation,
+    $$H_0(T^2;\mathbb{F}) \cong \mathbb{F}, \quad H_1(T^2;\mathbb{F}) \cong \mathbb{F}^2, \quad H_2(T^2; \mathbb{F}) \cong \mathbb{F}, \quad H_k(T^2 ; \mathbb{F}) = 0 \text{\ for\ } k \geq 3.$$
+    The two generators of $H_1(T^2;\mathbb{F}) \cong \mathbb{F}^2$ correspond to the meridian and longitude loops; each is a $1$-cycle that does not bound a disk on $T^2$.
+    These Betti numbers hold for any field $\mathbb{F}$, since $T^2$ is orientable and has no torsion in its integer homology.
+\end{example}
+
+\begin{definition}[Betti Numbers]
+    The \emph{$k$-th Betti number} of a simplicial complex $K$ with coefficients in a field $\mathbb{F}$ is
+    $$\beta_k(K ; \mathbb{F}) = \dim_\mathbb{F} H_k(K;\mathbb{F}).$$
+    Since $H_k(K ; \mathbb{F}) = Z_k/B_k$ is a quotient of finite-dimensional spaces, $\beta_k = \dim Z_k - \dim B_k$.
+\end{definition}
+
+\begin{remark}[Computing Betti numbres by row reduction]
+    Choose an ordering of the $k$-simplices of $K$; this makes $C_k(K ; \mathbb{F}) \cong \mathbb{F}^{|S_k|}$ and represents $\partial_k$ as an
+    $|S_{k - 1}| \times |S_k|$ matrix $[\partial_k]$ over $\mathbb{F}$, wiht entry $[\partial_k]_{ij} = (-1)^l$ if the $j$-th $k$-simplex has the
+    $i$-th $(k - 1)$-simplex as its $l$-th face (after reordering), and $0$ otherwise.
+
+    Let $r_k = \mathrm{rank}_{\mathbb{F}}(\partial_k)$, computed by Gaussian elimination over $\mathbb{F}$. By rank-nullity applied to the linear map
+    $\partial_k: \mathbb{F}^{|S_k|} \to \mathbb{F}^{|S_{k - 1}}$:
+    $$\dim Z_k = \dim \ker \partial_k = |S_k| - r_k.$$
+    Since $B_k = \mathrm{im} \partial_{k + 1}$, we have $\dim B_k = r_{k + 1}$. Therefore:
+    $$\beta_k(K ; \mathbb{F}) = \dim Z_k - \dim B_k = \left( |S_k| - r_k \right) - r_{k + 1}.$$
+    The ranks $r_k$ are computed from the boundary matrices by row reduction over $\mathbb{F}$, which is standard Gaussian elimination with arithmetic in $\mathbb{F}$.
+\end{remark}
+
+\begin{remark}[Comparison with integer coefficients]
+    One can also work with $\mathbb{Z}$ coefficients, replacing vector spaces with abelian groups. The chain groups $C_k(K ; \mathbb{Z}) = \mathbb{Z}^{|S_k|}$
+    are free abelian groups, and the boundary maps are integer matrices. By the classification theorem for finitely generated abelian groups, any such group decomposes as
+    $$G \cong \mathbb{Z}^r \oplus \mathbb{Z}/d_1 \oplus \cdots \oplus \mathbb{Z}/d_s, \quad d_1 \mid d_2 \mid \cdots \mid d_s,$$
+    and the homology $H_k(K ; \mathbb{Z})$ has this form. The free rank $r = \beta_k(K ; \mathbb{Z})$ equals $\beta_k(K;\mathbb{Q})$, but the torsions
+    summands $\mathbb{Z}/d_i$ carry additional information not visible over $\mathbb{Q}$.
+
+    Over $\mathbb{F}_p$, the torsion is partially visible: $H_k(K ; \mathbb{F}_p)$ detects $p$-torsion in $H_k(K ; \mathbb{Z})$. For example,
+    $H_1(\mathbb{R}P^2;\mathbb{Z}) = \mathbb{Z}/2$, which is invisible over $\mathbb{Q}$ since $\mathbb{Z}/2 \otimes \mathbb{Q} = 0$, but visible over $\mathbb{F}_2$.
+    The torsion in $H_1$ of a non-orientable surface is the algebraic signature of non-orientability: the orientation-reversing loop is a cycle but not a boundary, yet twice it is.
+\end{remark}
+
+\begin{example}[Triangulation of $\mathbb{R}P^2$]
+    Label vertices $1$ through $6$. The following $10$ triangles give a triangulation of $\mathbb{R}P^2$:
+    $$\{ 1, 2, 6 \}, \{ 1, 2, 4\}, \{ 1, 3, 5\}, \{ 1, 3, 6\}, \{ 1, 4, 5\}, \{2, 3, 4 \}, \{2, 3, 5\}, \{2, 5, 6 \}, \{3, 4, 6\}, \{4, 5, 6\}.$$
+    This gives $|S_0 = 6, |S_1| = 15, |S_2| = 10$, and $|\chi = 6 - 15 + 10 = 1.$
+    Over $\mathbb{Q}$: row-reducing the boundary matrices over $\mathbb{Q}$ gives $r_1 = 5$, $r_2 = 9$, so $\beta_0 = 6 - 0 - 5 = 1$, $\beta_1 = 15 - 5 - 9 = 1$, but 
+    one verifiess that the apparent $1$-cycle generator is actually a rational boundary (the orientation-reversing loop is $2$-torsion, invisible over $\mathbb{Q}$). 
+    The correct ranks are $r_1 = 5$, $r_2 = 10$, yielding
+    $$H_0(\mathbb{R}P^2;\mathbb{Q})\cong \mathbb{Q}, \quad H_1(\mathbb{R}P^2;\mathbb{Q}) = 0, \quad H_k(\mathbb{R}P^2;\mathbb{Q}) = 0 \text{\ for\ } k \geq 2; \quad \chi = 1.$$
+    Over $\mathbb{F}_2$, orientations are irrelevant, so the boundary matrices have entries in $\{0, 1 \}$. Row reduction over $\mathbb{F}_2$ gives
+    $$H_0(\mathbb{R}P^2;\mathbb{F}_2) \cong \mathbb{F}_2, \quad H_1(\mathbb{R}P^2;\mathbb{F}_2) \cong \mathbb{F}_2, \quad H_2(\mathbb{R}P^2;\mathbb{F}_2) \cong \mathbb{F}_2; \quad \chi = 1 - 1 + 1 = 1.$$
+    The $\mathbb{F}_2$ computation detects the orientation-reversing loop and recovers the fundamental class that is absent over $\mathbb{Q}$.
+\end{example}
+
+\begin{definition}[Simplicial Map]
+    Let $K = (V_K, S_k)$ and $L = (V_L, S_L)$ be simplicial copmlexes. A \emph{simplicial map} $f: K \to L$ is a function $f:
+    V_k \to V_L$ on vertex sets such that for every simplex $\{ v_0, \dots, v_k \} \in S_K$, the image $\{ f(v_0), \dots, f(v_k) \}$ is a simplex in $S_L$
+    (possibly of lower dimension if some vertices coincide under $f$).
+\end{definition}
+
+\begin{definition}[Induced Map on Chains]
+    Let $f: K \to L$ be a simplicial map and $\mathbb{F}$ a field. Define the $\mathbb{F}$-linear map $f_\sharp : C_k(K ; \mathbb{F}) \to C_k(L;\mathbb{F})$ on oriented simplices
+    by
+    $$f_\sharp[v_0, \dots, v_k] = \begin{cases} [f(v_0), \dots, f(v_k)] & \text{if\ } f(v_0), \dots, f(v_k) \text{\ are\ distinct}, \\
+        0 & \text{if\ any\ two\ are\ equal, }\end{cases}$$
+        extended linearly to all chains.
+\end{definition}
+
+\begin{remark}
+    $f_\sharp$ sends cycles to cycles and boundaries to boundaries. Intuitively, a simplicial map carries a closed chain to a closed chain, and it sends
+    anything that bounds something to something that bounds something. This is what makes it possible to induce a map on homology.
+\end{remark}
+
+\begin{lemma}\label{lem:chainmap}
+    For any simplicial map $f: K \to L$, $\partial_k \circ f_\sharp = f_\sharp \circ \partial_k$ for all $k$.
+\end{lemma}
+\begin{proof}
+    It suffices to check on a generator $[v_0, \ldots, v_k]$. If some $f(v_j) = f(v_l)$ for $j \ne l$, then both sides are zero: 
+    $f_\sharp$ sends the simplex to $0$, and each face of $[v_0,\ldots,v_k]$ either collapses or produces a matching collapse in 
+    $f_\sharp(\partial_k[\ldots])$. Otherwise, the $f(v_i)$ are all distinct, and: \begin{align*} f_\sharp(\partial_k[v_0,\ldots,v_k]) &= f_\sharp\!\left(\sum_{i=0}^k (-1)^i [v_0,\ldots,\hat{v}_i,\ldots,v_k]\right) \\ &= \sum_{i=0}^k (-1)^i [f(v_0),\ldots,\widehat{f(v_i)},\ldots,f(v_k)] \\ &= \partial_k[f(v_0),\ldots,f(v_k)] \\ &= \partial_k(f_\sharp[v_0,\ldots,v_k]). \end{align*}
+\end{proof}
+
+\begin{proposition}\label{prop:induced}
+    Let $f: K \to L$ be a simplicial map and $\mathbb{F}$ a field. The linear map $f_\sharp$ sends cycles to cycles and boundaries to boundaries, so it induces a well-defined
+    $\mathbb{F}$-linear map
+    $$f_*: H_k(K;\mathbb{F}) \to H_k(L;\mathbb{F}), \quad [x] \mapsto [f_\sharp(z)]$$
+    for each $k \geq 0$. Furthermore,
+    \begin{enumerate}
+        \item $(\mathrm{id}_K)_* = \mathrm{id}_{H_k(K;\mathbb{F})}$ for all $k$: the identity map induces the identity on homology.
+        \item $(g \circ f)_* = g_* \circ f_*$ for composable simplicial maps $f, g$: the induced map respects composition.
+    \end{enumerate}
+\end{proposition}
+\begin{proof}
+    Cycles to cycles: if $\partial z = 0$, then $\partial(f_\sharp z) = f_\sharp(\partial z) = 0$ by Lemma \ref{lem:chainmap}.
+    Boundaries to boundaries: if $z = \partial w$, then $f_\sharp z = f_\sharp(\partial w) = \partial(f_\sharp w)$ by Lemma \ref{lem:chainmap}.
+    Well-definedness: if $z' = z + \partial w$, then $f_\sharp z' = f_\sharp z + \partial(f_\sharp w)$, so $[f_\sharp z'] = [f_\sharp z]$ in $H_k(L;\mathbb{F})$.
+    Properties 1. and 2. follow from $(\mathrm{id}_K)_\sharp = \mathrm{id}_{C_k(K;\mathbb{F})}$ and $(g \circ f)_\sharp = g_\sharp \circ f_\sharp$, which hold by definition.
+\end{proof}
+
+\begin{theorem}[Homology is a Topological Invariant]
+    If $|K|$ and $|L|$ are homemorphic polyhedra, then $H_k(K;\mathbb{F}) \cong H_k(L;\mathbb{F})$ for all
+    $k \geq 0$ and all fields $\mathbb{F}$.
+\end{theorem}
+
+\begin{theorem}[Euler-Poincar\'{e} Formula]
+    For any finite simplicial complex $K$ and any field $\mathbb{F}$,
+    $$\chi(K) = \displaystyle \sum\limits_{k \geq 0} (-1)^k |S_k| = \displaystyle \sum\limits_{k \geq 0 } (-1)^k \beta_k(K; \mathbb{F}),$$
+    where $\beta_k(K; \mathbb{F}) = \dim_\mathbb{F} H_k(K; \mathbb{F})$ is the $k$-th Betti number.
+\end{theorem}
+\begin{proof}
+    Let $n_k = |S_k|$ and $r_k = \dim_\mathbb{F} \mathrm{im}\ \partial_k = \mathrm{rank}_\mathbb{F}(\partial_k : C_k(K;\mathbb{F}) \to C_{k - 1}(K ; \mathbb{F}))$. By rank-nullity
+    over $\mathbb{F}$:
+    $$n_k = \dim \ker \partial_k + \dim \mathrm{im}\ \partial_k = \dim Z_k + r_k.$$
+    Since $\beta_k = \dim Z_k - \dim B_k = \dim Z_k - r_{k+1}$:
+    $$\displaystyle \sum (-1)^k \beta_k = \displaystyle \sum (-1)^k (\dim Z_k - r_{k + 1}) = \displaystyle \sum (-1)^k \dim Z_k - \displaystyle \sum (-1)^k r_{k + 1}.$$
+    Shifting the second index in the second sum and substituting $\dim Z_k = n_k - r_k$:
+    $$\displaystyle \sum (-1)^k \beta_k = \displaystyle \sum (-1)^k (n_k - r_k) + \displaystyle \sum (-1)^k r_k = \displaystyle \sum (-1)^k n_k = \chi(K).$$
+\end{proof}
+
+\begin{definition}[Wedge Sum]
+    The wedge sum $X \vee Y$ is formed by identifying one point of $X$ with one point of $Y$.
+\end{definition}
+
+\begin{definition}[Retraction]
+    Let $A \subseteq X$ be topological spaces. A \emph{retraction} of $X$ onto $A$ is a continuous map
+    $r: X \to A$ such that $r(a) = a$ for all $a \in A$, i.e. $r \circ \iota = \mathrm{id}_A$ where $\iota: A \hookrightarrow X$
+    is the inclusion map. If such a retraction exists, 
+    $A$ is called a \emph{retract} of $X$. A retraction "pulls" $X$ back to the subsapce $A$, leaving every point of $A$ fixed.
+\end{definition}
+
+\begin{lemma}\label{lem:no-retraction}
+    There is no retraction $r: D^2 \to S^1$.
+\end{lemma}
+\begin{proof}
+    Suppose for contradictino that $r: D^2 \to S^1$ is a retraction, so $r \circ \iota = \mathrm{id}_{S^1}$ where
+    $\iota: S^1 \hookrightarrow D^2$ is inclusion. Apply the induced map on $H_1( \cdot ; \mathbb{F})$ from Proposition~\ref{prop:induced}, which
+    satisfies $(g \circ f)_* = g_* \circ f_*$:
+    $$r_* \circ \iota_* = (r \circ \iota)_* = (\mathrm{id}_{S^1})_* = \mathrm{id}_{H_1(S^1;\mathbb{F})}.$$
+    But $H_1(D^2;\mathbb{F}) = 0$ since every loop in a disk bounds a disk of triangles, so
+    $i_* : H_1(S^1;\mathbb{F}) \to 0$ is the zero map. Then $r_* \circ \iota_* = 0$, while $\mathrm{id}_{H_1(S^1;\mathbb{F})}$ is the\
+    identity on $H_1(S^1;\mathbb{F}) \cong \mathbb{F} \neq 0$, a contradiction.
+\end{proof}
+
+\begin{remark}
+    This argument works in every dimension $n \geq 1$: there is no retraction $D^n \to S^{n-1}$, because
+    $H_{n-1}(D^n;\mathbb{F}) = 0$ while $H_{n-1}(S^{n-1};\mathbb{F}) \cong \mathbb{F} \neq 0$.
+\end{remark}
+
+\begin{theorem}[Brouwer's Fixed Point Theorem]
+    Every continuous map $f: D^2 \to D^2$ has a fixed point: there exists $x \in D^2$ with $f(x) = x$.
+\end{theorem}
+
+\begin{proof}
+    Suppose for contradiction that $f(x) \neq x$ for all $x \in D^2$. Define $r: D^2 \to S^1$ as follows: for each
+    $x \in D^2$, draw the ray starting at $f(x)$, passing through $x$, and continuing until it meets $S^1 = \partial D^2$. Let $r(x)$ be that inversion point.
+    Explicitly, $r(x) = x + t(x)(x - f(x))$ where $t(x) \geq 0$ is the unique non-negative real number such that $\| x + t(x)(x - f(x)) \| = 1$. 
+    To find $t(x)$, set $v = x - f(x) \neq 0$ and expand:
+    $$\| x + tv \|^2 = \| x \|^2 + 2t \langle x, v \rangle + t^2 \| v \|^2 = 1.$$
+    This is a quadratic in $t$ with positive leading coefficient $\|v \|^2 > 0$ and with value $\|x^2 \| - 1 \leq 0$ at
+    $t = 0$ since $x \in D^2$. By the quadratic formula, there is a unique non-negative root $t(x)$, which varies continuously
+    as $x$ and $f(x)$ vary. Hence $r$ is continuous. If $x \in S^1$, then $\| x \| = 1$, so $t = 0$ is itself the non-negative root and $r(x) = x$.
+    Thus $r$ is a retraction of $D^2$ onto $S^1$, contradicting Lemma \ref{lem:no-retraction}.
+\end{proof}
+
+\begin{remark}
+    The same proof works in every dimension: every continuous $f: D^n \to D^n$ has a fixed point. The only change is replacing
+    $H_1$ with $H_{n - 1}$ in the no-retraction argument. Further, $D^n$ must be compact.
+\end{remark}
+
+\begin{corollary}
+    Every continuous map $f: C \to C$ from a compact convex subset $C \subseteq \mathbb{R}^n$ to itself has a fixed point.
+\end{corollary}
+\begin{proof}
+    Any compact convex set $C \subseteq \mathbb{R}^n$ is homeomorphic to a closed disk $D^k$ for some $k$ or to a point if $C$ is a single point.
+    The theorem applied to the conjugated map gives a fixed point of $f$.
+\end{proof}
+
+\begin{example}[Intermediate Value Theorem]
+    The one-dimensional version of Brouwer's fixed point theorem implies the intermediate value theorem:
+    if $f: [0, 1] \to [0, 1]$ is continuous, then $f$ has a fixed point. Indeed, $g(x) = f(x) - x$ satisfies
+    $g(0) = f(0) \geq 0$ and $g(1) = f(1) - 1 \leq 0$, so $g9c) = 0$ for some $c \in [0, x]$ by the intermediate value theorem, 
+    i.e. $f(c) = c$ is a fixed point.
+\end{example}

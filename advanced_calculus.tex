@@ -1,0 +1,1195 @@
+\chapter{Advanced Calculus I} 
+
+\section{The Real Numbers}
+\begin{remark}
+For now, we will think of the real numbers $\mathbb{R}$ as the set of all rational numbers as well as irrational numbers. Later, we will construct the real numbers rigorously.
+\end{remark}
+
+Like the rationals, the real numbers are ordered. That is, for any two real numbers $ x, y \in \mathbb{R} $, one and only one of the following is true: $ x < y $, $ x = y $, or $ x > y $.
+
+\begin{theorem}[Triangle Inequality]
+For any real numbers $ x, y \in \mathbb{R} $, we have
+\[ |x + y| \leq |x| + |y|. \]
+\end{theorem}
+\begin{proof}
+We have
+\[|x + y|^2 = (x + y)^2 = x^2 + 2xy + y^2 \leq x^2 + 2|x||y| + y^2 = (|x| + |y|)^2.\]
+Taking the square root of both sides gives the desired result.
+\end{proof}
+\begin{corollary}[Reverse Triangle Inequality]
+For any real numbers $ x, y \in \mathbb{R} $, we have
+\[ ||x| - |y|| \leq |x - y|. \]
+\end{corollary}
+\begin{proof}
+By the triangle inequality, we have
+\[ |x| = |(x - y) + y| \leq |x - y| + |y| \implies |x| - |y| \leq |x - y|. \]
+Swapping the roles of $ x $ and $ y $ gives
+\[ |y| - |x| \leq |y - x| = |x - y|. \]
+Combining these two inequalities gives the desired result.
+\end{proof}
+
+\begin{definition}[Bounded Set]
+A set $ S \subseteq \mathbb{R} $ is said to be \emph{bounded above} if there exists a real number $ c \in \mathbb{R} $ such that for all $ x \in S $, $ x \leq c $. 
+The number $ c $ is called an \emph{upper bound} of $ S $. Similarly, the set $ S $ is said to be \emph{bounded below} if there exists a real number $ d \in \mathbb{R} $ such that for all $ x \in S $, $ x \geq m $. 
+The number $ d $ is called a \emph{lower bound} of $ S $. If a set is both bounded above and bounded below, it is said to be \emph{bounded}.
+\end{definition}
+
+\begin{definition}[Supremum]
+Let $ S \subseteq \mathbb{R} $ be a non-empty set that is bounded above. The \emph{supremum} (or least upper bound) of $ S $, denoted by $ \sup S $, is the smallest real number that is an upper bound of $ S $. That is, $ c = \sup S $ if  
+\begin{enumerate}
+    \item For all $ x \in S $, $ x \leq c $.
+    \item If $ b $ is any upper bound of $ S $, then $ c \leq b $.
+\end{enumerate}
+\end{definition}
+
+\begin{axiom}[Completeness of the Real Numbers]
+Every non-empty set $ S \subseteq \mathbb{R} $ that is bounded above has a supremum in $ \mathbb{R} $.
+\end{axiom}
+
+\begin{theorem}
+    Suppose $ S \subseteq \mathbb{R} $ is non-empty and bounded below. Then there
+    exists a largest lower bound of S in $ \mathbb{R} $.
+\end{theorem}
+\begin{proof}
+    Let $ S \subseteq \mathbb{R} $ be non-empty and bounded below. define
+    $ T = \{y \in \mathbb{R} \mid y = -x, x \in S\} $. Since $ S $ is bounded below,
+    $\exists b \in \mathbb{R}\, \forall x \in S\; b \leq x $. Then $ \forall x \in S\; -x \leq -b $. 
+    Therefore $ \forall y \in T\; y \leq -b $, so $ T $ is bounded above. By the axiom of completeness, 
+    $ \exists z \in \mathbb{R}\; z = \sup T $. Since $z$ is a supremum, we have 
+    $ \forall y \in T\; z \geq y $, or equivalently $ \forall x \in S\; z \geq -x $, which implies
+    $ \forall x \in S\; -z \leq x $. Thus, $ -z $ is a lower bound of $ S $. Now, suppose that c is 
+    any other lower bound for $ S $ with $ c \neq -z $. Then $ c \leq x\; \forall x \in S $, or 
+    $ y \leq -c\; \forall y \in T $. Hence, $ -c $ is an upper bound for $ T $. Then $ -c > \sup T = z $, or
+    $ C < -z $. Hence, any other lower bound $ c $ of $ S $ satisfies $ c \leq -z $. Therefore, $ -z $ is the largest lower bound of $ S $.
+\end{proof}
+
+\begin{definition}[Infimum]
+Let $ S \subseteq \mathbb{R} $ be a non-empty set that is bounded below. The \emph{infimum} (or greatest lower bound) of $ S $, denoted by $ \inf S $, is the largest real number that is a lower bound of $ S $. That is, $ d = \inf S $ if  
+\begin{enumerate}
+    \item For all $ x \in S $, $ x \geq d $.
+    \item If $ b $ is any lower bound of $ S $, then $ d \geq b $.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Maximum and Minimum]
+    Let $ S \subseteq \mathbb{R} $ be non-empty. If $ S $ is bounded above and
+    $\sup S \in S$, then $ \max S = \sup S $ is called the \emph{maximum} of $ S $.
+    If $ S $ is bounded below and $ \inf S \in S $, then $ \min S = \inf S $ is called the \emph{minimum} of $ S $.
+    Otherwise, we say that $ S $ has no maximum or no minimum, respectively.
+\end{definition}
+
+\begin{lemma}
+Let $A \subseteq \mathbb{R}$ be nonempty and let $s \in \mathbb{R}$ be an upper bound for $A$.
+Then
+\[
+s = \sup A
+\quad \iff \quad
+\forall \varepsilon > 0 \; \exists x \in A\; s - \varepsilon < x.
+\]
+\end{lemma}
+
+\begin{proof}
+($\Rightarrow$)
+We prove by contraposition. Suppose
+$
+\exists \varepsilon > 0\,\forall x \in A\; x \le s - \varepsilon.
+$
+Then $s - \varepsilon$ is an upper bound for $A$.
+Since $s - \varepsilon < s$, it follows that $s$ is not the least upper bound of $A$.
+Hence $s \ne \sup A$.
+\medskip
+
+($\Leftarrow$)
+Suppose that $s$ is an upper bound for $A$ and that $\newline$
+$
+\forall \varepsilon > 0 \, \exists x \in A\; s - \varepsilon < x.
+$
+Assume for contradiction that $s$ is not the supremum of $A$.
+Then there exists an upper bound $k$ of $A$ such that $k < s$.
+Let $\varepsilon = s - k > 0$.
+By assumption, $\exists x \in A\; s - \varepsilon < x$.
+But $s - \varepsilon = k$, so $k < x$, contradicting the fact that $k$ is an upper bound of $A$.
+Therefore, $s = \sup A$.
+\end{proof}
+
+\begin{theorem}[Nested Interval Property]
+    For each $ n \in \mathbb{N} $, let $ I_n = [a_n, b_n] $ be a closed interval in $ \mathbb{R} $.
+    Suppose that $\forall n \in \mathbb{N}\; I_{n+1} \subseteq I_n $. 
+    Then $\bigcap\limits_{n\in\mathbb{N}} I_n \neq \varnothing$.
+\end{theorem}
+\begin{proof}
+Since $I_{n+1} \subset I_n$ for all $n \in \mathbb{N}$, we have $a_{n+1} \ge a_n$ for all $n \in \mathbb{N}$ and $b_{n+1} \le b_n$ for all $n \in \mathbb{N}$. Thus the sequence $(a_n)$ is increasing. Moreover, since $a_n \le b_n$ for all $n \in \mathbb{N}$, the sequence $(a_n)$ is bounded above. Hence, by completeness, $(a_n)$ has a supremum.
+Let $s = \sup a_n$. By definition of supremum, we have $s \ge a_n$ for all $n \in \mathbb{N}$. Assume for contradiction that $s > b_k$ for some $k \in \mathbb{N}$. Set $\varepsilon = s - b_k > 0$. Since $s$ is the supremum of $(a_n)$, there exists $j \in \mathbb{N}$ such that $s - \varepsilon < a_j$. 
+Then $a_j > s - (s - b_k) = b_k$,which contradicts the fact that $a_j \le b_j \le b_k$. Therefore, $s \le b_n$ for all $n \in \mathbb{N}$.
+We conclude that $a_n \le s \le b_n$ for all $n \in \mathbb{N}$, and hence $s \in [a_n, b_n]$ for all $n \in \mathbb{N}$.
+\end{proof}
+
+\begin{theorem}[Archimedean Property of $\mathbb{R}$]
+    The following two equivalent statements are true:
+    \begin{enumerate}
+    \item $\forall c \in \mathbb{R}^+\, \exists n \in \mathbb{N}\; n > c$
+    \item $\forall \varepsilon > 0\, \exists n \in \mathbb{N}\; \frac{1}{n} < \varepsilon$
+    \end{enumerate}
+\end{theorem}
+
+\begin{definition}[Dense]
+A set $S \subseteq \mathbb{R}$ is dense in $\mathbb{R}$ if $\forall a,b \in \mathbb{R}$ with $a < b$ $\exists s \in S\; s \in (a, b)$
+\end{definition}
+
+\begin{theorem}
+    $\mathbb{Q}$ is dense in $\mathbb{R}$
+\end{theorem}
+\begin{proof}
+Let $a,b \in \mathbb{R}$ with $a < b$. Then $b - a > 0$. Define $c = b-a$. By the Archimedean property, 
+$\exists n \in \mathbb{N} \; n > \frac{1}{c}$. Then $nc > 1$ which exapnds to $bn - an > 1$. Note that this means 
+$bn > 1 + an$. Consider $an$. There is an integer $m$ with $m \leq an < m+1$. Dividing through by $n$, we have 
+$\frac{m+1}{n} > a$, but also $m+1 \leq an+1$, so $\frac{m+1}{n} \leq \frac{an+1}{n} < \frac{bn}{n} = b$, so we have
+$a < \frac{m+1}{n} < b$, thus the claim is proven.
+\end{proof}
+
+\begin{proposition}
+    There exists a real number $\alpha$ such that $\alpha^2 = 2$.
+\end{proposition}
+\begin{proof}
+Define the set $S = \{x \in \mathbb{R} \mid x^2 < 2\}$. Note that $S$ is nonempty since
+$1 \in S$, and $S$ is bounded above since $2$ is an upper bound. By completeness of
+$\mathbb{R}$, the set $S$ has a least upper bound. Let $\alpha = \sup S$.
+
+We claim that $\alpha^2 = 2$. Suppose for contradiction that $\alpha^2 < 2$. Then
+$2 - \alpha^2 > 0$. Choose $\varepsilon > 0$ such that $(\alpha + \varepsilon)^2 < 2$.
+This is possible since $(\alpha + \varepsilon)^2 = \alpha^2 + 2\alpha\varepsilon +
+\varepsilon^2$, and the right-hand side can be made less than $2$ by choosing
+$\varepsilon$ sufficiently small. Then $\alpha + \varepsilon \in S$, contradicting
+the fact that $\alpha$ is an upper bound of $S$.
+
+Next, suppose that $\alpha^2 > 2$. Then $\alpha^2 - 2 > 0$. Choose $\varepsilon > 0$
+such that $(\alpha - \varepsilon)^2 > 2$. Then $\alpha - \varepsilon$ is an upper
+bound for $S$, contradicting the fact that $\alpha$ is the least upper bound of $S$.
+
+Both cases lead to contradictions. Therefore, $\alpha^2 = 2$, and the claim follows.
+\end{proof}
+
+\begin{theorem}
+$\mathbb{R}\setminus\mathbb{Q}$ is dense in $\mathbb{R}$
+\end{theorem}
+\begin{proof}
+Let $a,b \in \mathbb{R}$ with $a<b$. We must show that there exists an irrational
+number $x$ such that $a<x<b$.
+
+First suppose that $0 \notin (a,b)$. Then either $0<a<b$ or $a<b<0$, so the interval
+$(a,b)$ lies entirely on one side of $0$. Since the rational numbers are dense in
+$\mathbb{R}$, there exists $q \in \mathbb{Q}$ such that
+$\frac{a}{\sqrt{2}} < q < \frac{b}{\sqrt{2}}$. Define $x = q\sqrt{2}$.
+
+Since $\sqrt{2}$ is irrational and $q \neq 0$, it follows that $x$ is irrational.
+Multiplying the inequality by $\sqrt{2}$ gives $a < q\sqrt{2} < b$, so $x \in (a,b)$.
+
+Now suppose that $0 \in (a,b)$. Choose $a'$ such that $0<a'<b$. By the previous case,
+there exists an irrational number $x$ such that $a'<x<b$. Since $a<a'<x<b$, we have
+$x \in (a,b)$.
+
+In both cases, there exists an irrational number in the interval $(a,b)$. Therefore,
+the irrational numbers are dense in $\mathbb{R}$.
+\end{proof}
+
+\begin{definition}[Cardinality]
+Given two sets $A$ and $B$, we say that $A$ has the same \emph{cardinality} as $B$ if we can find a bijection $f: A \to B$. We write $A ~ B$.
+\end{definition}
+
+\begin{definition}[Countable]
+A set that has the same cardinality as $\mathbb{N}$ is said to be countable. An infinite set that is not countable is said to be uncountable.
+\end{definition}
+
+\begin{remark}
+This is equivalent to saying we can list the elements of $A$ as ${a_1, a_2, \dots}$ where every element of $A$ appears at some finite position in the list.
+\end{remark}
+
+\begin{proposition}
+The set of rational numbers $\mathbb{Q}$ is countable.
+\end{proposition}
+
+\begin{proof}
+Define $A_1 = \{0\}$. For each integer $n \ge 2$, define
+$$A_n = \left\{\pm \frac{p}{q} \mid p,q \in \mathbb{N},\ \gcd(p,q)=1,\ p+q=n\right\}.$$
+
+We claim that $\mathbb{Q} = \bigcup\limits_{n=1}^\infty A_n$ and that the sets $A_n$ are
+pairwise disjoint.
+
+First, let $r \in \mathbb{Q}$. If $r=0$, then $r \in A_1$. Otherwise, write
+$r = \pm \frac{p}{q}$ in lowest terms with $p,q \in \mathbb{N}$ and $\gcd(p,q)=1$.
+Then $p+q=n$ for some $n \ge 2$, so $r \in A_n$. Hence
+$\mathbb{Q} \subset \bigcup\limits_{n=1}^\infty A_n$. The reverse inclusion is clear by
+construction, so $\mathbb{Q} = \bigcup\limits_{n=1}^\infty A_n$.
+
+Next, suppose $x \in A_m \cap A_n$. Then $x=\pm \frac{p}{q}$ for some relatively
+prime $p,q \in \mathbb{N}$ with $p+q=m$ and $p+q=n$. Hence $m=n$, showing that the
+sets $A_n$ are pairwise disjoint.
+
+For each $n \in \mathbb{N}$, the set $A_n$ is finite since there are only finitely
+many pairs $(p,q) \in \mathbb{N}^2$ with $p+q=n$. Therefore $\mathbb{Q}$ is a
+countable union of finite sets, and hence is countable.
+\end{proof}
+
+\begin{proposition}
+The set of real numbers $\mathbb{R}$ is uncountable.
+\end{proposition}
+\begin{proof}
+Suppose, for contradiction, that $\mathbb{R}$ is countable. Then we may list all real numbers as a sequence
+$\mathbb{R} = \{x_1, x_2, x_3, \dots\}$.
+We will construct a sequence of closed intervals $\{[a_n,b_n]\}_{n=1}^\infty$ such that:
+\begin{enumerate}
+    \item $[a_{n+1}, b_{n+1}] \subset [a_n, b_n]$ for all $n$,
+    \item $x_n \notin [a_n, b_n]$ for each $n$,
+    \item $b_n - a_n \to 0$ as $n \to \infty$.
+\end{enumerate}
+Start by choosing a closed interval $[a_1,b_1]$ such that $x_1 \notin [a_1,b_1]$.
+Assume $[a_n,b_n]$ has been constructed. Since $[a_n,b_n]$ is an interval and contains infinitely many points, we may choose a closed subinterval
+\[
+[a_{n+1},b_{n+1}] \subset [a_n,b_n]
+\]
+such that $x_{n+1} \notin [a_{n+1},b_{n+1}]$ and $b_{n+1}-a_{n+1} \le \frac{1}{2}(b_n-a_n)$.
+Thus, the intervals are nested and their lengths tend to zero.
+By the Nested Interval Property, there exists a point
+\[
+x \in \bigcap\limits_{n=1}^\infty [a_n,b_n].
+\]
+However, by construction, $x \neq x_n$ for every $n \in \mathbb{N}$, since $x_n \notin [a_n,b_n]$.
+This contradicts the assumption that $\{x_n\}$ enumerates all real numbers.
+Therefore, $\mathbb{R}$ is uncountable.
+\end{proof}
+
+\section{Sequences}
+\begin{definition}[Sequence]
+A \emph{sequence} of real numbers is a function $a: \mathbb{N} \to \mathbb{R}$ where we denote
+$a(n)$ as $a_n$.
+\end{definition}
+
+We often denote a sequence by $\left(a_n\right)$, where $a_n$ is the $n$th term of the seuqnce. Here, $n$ is called the index.
+
+\begin{definition}[Convergence]
+A sequence $(a_n)$ converges to $a \in \mathbb{R}$ if 
+$$\forall \varepsilon > 0 \; \exists N \in \mathbb{N} \; \forall n \geq N \;\; \left|a_n - a\right| < \varepsilon$$
+\end{definition}
+
+To indicate that $a_n$ converges to $a$, we can write either of $\lim a_n = a$, $(a_n) \to a$, or $\lim\limits_{n \to \infty} a_n = a$.
+
+\begin{definition}[$\varepsilon$-Neighborhood]
+    Given $a \in \mathbb{R}$ and $\varepsilon > 0$, then $$V_{\varepsilon}(a) = \{ x \in \mathbb{R} \mid \left|x - a \right| < \varepsilon \}$$ is called
+    the \emph{$\varepsilon$-neighorhood} of $a$.
+\end{definition}
+
+From this definition, we can construct an alternate definition for convergence.
+
+\begin{definition}[Convergence ($\varepsilon$-neighborhood)]
+    A sequence $(a_n)$ converges to $a$ if every $\varepsilon$-neighborhood of $a$ contains all but finitely many terms of $(a_n)$.
+\end{definition}
+
+\begin{definition}[Divergence]
+    Any sequence $(a_n)$ which does not converge to any real number is said to \emph{diverge}.
+\end{definition}
+
+\begin{definition}[Bounded Sequence]
+    A sequence $(a_n)$ is said to be \emph{bounded} if 
+    $$\exists M > 0 \; \forall n \in \mathbb{N} \;\; |a_n| \leq M$$
+\end{definition}
+
+\begin{theorem}
+Every convergent sequence is bounded.
+\end{theorem}
+\begin{proof}
+Let $(a_n)$ converge to $a \in \mathbb{R}$. Let $\varepsilon = 1$. Then $\exists N \in \mathbb{N} \; \forall n \geq N \;\; |a_n - a| < 1$.
+Note that $\forall n \geq N \;\; |a_n| - |a| \leq |a_n - a| < 1$, so $|a_n| < |a| + 1$. Set $M = \max\{|a|+1, |a_1|, \dots, |a_{n-1}|\}$. Then
+$\forall n \in \mathbb{N} \;\; |a_n| \leq M$. Thus $(a_n)$ is bounded.
+\end{proof}
+
+\subsection*{Algebraic Limit Theorems}
+\begin{theorem} 
+Let $(a_n) \to a$ and $(b_n) \to b$. Then $(a_n + b_n) \to a + b$.
+\end{theorem}
+\begin{proof}
+Let $(a_n) \to a$ and $(b_n) \to b$. Let $\varepsilon > 0$. Then $\exists N_1 \in \mathbb{N} \; \forall n \geq N_1 \;\; |a_n - a| < \frac{\varepsilon}{2}$. Further,
+$\exists N_2 \in \mathbb{N} \; \forall n \geq N_2 \;\; |b_n - b| < \frac{\varepsilon}{2}$. Let $N = \max\{N_1, N_2 \}$. Then
+$\forall n \geq N \;\; |a_n - a| + |b_n - b| < \varepsilon$. But by the triangle inequality, $|a_n - a + b_n - b| \leq |a_n - a| + |b_n - b|$.
+Thus $\forall \varepsilon > 0 \; \exists N \in \mathbb{N} \; \forall n \geq N \;\; |(a_n + b_n) - (a + b)|$. Hence
+$(a_n + b_n) \to a+b$.
+\end{proof}
+
+\begin{lemma}
+Suppose $(a_n) \to a$. Then for any $c \in \mathbb{R}$, $(ca_n) \to ca$.
+\end{lemma}
+\begin{proof}
+Suppose $(a_n) \to a$. Let $\varepsilon > 0$. 
+
+Suppose $c = 0$. Then $|ca_n - 0| = |0| < \varepsilon$, so if $N = 1$,
+then $\forall n \geq N, \;\; |ca_n - 0| < \varepsilon$.
+
+Suppose $c \neq 0$. Choose $N \in \mathbb{N}$ such that $\forall n \geq N \;\; |a_n - a| < \frac{\varepsilon}{|c|}$.
+Then $\forall n \geq N \;\; |c||a_n - a| = |ca_n - ca| < \varepsilon$, so $(ca_n) \to ca$.
+\end{proof}
+
+\begin{lemma}
+Suppose $(a_n) \to 0$ and $(b_n) \to 0$. Then $(a_nb_n) \to 0$.
+\end{lemma}
+\begin{proof}
+Suppose $(a_n) \to 0$ and $(b_n) \to 0$. Then $\exists N_1 \in \mathbb{N} \; \forall n \geq N_1 \;\; |a_n| < \sqrt{\varepsilon}$, and 
+$\exists N_2 \in \mathbb{N} \; \forall n \geq N_2 \;\; |b_n| < \sqrt{\varepsilon}$. Then let $N = \max\{N_1, N_2\}$. Then
+$\forall n \geq N \;\; |a_nb_n - 0| = |a_nb_n| = |a_n||b_n| < \varepsilon$. Hence $(a_nb_n) \to 0$.
+\end{proof}
+
+\begin{lemma}
+A sequence $(c_n) \to c$ if and only if $(c_n - c) \to 0$.
+\end{lemma}
+\begin{proof}
+Since $|c_n - c| < \varepsilon$ is exactly the same condition as $|(c_n - c) - 0| < \varepsilon$, the claim follows.
+\end{proof}
+
+\begin{theorem}
+Let $(a_n) \to a$ and $(b_n) \to b$. Then $(a_nb_n) \to ab$.
+\end{theorem}
+\begin{proof}
+Let $(a_n) \to a$ and $(b_n) \to b$. Let $\alpha_n = a_n - a$ for each $n$. Similarly, let $\beta_n = b_n - b$.
+By Lemma~10.2.11, $(\alpha_n) \to 0$ and $(\beta_n) \to 0$. By Lemma~10.2.10, this implies $(\alpha_n\beta_n) \to 0$.
+Note that $$a_nb_n - ab = (\alpha_n + a)(\beta_n + b) - ab = \alpha_n\beta_n + a\beta_n + b\alpha_n + ab - ab = \alpha_n\beta_n + a\beta_n + b\alpha_n.$$
+Then by Theorem~10.2.8, 
+$$\lim (a_nb_n - ab) = \lim (\alpha_n\beta_n + a\beta_n + b\alpha_n) = \lim \alpha_n\beta_n + \lim a\beta_n + \lim b\alpha_n.$$
+By Lemma~10.2.9, $(a\beta_n) \to 0$ and $(b\alpha_n) \to 0$ since $(\beta_n) \to 0$ and $(\alpha_n) \to 0$. Recall that $(\alpha_n\beta_n) \to 0$. Then
+$$\lim (a_nb_n - ab) = 0.$$
+By Lemma~10.2.11, this implies that $(a_nb_n) \to ab$, as claimed.
+\end{proof}
+
+\begin{proposition}
+Suppose $(b_n) \to b$, where $b_n \neq 0$ for all $n$ and $b \neq 0$.
+Then $\left(\frac{1}{b_n}\right) \to \frac{1}{b}$.
+\end{proposition}
+
+\begin{proof}
+Let $(b_n) \to b$, where $b_n \neq 0$ for all $n$ and $b \neq 0$. Let $\varepsilon > 0$. Observe that
+$\left|\frac{1}{b_n} - \frac{1}{b}\right| = \frac{|b_n-b|}{|b_n||b|}$. Also observe that since $(b_n) \to b$, 
+given $\hat{\varepsilon} = \frac{|b|}{2} > 0$, $\exists N_1 \in \mathbb{N} \; \forall n \geq N_1 \;\; |b_n - b| < \hat{\varepsilon}$.
+Then by the inverse triangle inequality, $\left| |b_n| - |b| \right| \leq |b_n - b| < \frac{|b|}{2}$ whenever $n \geq N_1$. Then
+$-\frac{|b|}{2} < |b_n| - |b| < \frac{|b|}{2}$. So $\frac{|b|}{2} < |b_n|$, or $\frac{2}{|b|} > \frac{1}{|b_n|}$ whenver $n \geq N_1$.
+Then we can write 
+$$\forall n \geq N_1 \;\; \left| \frac{1}{b_n} - \frac{1}{b} \right| \leq \frac{|b_n-b|}{|b_n||b|} < \frac{2|b_n-b|}{|b||b|} = \frac{2}{|b|^2}|b_n - b|.$$
+Let $N_2 \in \mathbb{N}$ such that $\forall n \geq N_2 \;\; |b_n - b| < \frac{\varepsilon |b|^2}{2}$, which is possible since $(b_n) \to b$.
+Let $N = \max{N_1, N_2}$. Then
+$$\forall n \geq N \;\; \left| \frac{1}{b_n} - \frac{1}{b} \right| < \frac{2}{|b|^2}|b_n - b| < \frac{2}{|b|^2}\frac{\varepsilon |b|^2}{2} = \varepsilon .$$
+This concludes the proof.
+\end{proof}
+
+\begin{theorem}
+    Let $(a_n) \to a$ and $(b_n) \to b$ with $b_n \neq 0$ for all $n$ and $b \neq 0$. Then
+    $\left( \frac{a_n}{b_n} \right) \to \frac{a}{b}$.
+\end{theorem}
+
+\begin{proof}
+We can write $\frac{a_n}{b_n}$ as $a_n\frac{1}{b_n}$ for all $n$. By Theorem~10.2.12 and Proposition~10.2.13, $\lim a_n\frac{1}{b_n} = a\frac{1}{b}$.
+Therefore, $\left( \frac{a_n}{b_n} \right) \to \frac{a}{b}$.
+\end{proof}
+
+\subsection*{Order Limit Theorems}
+\begin{theorem}
+Suppose $(a_n) \to a$. If $a_n \geq 0$ for all $n \in \mathbb{N}$, then $a \geq 0$.
+\end{theorem}
+\begin{proof}
+Suppose $(a_n) \to a$ with $a_n \geq 0$ for all $n \in \mathbb{N}$. Assume on the contrary that $a < 0$. Choose $\varepsilon = \frac{-a}{2}$.
+Then $\exists N \in \mathbb{N} \; \forall n \geq N \;\; |a_n - a| < -\frac{a}{2}$. Then $\frac{a}{2} < a_n - a < -\frac{a}{2}$. Then
+$a_n < \frac{a}{2} < 0$, a contradiction. Hence $a \geq 0$.
+\end{proof}
+\begin{theorem}
+Suppose $(a_n) \to a$ and $(b_n) \to b$. If $a_n \leq b_n$ for all $n \in \mathbb{N}$, then $a \leq b$. 
+\end{theorem}
+\begin{proof}
+Suppose $(a_n) \to a$ and $(b_n) \to b$, with $a_n \leq b_n$ for all $n \in \mathbb{N}$. Then $b_n - a_n \geq 0$ for all $n \in \mathbb{N}$. Note that by the algebraic limit theorems,
+we have that $(b_n - a_n) \to b - a$. By Theorem~10.2.15, we have that $b - a \geq 0$. Hence $a \leq b$.
+\end{proof}
+\begin{theorem}
+Suppose $(a_n) \to a$ and $(b_n) \to b$. If there exists $c \in \mathbb{R}$ for which $c \leq b_n$ for all $n \in \mathbb{N}$, then $c \leq b$. Similarly, if
+there exists $c \in \mathbb{R}$ for which $c \geq a_n$ for all $n \in \mathbb{N}$, then $c \geq a$.
+\end{theorem}
+\begin{proof}
+Suppose $(a_n) \to a$ and $(b_n) \to b$. Define $c_n = c$ for all $n \in \mathbb{N}$. It follows that $(c_n) \to c$.
+
+If $c \leq b_n$ for all $n \in \mathbb{N}$, then $c_n \leq b_n$. Then by Theorem~10.2.16, $c \leq b$.
+
+If $c \geq a_n$ for all $n \in \mathbb{N}$, then $c_n \geq a_n$. Then by Theorem~10.2.16, $c \geq a$.
+\end{proof}
+
+\begin{theorem}[Uniqueness of Limits]
+    The limit of a sequence, if it exists, is unique.
+\end{theorem}
+
+\begin{proof}
+    Let $(a_n)$ be a sequence. Let $a, a' \in \mathbb{R}$ be such that $(a_n) \to a$ and $(a_n) \to a'$.
+    Then $\exists N_1 \in \mathbb{N} \; \forall n \geq N_1 \;\; |a_n - a| \leq \frac{\varepsilon}{2}$ and
+    $\exists N_2 \in \mathbb{N} \; \forall n \geq n_2 \;\; |a_n - a'| \leq \frac{\varepsilon}{2}$. Then let $N = \max\{N_1, N_2\}$.
+    Then $\forall n \geq N \;\; |a-a'|=|a - a_n + a_n - a'| \leq |a_n - a| + |a_n - a'| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon$.
+    Then the sequence that is identically $a - a'$ converges to $0$, and since $a - a'$ is constant, it follows that
+    $a - a' = 0$, or $a = a'$.
+\end{proof}
+
+\begin{theorem}[Squeeze Theorem]
+    Let $(x_n), (y_n), (z_n)$ be sequences. If $x_n \leq y_n \leq z_n$ for all $n \in \mathbb{N}$ and if $\lim x_n = \lim z_n = \ell$, 
+    then $\lim y_n = \ell$.
+\end{theorem}
+\begin{proof}
+    Let $(x_n), (y_n), (z_n)$ be sequences with $x_n \leq y_n \leq z_n$ for all $n \in \mathbb{N}$ and $\lim x_n = \lim z_n = \ell$.
+    Let $\varepsilon > 0$. Let $N_1 \in \mathbb{N}$ be such that $\forall n \geq N_1 \;\; |x_n - \ell| < \varepsilon$. Then 
+    $-\varepsilon < x_n - \ell \;\; \forall n \geq N_1$. Let $N_2 \in \mathbb{N}$ be such that $\forall n \geq N_2 \;\; |z_n - \ell| < \varepsilon$. 
+    Then $z_n - \ell < \varepsilon \;\; \forall n \geq N_2$. Let $N = \max\{N_1, N_2\}$. Then $\forall n \geq N \;\; -\varepsilon < x_n - \ell \leq y_n - \ell \leq z_n - \ell < \varepsilon$.
+    That is, $\forall n \geq N \;\; |y_n - \ell| < varepsilon$. Hence $\lim y_n = \ell$.
+\end{proof}
+
+\begin{definition}[Monotone]
+    A sequence $(a_n)$ is said to be \emph{increasing} if $\forall n \in \mathbb{N} \;\; a_{n+1} \geq a_n$. It
+    is said to be \emph{decreasing} if $\forall n \in \mathbb{N} \;\; a_{n+1} \leq a_n$. A sequence is said to be 
+    \emph{monotone} if it is either increasing, decreasing, or both.
+\end{definition}
+\begin{theorem}[Montone Convergence Theorem]
+    Let $(a_n)$ be a monotone sequence. Then $(a_n)$ converges if and only if it is bounded. Moreover, a
+    bounded monotone sequence converges to $\sup\{a_n \mid n \in \mathbb{N} \}$ if increasing and $\inf\{a_n \mid n \in \mathbb{N} \}$ if decreasing.
+\end{theorem}
+\begin{proof}
+Let $(a_n)$ be a monotone sequence. We already have the forward direction, since all convergent sequences are bounded. 
+For the reverse direction, first suppose $(a_n)$ is bounded and increasing. Then $\{ a_n \mid n \in \mathbb{N} \}$ is bounded.
+By the Axiom of Completeness, it must have a supremum $\ell \in \mathbb{R}$. Let $\varepsilon > 0$. Note that
+$a_n < \varepsilon + \ell$ because $\ell$ is the supremum. Since $\ell$ is a supremum, $\exists a_i \in \{a_n \mid n \in \mathbb{N} \} \;\; \ell - \varepsilon < a_i$. 
+Let $N = i$. Then $\forall n \geq N \;\; a_n \geq a_i$ since $(a_n)$ is increasing. Then $\ell - \varepsilon < a_i \leq a_n < \ell + \varepsilon$. That is,
+$\forall n \geq N \;\; |a_n - \ell| < \varepsilon$. Thus $(a_n) \to \ell$.
+
+Next suppose $(a_n)$ is bounded and decreasing. Then $\{ a_n \mid n \in \mathbb{N} \}$ has an infimum $k \in \mathbb{R}$. Let $\varepsilon > 0$.
+Note that $k - \varepsilon < a_n$ because $k$ is an infimum. Then $\exists a_i \in \{ a_n \mid n \in \mathbb{N} \} \;\; k + \varepsilon > a_i$. Let
+$N = i$. Then $\forall n \geq N \;\; a_n \leq a_i$ because $(a_n)$ is decreasing. Then $k - \varepsilon < a_n \leq a_i < k + \varepsilon$.
+That is, $|a_n - k| < \varepsilon$. Hence $(a_n) \to k$.
+\end{proof}
+
+\subsection*{Subsequences}
+\begin{definition}
+Let $(x_n)$ be a sequence, and let $(n_k)$ be a sequence of natural numbers that is strictly increasing. Then
+$(a_{n_k})$ is called a \emph{subsequence} of $(x_n)$.
+\end{definition}
+
+\begin{proposition}
+Let $(a_n) \to a$. Then any subsequence $(a_{n_k})$ satisfies $(a_{n_k}) \to a$.
+\end{proposition}
+\begin{proof}
+    Let $\varepsilon > 0$. Since $(a_n) \to a$, $\exists N \in \mathbb{N} \; \forall n \geq N \;\; |a_n - a| < \varepsilon$.
+    Since $(a_(n_k))$ is a subsequence, $n_k \geq k \;\; \forall k \in \mathbb{N}$. Since $\forall k \geq N \;\; |a_k - a| < \epsilon$, 
+    and $n_k \geq k \geq N$, it follows that $|a_{n_k} - a| < \varepsilon$. Hence $(a_{n_k}) \to a$.
+\end{proof}
+
+\begin{lemma}
+Every sequence has a monotone subsequence.
+\end{lemma}
+\begin{proof}
+    Let $(a_n)$ be a sequence. We call $m \in \mathbb{N}$ a \emph{peak} index for $(a_n)$ if $a_n \leq a_m \;\; \forall n \geq m$. 
+    Either $(a_n)$ has finitely many peak indices or infinitely many peak indices.
+
+    Assume $(a_n)$ has finitely many peak indices. Then $\exists N \in \mathbb{N} \; \forall n \geq N \;\;$ $n$ is not a peak index.
+    Let $m_1 = N + 1$. Then $m_1$ is not a peak index. Then $\exists m_2 > m \;\; a_{m_2} > a_{m_1}$. Note that
+    $m_2$ is not a peak index, so $\exists m_3 > m_2 \; a_{m_3} > a_{m_1}$. Proceeding inductively, we can build subsequence $(a_{m_k})$ of $(a_m)$ that is monotone.
+
+    Now assume $(a_n)$ has infinitely many peak indices. For each $k \in \mathbb{N}$, let $m_k$ be the $k$-th peak index. Then $(a_{m_k})$ is decreasing
+    by definition of a peak index. Then $(a_{m_k})$ is a monotone subsequence of $a_n$.
+\end{proof}
+\begin{theorem}[Bolzano-Weierstrauss Theorem]
+    Every bounded sequence has a convergent subsequence.
+\end{theorem}
+\begin{proof}
+Let $(a_n)$ be a bounded subsequence. By the above lemma, there exists a monotone subsequence $(a_{n_k})$ of $(a_n)$. Then
+since $(a_{n_k})$ is bounded and monotone, it converges by the Monotone Convergence Theorem.
+\end{proof}
+
+\subsection*{Cauchy Sequences}
+\begin{definition}[Cauchy Sequence]
+    A sequence $(x_n)$ is called a \emph{Cauchy sequence} if $\forall \varepsilon > 0 \; \exists N \in \mathbb{N} \; \forall n, m \geq N \;\; |x_n - x_m| < \varepsilon$.
+\end{definition}
+
+\begin{proposition}
+Cauchy sequences are bounded.
+\end{proposition}
+\begin{proof}
+Let $(x_n)$ be Cauchy. Let $\varepsilon > 0$. Since $(x_n)$ is Cauchy, $\exists N \in \mathbb{N} \; \forall n, m \geq N \;\; |x_n - x_m| < \varepsilon$.
+In particular, when $m = N$, $\forall n \geq N \;\; |x_n - x_N| < 1$. By the reverse triangle inequality, $\forall n \geq N \;\; |x_n| - |x_N| \leq 1$, so
+$\forall n \geq N \;\; |x_n| < |x_N| + 1$. Let $M = \max\{|x_N|+1, |x_1|, \dots, |x_{N-1}|\}$. Then $\forall n \in \mathbb{N} \;\; |x_n| \leq M$. Hence
+$(x_n)$ is bounded.
+\end{proof}
+
+\begin{theorem}[Cauchy Criterion]
+    A sequence converges if and only if it is a Cauchy sequence.
+\end{theorem}
+\begin{proof}
+    ($\Rightarrow$) Let $(x_n)$ be a sequence with $(x_n) \to x$. Let
+    $\varepsilon > 0$. Then $\exists N \in \mathbb{N} \; \forall n \geq N \;\;
+    |x_n - x| < \frac{\varepsilon}{2}$. Let $n, m \geq N$. Then
+    $|x_n - x_m| = |(x_n - x) + (x - x_m)| \leq |x_n - x| + |x_m - x| \leq \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon$.
+    Since $n, m \geq N$ were arbitrary, it follows that $\forall \varepsilon > 0 \; \exists N \in \mathbb{N} \;
+    \forall m, n \geq N \;\; |x_n - x_m| < \varepsilon$. Thus $(x_n)$ is Cauchy.
+    
+    ($\Leftarrow$) Let $(x_n)$ be a Cauchy sequence. Then $(x_n)$ is bounded by the above proposition. Therefore it has a 
+    convergent subsequence $(x_{n_k})$ by the Bolzano-Weierstrauss Theorem. Let $x$ satisfy $(x_{n_k}) \to x$. Let $\varepsilon > 0$. 
+    Let $N_1 \in \mathbb{N}$ be such that $\forall n, m \geq N_1 \;\; |x_n - x_m| < \frac{\varepsilon}{2}$. Let $N_2 \in \mathbb{N}$ be such that 
+    $\forall k \geq N_2 \;\; |x_{n_k} - x| < \frac{\varepsilon}{2}$. Let $M = \max\{N_1, N_2\}$. Note that since $M \geq N_2$, $|x_{n_M} - x| < \frac{\varepsilon}{2}$.
+    Also note that since $n_M \geq M \geq N_1$, $\forall n \geq M \geq N_1 \;\; |x_n - x_{n_M}| < \frac{\varepsilon}{2}$. Then 
+    $\forall n \geq M \;\; |x_n - x| \leq |x_n - x_{n_M}| + |x_{n_M} - x| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon$.
+    Hence $(x_n) \to x$.
+\end{proof}
+
+\begin{remark}
+The Cauchy Criterion gives us a helpful method for testing the convergence of sequences without knowing the limit.
+\end{remark}
+
+\section{Topology of $\mathbb{R}$}
+\begin{definition}[Open Sets]
+    Let $O \subseteq \mathbb{R}$. We say $O$ is \emph{open} if $\forall x \in O \; \exists \varepsilon > 0 \;\; V_{\varepsilon}(x) \subseteq O$.
+\end{definition}
+
+\begin{proposition}
+For all $c, d \in \mathbb{R}$ with $c < d$, $(c, d) = \{x \in \mathbb{R} \mid c < x < d\}$ is an open set.
+\end{proposition}
+
+\begin{proof}
+Let $c, d \in \mathbb{R}$ with $c < d$. Let $x \in (c,d)$. Then $c < x < d$. Let $\varepsilon = \min\{d - x, x - c\}$.
+Then $V_\varepsilon(x) = (x - \varepsilon, x + \varepsilon)$. Note that $c \leq x - \varepsilon$ and $x + \varepsilon \leq d$. 
+Let $y \in V_\varepsilon(x)$. Then $c \leq x - \varepsilon < y < x + \varepsilon \leq d$. Hence $V_\varepsilon(x) \subseteq (c,d)$, and thus $(c,d)$ is an open set.
+\end{proof}
+
+\begin{theorem}
+    The union of an arbitrary collection of open sets is open.
+\end{theorem}
+\begin{proof}
+Let $\{O_i\}_{i \in I}$ be an arbitrary collection of open sets. Let $x \in \bigcup\limits_{i \in I} O_i$. then
+$\exists i_0 \in I \;\; x \in O_{i_0}$. Since $O_{i_0}$ is open, $\exists \varepsilon > 0 \;\; V_\varepsilon (x) \subseteq O_{i_0}$. Since
+$O_{i_0} \subseteq \bigcup\limits_{i \in I} O_i$, it follows that $V_\varepsilon (x) \subseteq \bigcup\limits_{i \in I} O_i$. Thus $\bigcup\limits_{i \in I} O_i$ is open.
+\end{proof}
+\begin{theorem}
+The intersection of a finite collection of open sets is open.
+\end{theorem}
+\begin{proof}
+Let $\{O_i\}_{i=1}^N$ be a finite collection of open sets. Let $x \in \bigcap\limits_{i=1}^N O_i$. Then 
+$\forall i = 1, \dots, N \; \exists \varepsilon_i \;\; V_{\varepsilon_i}(x) \subseteq O_i$. Let 
+$\varepsilon = \min \{\varepsilon_1, \dots, \varepsilon_N\}$. Then $V_\varepsilon(x) \subseteq O_i \;; \forall i = 1, \dots, N$, and thus
+$V_\varepsilon(x) \subseteq \bigcap\limits_{i=1}^N O_i$. Hence $\bigcap\limits_{i=1}^N O_i$ is open.
+\end{proof}
+
+\begin{definition}[Limit Point]
+    Let $A \subseteq \mathbb{R}$. Then $x$ is a \emph{limit point} of $A$ if
+    $\forall \varepsilon > 0 \; \exists y \in V_\varepsilon(x) \cap A \;\; y \neq x$.
+\end{definition}
+\begin{proposition}
+Let $A \subseteq \mathbb{R}$. Then $x$ is a limit point of $A$ if and only if there exists a sequence $(a_n)$ in $A$ such that 
+$a_n \neq x$ for all $n \in \mathbb{N}$ and $(a_n) \to x$.
+\end{proposition}
+\begin{proof}
+Let $A \subseteq \mathbb{R}$.
+
+($\Rightarrow$) Assume $x$ is a limit point of $A$. For each $n \in \mathbb{N}$, $\exists a_n \in A \;\; a_n \in V_{\frac{1}{n}}(x) \land a_n \neq x$.
+Note that $\forall n \in \mathbb{N} \;\; a_n \in V_{\frac{1}{n}}(x)$, so $0 \leq |a_n - x| < \frac{1}{n}$. Since $\lim \frac{1}{n} = 0$, it follows that $|a_n - x| \to 0$ 
+by the Squeeze Theorem. Then $(a_n) \to x$.
+
+($\Leftarrow$) Assume there exists a there exists a sequence $(a_n)$ in $A$ such that 
+$a_n \neq x$ for all $n \in \mathbb{N}$ and $(a_n) \to x$. Let $\varepsilon > 0$. Then $\exists N \in \mathbb{N} \;\; |a_N - x| < \varepsilon$. 
+Then $a_N \in V_\epsilon(x)$. Since $a_N \neq x$ by construction, it follows that $x$ is a limit point.
+\end{proof}
+
+\begin{definition}[Isolated Point]
+    Let $A \subseteq \mathbb{R}$. Then $x \in A$ is an \emph{isolated point} of $A$
+    if it is not a limit point of $A$. 
+\end{definition}
+\begin{definition}[Closed Sets]
+    A set $A \subseteq \mathbb{R}$ is \emph{closed} if it contains all of its
+    limit points.
+\end{definition}
+\begin{definition}[Closure]
+    Let $A \subseteq R$. Let $L = \{a \mid a \text{ is a limit point of } A \}$.
+    Then we define the \emph{closure} of $A$, denoted $\operatorname{cl}(A)$ or 
+    $\overline{A}$, by $\overline{A} = A \cup L$.
+\end{definition}
+
+\begin{theorem}
+A set $O \subseteq \mathbb{R}$ is open if and only if $O^c = \mathbb{R} \setminus O$ is closed.
+\end{theorem}
+
+\begin{proof}
+    ($\Rightarrow$) Assume $O \subseteq R$ is open. Let $x$ be a limit point of 
+    $O^c$. Assume for contradiction that $x \notin O^c$. Then $x \in O$, so
+    $\exists \varepsilon > 0 \;\; V_\varepsilon \subseteq O$ since $O$ is open. But then
+    $V_\varepsilon(x) \cap O^c = \varnothing$, so $x$ is not a limit point, a contradiction. Thus
+    $x \in O^c$, so $O^c$ contains all of its limit points. Hence $O^c$ is closed.
+
+    ($\Leftarrow$) Assume $O^c \subseteq \mathbb{R}$ is closed. Let $x \in O$. 
+    Note that $x \notin O^c$, so $x$ is not a limit point of $O^c$ since $O^c$ is closed
+    Then $\exists \varepsilon > 0 \;\; \left(V_\varepsilon(x) \setminus \{ x \}\right) \cap O^c = \varnothing$. Note that
+    since $x \notin O^c$, it follows that $V_\varepsilon(x) \cap O^c = \varnothing$. So
+    $V_\varepsilon(x) \subseteq O$. Since $x$ was arbitrary in $O$, it follows that $O$ is open.
+\end{proof}
+
+\begin{theorem}
+    The union of a finite collection of closed sets is closed.
+\end{theorem}
+\begin{proof}
+Let $\{E_k\}_{k=1}^n$ be a finite collection of closed sets. Then
+$\{E_k^c\}_{k=1}^n$ is a finite collection of open sets. Then
+$\bigcap\limits_{k=1}^n E_k^c$ is open, but
+$\bigcap\limits_{k=1}^n E_k^c = \left( \bigcup\limits_{k=1}^n E_k \right)^c$.
+Then $\bigcup\limits_{k=1}^n E_k$ is closed.
+\end{proof}
+
+\begin{theorem}
+    The intersection of an arbitrary collection of closed sets is closed.
+\end{theorem}
+\begin{proof}
+Let $\{E_i\}_{i \in I}$ be an arbitrary collection of closed sets. Then
+$\{E_i^c\}_{i \in I}$ is a collection of open sets. Then
+$\bigcup\limits_{i \in I} E_i^c$ is open, but
+$\bigcup\limits_{i \in I} E_i^c = \left( \bigcap\limits_{i \in I} E_i \right)^c$,
+so $\bigcap\limits_{i \in I} E_i$ is closed.
+\end{proof}
+
+\begin{proposition}
+The only subsets of $\mathbb{R}$ that are both open and closed are $\mathbb{R}$ and $\varnothing$.
+\end{proposition}
+\begin{proof}
+Consider $\mathbb{R}$. For any point $x \in \mathbb{R}$, it is clear that for any choice of
+$\varepsilon > 0$, $V_\varepsilon (x) \subseteq \mathbb{R}$, so
+$\mathbb{R}$ is open. Now consider $\emptyset$. It is vacuously true that for any point $x \in \mathbb{R}$,
+$V_\varepsilon(x) \subseteq \emptyset$ for any $\varepsilon > 0$. Thus $\emptyset$ is open. Since $\emptyset^c = \mathbb{R}$, we have that
+$\mathbb{R}$ is also closed. But since $\mathbb{R}$ is open, we have that $\emptyset$ is also closed. Let
+$A$ be a subset of $\mathbb{R}$ that is not $\mathbb{R}$ or $\emptyset$. That is, $A$ is a nonempty proper
+subset of $\mathbb{R}$. Assume for contradiction that $A$ is both open and closed.
+Since $A \neq \emptyset$, pick a point $x \in A$. Since
+$A \neq \mathbb{R}$, its complement $A^c$ is also nonempty, so pick a point $y \in A^c$. Without loss of generality, assume
+$x < y$ (if $y > x$, swap the definitions of the sets (i.e. $B = A^c, B^c = A$)). Consider the set $S = \{ z \in A : z < y \}$. This set is bounded above by $y$ 
+and is nonempty since $x \in S$. By the Axiom of Completeness, $S$ must have a supremum in $\mathbb{R}$. Let
+$s = \sup S$. Either $s \in A$ or $s \in A^c$. If $s \in A$, then since $A$ is open, $\exists \varepsilon_1 > 0 \;\; V_{\varepsilon_1} (s) \subseteq A$.
+Equivalently, $(s - \varepsilon_1, s + \varepsilon_1) \subseteq A$. Then $s + \frac{\varepsilon_1}{2} \in A$. Also by properties of the supremum, 
+$s \leq y$. Since $s \in A$ and $y \in A^c$, we have $s < y$. Then $\exists \varepsilon_2 > 0 \;\; s + \frac{\varepsilon_2}{2} < y$. Let 
+$\varepsilon = \min \{ \varepsilon_1, \varepsilon_2 \}$. Then we have that $s + \frac{\varepsilon}{2} < y$ and $s + \frac{\varepsilon}{2} \in A$, so 
+$s + \frac{\varepsilon} \in S$. But $s + \frac{\varepsilon}{2} > s$, so this contradicts that $s$ is the supremum of $S$. So assume
+$s \in A^c$. Since $A$ is also closed, $A^c$ is open. Then $\exists \varepsilon > 0 \;\; V_\varepsilon (s) \subseteq A^c$. Note that
+$\forall t \in S \;\; s > t$. But any point in the interval $(s - \varepsilon, s)$ is not in $A$, meaning that any element in 
+$(s - \varepsilon, s)$ is also an upper bound for $S$, contradicting the minimality of $s$. Thus $s \notin A^c$. But then we have
+$s \notin A$ and $s \notin A^c$, which is a contradiction because $A \cup A^c = \mathbb{R}$ and $s \in \mathbb{R}$. Thus such a set
+$A$ cannot exist.
+\end{proof}
+
+\begin{definition}[Interior]
+    Let $E \subseteq \mathbb{R}$. The \emph{interior} of $E$, denoted $E^\circ$, is defined
+    as $E^\circ = \{ x \in E \mid \text{there exists } V_\varepsilon(x) \subseteq E \}$.
+\end{definition}
+
+\begin{proposition}
+    Let $E \subseteq \mathbb{R}$. $E$ is closed if and only if $\overline{E} = E$, and
+    $E$ is open if and only if $E^\circ = E$.
+\end{proposition}
+\begin{proof}
+    ($\Rightarrow$) Suppose $E$ is closed. Then $E$ contains all its limit points. That is,
+    $L \subseteq E$ where $E$ is the set of limit points of $E$. Then 
+    $\overline{E} = E \cup L = E$.
+
+    ($\Leftarrow$) Suppose $\overline{E} = E$. Then $\overline{E} = E \cup L = E$. This implies that
+    $L \subseteq E$, which means that $E$ contains all of its limit points. Thus $E$ is closed.
+
+    ($\Rightarrow$) Suppose $E$ is open. Then $\forall x \in E \; \exists \varepsilon > 0 \;\; V_\varepsilon(x) \subseteq E$.
+    Then since all points in $E$ satisfy this property, it follows that $E \subseteq E^\circ$. $E^\circ \subseteq E$ by construction,
+    so $E^\circ = E$.
+
+    ($\Leftarrow$) 
+    Suppose $E^\circ = E$. Then all points $x \in E$ satisfy the condition that there exists
+    $V_\varepsilon(x) \subseteq E$. But this is precisely the definition of openness, so $E$ is open.
+\end{proof}
+
+\begin{definition}[Compact Sets]
+A set $K \subseteq \mathbb{R}$ is \emph{compact} if every sequence
+$(x_n)$ in $K$ has a subsequence which converges to a point in $K$.
+\end{definition}
+
+\begin{theorem}
+A set $K \subseteq \mathbb{R}$ is compact if and only if it is closed and bounded.
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) Let $K \subseteq \mathbb{R}$ be compact. Assume for contradiction that
+$K$ is not bounded. Let $M = 1$. Then $\exists x_1 \in K \;\; |x_1| > 1$. Now let $M = 2$.
+Then $\exists x_2 \in K \;\; |x_2| > 2$. In general, construct $(x_n)$ in $K$ such that
+$\forall n \in \mathbb{N} \;\; |x_n| > n$. Let $(x_{n_k})$ be a subsequence of $(x_n)$. Note that
+$(x_{n_k})$ is unbounded because $n_k > k$ and $|x_{n_k}| > n_k > k \;\; \forall k \in \mathbb{N}$.
+Then $(x_{n_k})$ cannot be convergent, contradicting that $K$ is compact. Thus $K$ is bounded. Let $x$
+be a limit point of $K$. Use the sequential characterization of a limit point
+to find a sequence $(x_n)$ in $K$ that converges to $x$, and $x_n \neq x \;\; \forall n \in \mathbb{N}$. Since
+$K$ is compact, $(x_n)$ has a subsequence that converges to a point $y \in K$. But the sequence is convergent,
+so $y = x$, so $x \in K$. Hence $K$ is closed.
+
+($\Leftarrow$) Let $K \subseteq \mathbb{R}$ be closed and bounded. Let $(x_n)$ be a sequence in $K$.
+    Since $K$ is bounded, it follows that $(x_n)$ is bounded. By the Bolzano-Weierstrauss Theorem,
+    it follows that $(x_n)$ has a convergent subsequence $(x_{n_k})$. Let $\ell \in \mathbb{R}$ satisfy
+    $(x_{n_k}) \to \ell$. If $x_{n_k} = \ell$ for some $k \in \mathbb{N}$, we are done as it follows that
+    $\ell \in K$, so we assume that $x_{n_k} \neq \ell \;\; \forall k \in \mathbb{N}$. Since $(x_{n_k}) \to \ell$, it follows that
+    $\forall \varepsilon > 0 \; \exists N \in \mathbb{N} \; \forall k \geq N \;\; |x_{n_k} - \ell| < \varepsilon$.
+    This is equivalent to $\ell - \varepsilon < x_{n_k} < \varepsilon + \ell$, or $x_{n_k} \in V_\varepsilon (\ell)$. Note that this is 
+    true for any $k \geq N$. Since $x_{n_k} \in K$ by construction and $x_{n_k} \neq \ell$, it follows that $\ell$ is a limit point of 
+    $K$. Since $K$ is closed, it follows that $\ell \in K$. Since the sequence was arbitrary, we conclude that $K$ is compact.
+\end{proof}
+
+\section{Functional Limits and Continuity}
+\begin{definition}[Limit]
+    Let $A \subseteq \mathbb{R}$ and $f : A \to \mathbb{R}$ be a function. Let $c \in \mathbb{R}$
+    be a limit point of $A$. Then the \emph{limit} as $x$ approaches $c$ of $f(x)$ is $L$, denoted
+    $\lim\limits_{x \to c} f(x) = L$ if
+    $$\forall \varepsilon > 0 \; \exists \delta > 0 \;\; (x \in A \land 0 < |x - c| < \delta) \implies |f(x) - L| < \varepsilon$$
+\end{definition}
+
+\begin{theorem}[Sequential Criterion for Functional Limits]
+    Let $f : A \to \mathbb{R}$ be a function and $c \in \mathbb{R}$ be a limit point of $A$.
+    Then $\lim\limits_{x \to c} f(x) = L$ if and only if for all sequences $(x_n)$ in $A$ with
+    $(x_n) \to c$ and $x_n \neq c \;\; \forall n \in \mathbb{N}$, we have that $(f(x_n)) \to L$.
+\end{theorem}
+\begin{proof}
+Let $f: A \to \mathbb{R}$ be a function and $c \in \mathbb{R}$ be a limit point of $A$. 
+
+($\Rightarrow$) Let $\lim\limits_{x \to c} f(x) = L$. Let $(x_n)$ be a sequence in $A$ with
+$(x_n) \to c$, and $x_n \neq c \;\; \forall n \in \mathbb{N}$. Let $\varepsilon > 0$. Then since
+$\lim\limits_{x \to c} f(x) = L$, it follows that $\exists \delta > 0 \;\; 0 < |x - c| < \delta \implies |f(x) - L| < \varepsilon$.
+Since $(x_n) \to c$, given $\delta > 0$, $\exists N \in \mathbb{N} \; \forall n \geq N \;\;
+0 < |x_n - L| < \delta$. But then $\forall n \geq N \;\; |f(x_n) - L| < \varepsilon$. So 
+$(f(x_n)) \to L$. 
+
+($\Leftarrow$) Contrapositively, suppose $\lim\limits_{x \to c} f(x) \neq L$. Then 
+$\exists \varepsilon > 0 \; \forall \delta > 0 \; \exists x \in A \;\; 0 < |x - c|< \delta \land |f(x) - L| \geq \varepsilon.$
+Given this $\varepsilon > 0$, for each $n \in \mathbb{N}$, let $\delta = \frac{1}{n}$. Then
+$\exists x_n \in A \;\; 0 < |x_n - c|< \frac{1}{n} \land |f(x_n) - L | \geq \varepsilon.$ Then $(x_n)$ is
+a sequence in $A$ such that $x_n \neq c \;\; \forall n \in \mathbb{N}$ and $(x_n) \to c$ by the Squeeze Theorem,
+but $(f(x_n))$ does not converge to $L$. 
+\end{proof}
+
+\begin{remark}
+The above theorem gives an easy method to test if a limit does not exist. That is, if there are two sequences
+$(x_n)$ and $(y_n)$ that converge to $c$ satisfying the above but $\lim (f(x_n)) \neq \lim(f(y_n))$, then the functional limit does not exist
+at $c$.
+\end{remark}
+
+\begin{theorem}[Algebraic Limit Theorem for Functional Limits]
+For $f: A \to \mathbb{R}$, $g: A \to \mathbb{R}$, and $c$ a limit point of $A$,
+assume that $\lim\limits_{x \to c} f(x) = L$ and $\lim\limits_{x \to c} g(x) = M$.
+Then:
+\begin{enumerate}
+    \item $\lim\limits_{x \to c}  (f+g)(x) = L + M$
+    \item $\lim\limits_{x \to c} (fg)(x) = LM$
+    \item and if $g(x) \neq 0 \;\; \forall x \in A$ and $M \neq 0$, then $\lim\limits_{x \to c} (\frac{f}{g})(x) = \frac{L}{M}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $f: A \to \mathbb{R}$, $g : A \to \mathbb{R}$ be functions and $c$ be a limit point of $A$.
+Assume $\lim\limits_{x \to c} f(x) = L$ and $\lim\limits_{x \to c} g(x) = M$.
+Let $(x_n)$ be a sequence in $A$ with $(x_n) \to c$ and $x_n \neq c \;\; \forall n \in \mathbb{N}$. Then
+$(f(x_n)) \to L$ and $(g(x_n)) \to M$. 
+
+But then $L + M$ = $\lim (f(x_n)) + \lim (g(x_n))
+= \lim [f(x_n)+g(x_n)] = \lim (f+g)(x_n)$. Then by the sequential criterion for
+functional limits, $\lim\limits_{x \to c} (f+g)(x) = L + M$.
+
+Also note that $LM = \lim f(x_n) \cdot \lim g(x_n)
+= \lim [f(x_n)g(x_n)] = \lim (fg)(x_n)$. Then by the sequential criterion for
+functional limits, $\lim\limits_{x \to c} (fg)(x) = LM$.
+
+Finally, suppose $g(x) \neq 0 \;\; \forall x \in A$ and $M \neq 0$. Then $\frac{L}{M} = 
+\dfrac{\lim f(x_n)}{\lim g(x_n)} = \lim \dfrac{f(x_n)}{g(x_n)}
+= \lim \left(\dfrac{f}{g}\right)(x_n)$. Then by the sequential criterion for functional limits,
+$\lim\limits_{x \to c} \left(\dfrac{f}{g}\right)(x) = \frac{L}{M}$.
+
+\end{proof}
+
+\begin{definition}[Continuity]
+    Let $A \subseteq \mathbb{R}$. Then $f : A \to \mathbb{R}$ is \emph{continuous}
+    at $c \in A$ if 
+    $$\forall \varepsilon > 0 \; \exists \delta > 0 \;\; (x \in A \land |x - c| < \delta) \implies |f(x) - f(c)| < \varepsilon.$$
+\end{definition}
+
+\begin{remark}
+If $c \in A$ is a limit point of $A$ then $f$ is continuous at $c \in A$ if and only if $\lim\limits_{x \to c} f(x) = f(c)$.
+\end{remark}
+
+\begin{theorem}[Sequential Characterization of Continuity]
+    Let $f: A \to \mathbb{R}$ and $c \in A$ be a limit point of $A$. Then $f$ is continuous
+    at $c$ if and only if for all sequences $(x_n)$ in $A$ with $(x_n) \to c$,
+    it follows that $(f(x_n)) \to f(c)$.
+\end{theorem}
+\begin{proof}
+    Let $f : A \to \mathbb{R}$ and $c \in A$ be a limit point of $A$. 
+    
+    ($\Rightarrow$) Suppose $f$ is continuous at $c$.
+Let $(x_n)$ be a sequence in $A$ with $(x_n) \to c$. Let $\varepsilon > 0$. Then since $f$ is continuous,
+$\exists \delta > 0 \;\; |x - c| < \delta \implies |f(x) - f(c)| < \varepsilon$. Since $(x_n) \to c$,
+we have that $\exists N \in \mathbb{N} \; \forall n \geq N \;\; |x_n - c| < \delta$. Then
+$\forall n \geq N \;\; |f(x_n) - f(c)| < \varepsilon$. Hence $(f(x_n)) \to f(c)$. 
+
+    ($\Leftarrow$) Contrapositively, assume that $f$ is not continuous at $c$. Then $\exists \varepsilon > 0 \;
+    \forall \delta > 0 \exists x \in A \;\; |x-c|< \delta \land |f(x) - f(c)| \geq \varepsilon$. Given this 
+    $\varepsilon > 0$, for each $n \in \mathbb{N}$, let $\delta = \frac{1}{n}$. Then $\exists x_n \in A \;\; 
+    |x_n - c| < \frac{1}{n} \land |f(x_n) - f(c)| \geq \varepsilon$. Then $(x_n)$ is a sequence in $A$
+    such that $(x_n) \to c$ by the Squeeze Theorem, but $(f(x_n))$ does not converge to $f(c)$.
+\end{proof}
+
+\begin{theorem}[Algebraic Continuity Theorem]
+    Assume $f : A \to \mathbb{R}$, $g : A \to \mathbb{R}$ are continuous at $c \in A$. Then
+    \begin{enumerate}
+        \item $kf$ is continuous at $c$ for all $k \in \mathbb{R}$;
+        \item $f+g$ is continuous at $c$;
+        \item $fg$ is continuous at $c$;
+        \item if $g \neq 0 \;\; \forall x \in A$, then $\frac{f}{g}$ is continuous at $c$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $f: A \to \mathbb{R}$, $g : A \to \mathbb{R}$ be continuous at $c \in A$. Let $(x_n)$ be an arbitrary
+sequence in $A$ with $(x_n) \to c$. Note that $f$ is continuous at $c$, so we have that $f(x_n) \to f(c)$.
+Further, $g$ is continuous at $c$, so $g(x_n) \to g(c)$.
+
+First note that $(kf)(c) = kf(c) = k \lim f(x_n) = \lim kf(x_n) = \lim (kf)(x_n)$. So by the sequential criterion for continuity,
+$kf$ is continuous at $c$.
+
+Also $(f+g)(c) = f(c)+g(c) = \lim f(x_n) + \lim g(x_n) = \lim(f(x_n) + g(x_n)) = \lim [(f+g)(x_n)]$. So by the
+sequential criterion for continuity, $f+g$ is continuous by $c$.
+
+Further, $(fg)(c) = f(c)g(c) = \lim f(x_n) \cdot \lim g(x_n) = \lim [f(x_n)g(x_n)] = \lim (fg)(x_n)$. So by the
+sequential criterion for continuity, $fg$ is continuous at $c$.
+
+Last, suppose $g \neq 0 \;\; \forall x \in A$. Then $\frac{f}{g}(c) = \dfrac{f(c)}{g(c)} = 
+\dfrac{\lim f(x_n)}{\lim g(x_n)} = \lim \dfrac{f(x_n)}{g(x_n)} = \lim \frac{f}{g} (x_n)$. So by the sequential criterion
+for continuity, $\frac{f}{g}$ is continuous at $c$.
+
+\end{proof}
+
+\begin{definition}[Continuous Function]
+    A function $f: A \to \mathbb{R}$ is called \emph{continuous}
+    if $f$ is continuous at $c$ for all $c \in A$.
+\end{definition}
+
+\begin{theorem}[Composition of Continuous Functions]
+    Given $f : A \to \mathbb{R}$ and $g : B \to \mathbb{R}$, assume that
+    $f(A) \subseteq B$. If $f$ is continuous at $c \in A$ and $g$ is continuous at $f(c) \in B$, then
+    $g \circ f$ is continuous at $c$.
+\end{theorem}
+\begin{proof}
+    Let $f: A \to \mathbb{R}$ and $g: B \to \mathbb{R}$ be functions with $f(A) \subseteq B$.
+    Assume $f$ is continuous at $c \in A$ and $g$ is continuous at $f(c) \in B$.
+    Let $\varepsilon > 0$. Since $g$ is continuous at $f(c)$, $\exists \delta_0$ such that
+    for all $y \in B$, $|y - f(c)| < \delta_0 \implies |g(y) - g(f(c))| < \varepsilon$. Further,
+    since $f$ is continuous at $c$, $\exists \delta > 0$ such that for all $x \in A$, 
+    $|x - c| < \delta \implies |f(x) - f(c)| < \delta_0$. Thus, if $|x - c| < \delta$, then
+    $|f(x) - f(c)| < \delta_0$ implies $|g(f(x)) - g(f(c))| = |(g \circ f)(x) - (g \circ f)(c)| < \varepsilon$ 
+    because $f(x) \in B$. Thus $g \circ f$ is continuous at $c$.
+\end{proof}
+
+\begin{theorem}[Preservation of Compact Sets]
+    Let $f: A \to \mathbb{R}$ be continuous on $A$. If $K \subseteq A$ is compact, then $f(K)$ is compact.
+\end{theorem}
+\begin{proof}
+    Let $f : A \to \mathbb{R}$ be a continuous function and $K$ be a compact subset of $A$. Let
+    $(y_n)$ be a sequence in $f(K)$. Since $y_n \in f(K) \;\; \forall n \in \mathbb{N}$, $\exists x_n \in K$ such that
+    $f(x_n) = y_n$. Now consider $(x_n)$ in $K$. So there exists a subsequence $(x_{n_k})$ of $(x_n)$ such that
+    $(x_{n_k}) \to x \in K$. For each $k \in \mathbb{N}$, let $y_{n_k} = f(x_{n_k})$. Then 
+    $(y_{n_k}) = f(x_{n_k})$ converges because $f$ is continuous at $x$. Note $f(x) \in f(K)$ since $x \in K$,
+    so we have found a subsequence $(y_{n_k})$ of $(y_n)$ with $(y_{n_k}) \to y = f(x) \in f(K)$.
+    Therefore $f(K)$ is compact.
+\end{proof}
+
+\begin{theorem}[Extreme Value Theorem]
+    Let $K \subseteq \mathbb{R}$ be compact. If $f : K \to \mathbb{R}$ is continuous, then $\exists x_0, x_1 \in K \; \forall x \in K
+    \;\; f(x_0) \leq f(x) \leq f(x_1)$. In this case, we call $f(x_0)$ the \emph{minimum} of $f$ on $K$ and $f(x_1)$ the \emph{maximum}
+    value of $f$ on $K$.
+\end{theorem}
+\begin{proof}
+    Let $K \subseteq \mathbb{R}$ be compact, and $f : K \to \mathbb{R}$ be continuous. By the previous
+    theorem, $f(K)$ is compact. Therefore, $f(K)$ is bounded. Let $\alpha = \sup f(K)$.
+    Then $\forall \varepsilon > 0 \; \exists y \in f(K) \;\; \alpha - \varepsilon < y$. 
+    Let $y_n$ satisfy this for $n \in \mathbb{N}$, $\varepsilon = \frac{1}{n}$. Then $\forall n
+    \in \mathbb{N} \;\; \alpha - y_n < \frac{1}{n}$. Note that since $\alpha = \sup f(K)$, we have
+    $\alpha - y_n \geq 0$. Then we have $0 \leq \alpha - y_n \leq \frac{1}{n}$. Then by the Squeeze Theorem,
+    we have that $(\alpha - y_n) \to 0$, and thus $(y_n) \to \alpha$. So $\alpha$ is a limit point of
+    $f(K)$. Since $f(K)$ is closed, it follows that $\alpha \in f(K)$.
+    So $\exists x_1 \in K \;\; f(x_1) = \alpha = \sup (f(K))$. Then $f(x_1) \geq f(x) \;\; \forall x \in K$. The minimum
+    can be shown to be attained similarly.
+\end{proof}
+
+\begin{definition}[Uniform Continuity]
+    A function $f: A \to \mathbb{R}$ is \emph{uniformly continuous} on $A$ if
+    $$\forall \varepsilon > 0 \; \exists \delta > 0 \;\; \forall x, y \in A \;\; |x - y| < \delta \implies |f(x) - f(y)| < \varepsilon.$$
+\end{definition}
+\begin{theorem}[Sequential Criterion for Absence of Uniform Continuity]
+    A function $f: A \to \mathbb{R}$ is not uniformly continuous on $A$ if and only if 
+    there exists $\varepsilon_0 > 0$ and two sequences $(x_n)$ and $(y_n)$ in $A$ such that $(|x_n - y_n|) \to 0$ but
+    $|f(x_n) - f(y_n)| \geq \varepsilon_0$ for all $n \in \mathbb{N}$.
+\end{theorem}
+\begin{proof}
+    Let $f: A \to \mathbb{R}$ be a function.
+
+    ($\Rightarrow$) Suppose $f$ is not uniformly continuous. Then $\exists \varepsilon_0 > 0 \; \forall \delta > 0
+    \; \exists x,y \in A \;\; |x - y| < \delta \land |f(x) - f(y)| \geq \varepsilon_0$. Define $x_n, y_n$ as the points
+    that satisfy this for $\delta_n = \frac{1}{n}$. Then $|x_n - y_n| < \frac{1}{n}$, so $|x_n - y_n| \to 0$. But also
+    $|f(x_n) - f(y_n)| \geq \varepsilon_0$.
+
+    ($\Leftarrow$) Suppose $\varepsilon > 0$, $(x_n)$, $(y_n)$ exist as described. Then it is straightforawrd to see that
+    for any $\delta > 0$, there exists $x_n, y_n$ such that $|x_n - y_n| < \delta$ but $|f(x_n) - f(y_n)| \geq \varepsilon$,
+    which is precisely the negation of uniform continuity.
+\end{proof}
+
+\begin{theorem}[Heine-Cantor Theorem]
+    Let $K$ be a compact subset of $\mathbb{R}$, and assume $f: K \to \mathbb{R}$ is
+    continuous on $K$. Then $f$ is uniformly continuous on $K$.
+\end{theorem}
+
+\begin{proof}
+Assume for contradiction that $f$ is not uniformly continuous on $K$.
+Using the sequential criterion for absence of uniform continuity, $\exists \varepsilon_0 > 0$
+and two sequences $(x_n), (y_n)$ such that $(|x_n - y_n|) \to 0$ but
+$|f(x_n) - f(y_n)| \geq \varepsilon_0 \;\; \forall n \in \mathbb{N}$. Since
+$K$ is compact, $(x_n)$ has a subsequence $(x_{n_k}) \to x \in K$. Consider
+$(y_{n_k})$. Then $\lim (y_{n_k}) = \lim (y_{n_k} - x_{n_k} + x_{n_k})
+= \lim (y_{n_k} - x_{n_k}) + \lim (x_{n_k}) = 0 + x = x$. So $(y_{n_k}) \to x \in K$.
+Then $f(x_{n_k}) \to f(x)$ and $f(y_{n_k}) \to f(x)$ by continuity. Note, however, that
+$|f(x_{n_k}) \to f(y_{n_k}) \geq \varepsilon_0| \forall k \in \mathbb{N}$, a contradiction.
+Therefore $f$ must be uniformly continuous on $K$.
+\end{proof}
+
+\begin{theorem}[Intermediate Value Theorem]
+Let $f: [a, b] \to \mathbb{R}$ be continuous. Let $L \in \mathbb{R}$ satisfy either
+$f(a) < L < f(b)$ or $f(b) < L < f(a)$. Then $\exists c \in (a, b) \;\; f(c) = L$.
+\end{theorem}
+\begin{proof}
+    Let $f: [a, b] \to \mathbb{R}$ be continuous. Without loss of generality assume 
+    $f(a) < L < f(b)$. Define $S = \{x \in [a,b] : f(x) < L\}$. 
+    Since $f(a) < L$, we have $a \in S$, so $S$ is nonempty. 
+    Also $S \subseteq [a,b]$, so $S$ is bounded above. Let $c = \sup S$.
+
+    We first show that $c \in (a,b)$. Since $f(a) < L$ and $f$ is continuous
+    at $a$, there exists $\delta > 0$ such that $f(x) < L$ whenever
+    $x \in [a,b]$ and $|x-a| < \delta$. Hence some points greater than $a$
+    lie in $S$, so $c \ne a$. Likewise, since $f(b) > L$ and $f$ is
+    continuous at $b$, there exists $\delta > 0$ such that $f(x) > L$
+    whenever $x \in [a,b]$ and $|x-b| < \delta$. Thus no points sufficiently
+    close to $b$ lie in $S$, so $c \ne b$. Therefore $c \in (a,b)$.
+
+    We now show that $f(c) = L$. Suppose $f(c) < L$. Since $f$ is continuous
+    at $c$, there exists $\delta > 0$ such that $f(x) < L$ whenever
+    $|x-c| < \delta$. Then some $x > c$ satisfies $f(x) < L$, which means
+    $x \in S$, contradicting that $c$ is an upper bound of $S$.
+
+    Suppose $f(c) > L$. By continuity at $c$, there exists $\delta > 0$
+    such that $f(x) > L$ whenever $|x-c| < \delta$. But since $c = \sup S$,
+    there exists $x \in S$ with $c - \delta < x \le c$, which implies
+    $f(x) < L$, a contradiction.
+
+    Therefore $f(c) = L$. Since $c \in (a,b)$, there exists $c \in (a,b)$
+    such that $f(c) = L$.
+\end{proof}
+
+\section{Derivatives}
+\begin{definition}
+    Let $A$ be an interval in $\mathbb{R}$ and let $g : A \to \mathbb{R}$. For $c \in A$,
+    the derivative of $g$ at $c$ is
+    $$g'(c) = \lim\limits_{x \to c} \dfrac{g(x) - g(c)}{x-c}$$
+    if it exists. If the limit exists, $g$ is said to be \emph{differentiable} at $c$. If
+    $g$ is differentiable at every $c \in A$, then $g$ is \emph{differentiable} and we can write
+    $g' : A \to \mathbb{R}$, where $g'$ is the derivative of $g$.
+\end{definition}
+
+\begin{theorem}[Differentiability Implies Continuity]
+    Let $A$ be an interval containing $x_0$ and suppose $f: A \to \mathbb{R}$ is 
+    differentiable at $x_0$. Then $f$ is continuous at $x_0$.
+\end{theorem}
+\begin{proof}
+    Let $A$ be an interval containing $x_0$ and suppose $f: A \to \mathbb{R}$ is differentiable
+    at $x_0$. Note that
+    $\lim\limits_{x \to x_0} [f(x) - f(x_0)] = \lim\limits_{x \to x_0} \dfrac{f(x) - f(x_0)}{x-x_0}(x-x_0) = 
+    \lim\limits_{x \to x_0} \dfrac{f(x) - f(x_0)}{x-x_0}\cdot \lim\limits_{x \to x_0} (x - x_0) = f'(x_0) \cdot 0 = 0$.
+    So $\lim\limits_{x \to x_0} f(x) = \lim\limits_{x \to x_0}[(f(x)-f(x_0)) + f(x_0)] = \lim\limits_{x \to x_0} f(x) - f(x_0)
+    + \lim\limits_{x \to x_0} f(x_0) = 0 + f(x_0) = f(x_0)$.
+\end{proof}
+
+\begin{theorem}[Algebraic Properties of Derivatives]
+    Let $A$ be an interval containing $x_0$ and let $f, g : A \to \mathbb{R}$ be 
+    differentiable at $x_0$. Then
+    \begin{enumerate}
+        \item $(f+g)'(x_0) = f'(x_0) + g'(x_0)$
+        \item $(fg)'(x_0) = f(x_0)g'(x_0) + f'(x_0)g(x_0)$
+        \item if $g(x) \neq 0 \;\; \forall x \in A$ then $\left(\dfrac{1}{g}\right)'(x_0)= -\dfrac{g'(x_0)}{g(x_0)^2}$
+        \item if $g(x) \neq 0 \;\; \forall x \in A$ then $\left(\dfrac{f}{g}\right)'(x_0)= \dfrac{g(x_0)f'(x_0)-g'(x_0)f(x_0)}{(g(x_0))^2}$
+    \end{enumerate}
+\end{theorem}
+\begin{proof}
+    Let $A$ be an interval containing $x_0$ and let $f, g: A \to \mathbb{R}$ be differentiable at $x_0$.
+
+    Then note 
+    \begin{align*}
+    (f+g)'(x_0) &= \lim\limits_{x \to x_0} \dfrac{(f+g)(x) - (f+g)(x_0)}{x - x_0} \\ &= \lim\limits_{x \to x_0}
+    \dfrac{f(x) + g(x) - f(x_0) + g(x_0)}{x - x_0} \\ &= \lim\limits_{x \to x_0} \dfrac{f(x)-f(x_0)}{x-x_0} + \dfrac{g(x)-g(x_0)}{x-x_0} \\ &= 
+    \lim\limits_{x \to x_0} \dfrac{f(x) - f(x_0)}{x-x_0} + \lim\limits_{x \to x_0} \dfrac{g(x) - g(x_0)}{x-x_0} \\ &= f'(x_0) + g'(x_0).
+    \end{align*}
+
+    Further, 
+    \begin{align*}
+    (fg)'(x_0) &= \lim\limits_{x \to x_0} \dfrac{(fg)(x) - (fg)(x_0)}{x-x_0} \\  &= 
+    \lim\limits_{x \to x_0} \dfrac{f(x)g(x) - f(x_0)g(x_0)}{x - x_0} \\ &= 
+    \lim\limits_{x \to x_0} \dfrac{f(x)g(x) - f(x_0)g(x) + f(x_0)g(x) - f(x_0)g(x_0)}{x - x_0}
+    \\ &= \lim\limits_{x \to x_0} \left( g(x) \dfrac{f(x) - f(x_0)}{x-x_0} + f(x_0)\dfrac{g(x) - g(x_0)}{x-x_0}\right) \\ &= 
+    \lim\limits_{x \to x_0} g(x) \dfrac{f(x) - f(x_0)}{x-x_0} + \lim\limits_{x \to x_0} f(x_0)\dfrac{g(x)-g(x_0)}{x-x_0}
+    \\ &= g(x_0)f'(x_0) + f(x_0)g'(x_0).
+    \end{align*}
+
+    Further, if $g(x) \neq  0 \;\; \forall x \in A$,
+    \begin{align*}
+    \left(\dfrac{1}{g}\right)'(x_0) &= \lim\limits_{x \to x_0} \dfrac{\dfrac{1}{g(x)} - \dfrac{1}{g(x_0)}}{x - x_0} \\
+    &= \lim\limits_{x \to x_0} \dfrac{\dfrac{g(x_0) - g(x)}{g(x)g(x_0)}}{x-x_0} \\
+    &= \lim\limits_{x \to x_0} \dfrac{-\dfrac{g(x) - g(x_0)}{x - x_0}}{g(x)g(x_0)} \\
+    &= -\dfrac{g'(x_0)}{g(x_0)^2}.
+    \end{align*}
+
+    Lastly, $\left(\dfrac{f}{g}\right)'(x_0) = \left(f \cdot \dfrac{1}{g} \right)'(x_0)
+    = f'(x_0) \cdot \left(\dfrac{1}{g} \right)(x_0) + f(x_0) \left( \dfrac{1}{g} \right)'(x_0) = 
+    \dfrac{f'(x_0)}{g(x_0)} - \dfrac{f(x_0)g'(x_0)}{g(x_0)^2} = \dfrac{g(x_0)f'(x_0)-f(x_0)g'(x_0)}{(g(x_0))^2}$.
+\end{proof}
+
+\begin{theorem}[Chain Rule]
+    Let $I$ be an interval containing $x_0$. Let
+    $f: I \to \mathbb{R}$ be differentiable at $x_0$. Let $J$ be an
+    interval satisfying $f(I) \subseteq J$. Let $g: J \to \mathbb{R}$ be differentiable 
+    at $f(x_0)$. Then $(g \circ f')(x_0) = g'(f(x_0))f'(x_0)$.
+\end{theorem}
+\begin{proof}
+    Let $f, g, I, J$ satisfy the above. For all $x \in I$, set 
+    $y = f(x)$ and $y_0 = f(x_0)$. Define $h: J \to \mathbb{R}$ by 
+    $h(y) = \begin{cases}\dfrac{g(y) - g(y_0)}{y - y_0}, & y \ne y_0, \\g'(y_0), & y = y_0.\end{cases}$ Notice
+    that $(y - y_0)h(y) = g(y) - g(y_0) \;\; \forall y \in J$. Further note that
+    \begin{align*}
+        \dfrac{(g \circ f)(x) - (g \circ f)(x_0)}{x - x_0} &= \dfrac{g(y) - g(y_0)}{x - x_0} \\
+        &= \dfrac{h(y)(y-y_0)}{x-x_0} \\
+        &= h(y) \dfrac{y-y_0}{x-x_0} \\
+        &= h(y) \dfrac{f(x)-f(x_0)}{x-x_0}.
+    \end{align*}
+    Thus,
+    \begin{align*}
+        \lim\limits_{x \to x_0} \dfrac{(g \circ f)(x) - (g \circ f)(x_0)}{x - x_0} &= \lim\limits_{x \to x_0} h(y) \dfrac{f(x) - f(x_0)}{x - x_0} \\
+        &= g'(y_0)f'(x_0) \\
+        &= g'(f(x_0))f'(x_0).
+    \end{align*}
+\end{proof}
+
+\begin{theorem}[Interior Extremum Theorem]
+    Let $f$ be differentiable on $(a, b)$. If $f$ attains
+    its maximum (minimum) value on $(a, b)$ at
+    $c \in (a, b)$. Then $f'(c) = 0$.
+\end{theorem}
+\begin{proof}
+    Assume $f$ attains its maximum value at $c \in (a, b)$. 
+    Then $\forall x \in (a, b) \;\; f(x) \leq f(c)$. Note that $c$ is a limit point 
+    of $(a, c)$, so we can construct a sequence $(x_n)$ in $(a, b)$ such that
+    $(x_n) \to c$ and $x_n < c \;\; \forall n \in \mathbb{N}$. Then $\lim \dfrac{f(x_n) - f(c)}{x_n - c} \geq 0$
+    by the order limit theorems since $f(x_n) \leq f(c) \;\; \forall n \in \mathbb{N}$ and
+    $x_n < c \;\; \forall n \in \mathbb{N}$. Note also that $c$ is a limit point of 
+    $(c, b)$, so we can construct a sequence $(y_n)$ in $(a, b)$ such that
+    $(y_n) \to c$ and $y_n > c \;\; \forall n \in \mathbb{N}$. Then 
+    $\lim \dfrac{f(y_n) - f(c)}{y_n - c} \leq 0$ similarly. But then
+    $f'(c) = \lim\limits_{x \to c} \dfrac{f(x) - f(c)}{x - c} = \lim \dfrac{f(x_n) - f(c)}{x_n - c} = \lim \dfrac{f(y_n) - f(c)}{y_n - c}$.
+    Thus $f'(c) = 0$. The same method can be used to prove the statement if $f$ attains its minimum value at $c$.
+\end{proof}
+
+\begin{theorem}[Rolle's Theorem]
+    Assume $f: [a, b] \to \mathbb{R}$ is continuous on the domain and differentiable on $(a, b)$, with
+    $f(a) = f(b)$. Then $\exists c \in (a, b) \;\; f'(c) = 0$.
+\end{theorem}
+
+\begin{proof}
+    Let $f: [a, b] \to \mathbb{R}$ be continuous on the domain and differentiable on $(a, b)$ with $f(a) = f(b)$.
+    Note that $[a, b]$ is compact, so by the extreme value theorem,
+    $\exists x_0, x_1 \in [a, b] \;\; f(x_1) \leq f(x) \leq f(x_0) \;\; \forall x \in [a, b]$. Then we have
+    two cases.
+
+    Consider the case where $x_0$ is equal to $a$ or $b$ and $a_1$ is equal to $a$ or $b$. Then since
+    $f(a) = f(b)$, $f$ must be constant. That is, $\exists k \in \mathbb{R} \;\; f(x) = k$. Pick $c \in (a, b)$.
+    Then $f'(c) = \lim \dfrac{f(x) - f(c)}{x - c} = \lim \dfrac{k-k}{x-c} = 0$.
+
+    The only other possibility is either $x_0 \in (a, b)$ or $x_1 \in (a, b)$ (or possibly both).
+    In that case, either $f'(x_0) = 0$ or $f'(x_1) = 0$ by the Interior Extremum Theorem.
+\end{proof}
+
+\begin{theorem}[Mean Value Theorem]
+    Let $f: [a, b] \in \mathbb{R}$ be continuous on $[a, b]$ and differentiable on 
+    $(a, b)$. Then $\exists c \in (a, b) \;\; f'(c) = \dfrac{f(b) - f(a)}{b - a}.$
+\end{theorem}
+\begin{proof}
+    Let $f: [a, b] \in \mathbb{R}$ be continuous on $[a, b]$ and differentiable on 
+    $(a, b)$. Define $g(x) = f(x) - \left(\dfrac{f(b) - f(a)}{b-a}(x-a)+f(a)\right)$. Then
+    $g(a) = f(a) - \dfrac{f(b)-f(a)}{b-a}(a-a) - f(a) = 0$ and $g(b) = f(b) - \dfrac{f(b) - f(a)}{b-a} (b-a) - f(a)
+    = \dfrac{f(b)(b-a) - f(b)(b-a) + f(a)(b-a) - f(a)(b-a)}{b-a} = 0$. So $g(a) = g(b)$. By Rolle's Theorem, 
+    there exists a $c \in (a, b)$ such that $g'(c) = 0$. Then $g'(c) = f'(c) - \dfrac{f(b) - f(a)}{b-a} = 0$ implies
+    $f'(c) = \dfrac{f(b) - f(a)}{b-a}$.
+\end{proof}
+
+\begin{corollary}[Generalized Mean Value Theorem]
+    Let $f, g: [a, b] \to \mathbb{R}$ be continuous on $[a, b]$ and differentiable on $(a, b)$.
+    Then there exists $c \in (a, b)$ such that
+    $$[f(b)-f(a)]g'(c) = [g(b) - g(a)]f'(c).$$
+\end{corollary}
+\begin{proof}
+    Let $h(x) = [f(b) - f(a)]g(x) - [g(b) - g(a)]f(x)$, which is clearly continuous on $[a, b]$ and differentiable on $(a, b)$.
+    Then there exists $c \in (a, b)$ such that $h'(c) = \dfrac{h(b) - h(a)}{b - a}$. Equivalently,
+    $[f(b) - f(a)]g'(c) - [g(b) - g(a)]f'(c) = \dfrac{([f(b) - f(a)]g(b) - [g(b) - g(a)]f(b)) - ([f(b) - f(a)]g(a) - [g(b) - g(a)]f(a))}{b-a}
+    = 0$. So $[f(b) - f(a)]g'(c) = [g(b) - g(a)]f'(c)$.
+\end{proof}
+
+\subsection*{Applications of the Mean Value Theorem}
+\begin{proposition}
+    Let $A \subseteq \mathbb{R}$ be an interval, and assume $f: A \to \mathbb{R}$ is differentiable
+    on $A$. Then $f$ is a constant function if and only if $f'(x) = 0$ for all $x \in A$.
+\end{proposition}
+\begin{proof}
+    Assume $f$ is constant. Then $f(x) = k$ for some $k \in \mathbb{R}$. Let $c \in A$. Then $\lim\limits_{x \to c} \dfrac{f(x) - f(c)}{x-c}$ exists,
+    and so $f'(c) = \lim\limits_{x \to c}\dfrac{f(x) - f(c)}{x-c} = \lim\limits_{x \to c}\dfrac{k-k}{x-c} = 0$.
+    Conversely, assume $f(x_0) = 0$ for all $x \in A$. Let $x_0 \in A^\circ.$ Assume $f(x_0) = L$. Let $x \in A$
+    satisfy $x < x_0$. Note that $f$ is continuous on $[x, x_0]$ and differentiable on $(x, x_0)$, so by the Mean Value Theorem,
+    there exists $c \in (x, x_0)$ such that $f'(c) = \dfrac{f(x_0) - f(x)}{x_0 - x} = 0$. Then $f(x_0) = f(x) = L$. Similarly,
+    if $y \in A$ satisfies $y > x_0$, then $f(y) = f(x_0) = L$.
+\end{proof}
+
+\begin{corollary}
+Let $A$ be an interval and $f: A \to \mathbb{R}, g: A \to \mathbb{R}$ be differentiable. Then $f$ and $g$ 
+differ by a constant on $A$ if and only if $f'(x) = g'(x)$ for all $x \in A$.
+\end{corollary}
+\begin{proof}
+Let $A$ be an interval and $f: A \to \mathbb{R}, g: A \to \mathbb{R}$ be differentiable. Define $h(x) = f(x) - g(x)$.
+Note that $h'(x) = f'(x) - g'(x)$. Suppose $f$ and $g$ differ by a constant. Then $f(x) - g(x) = k = h(x).$ By the previous proposition,
+$h'(x) = 0 = f'(x) - g'(x) \implies f'(x) = g'(x)$. Now spupose $f'(x) = g'(x)$. Then $f'(x) - g'(x) = 0 = h'(x) \implies 
+h(x) = k$ for all $k \in \mathbb{R}$ by the previous proposition.
+\end{proof}
+
+\begin{proposition}
+    Let $A$ be an interval and assume $f: A \to \mathbb{R}$ is differentiable. Suppose $f'(x) > 0$ for all $x \in A$.
+    Then $f$ is strictly increasing.
+\end{proposition}
+\begin{proof}
+Let $A$ be an interval and assume $f: A \to \mathbb{R}$ is differentiable. Assume for contradiction that for some $x < y, f(x) \geq f(y)$.
+Then by the Mean Value Theorem, $\exists c \in (x, y) \;\; \dfrac{f(y) - f(x)}{y - x} = f'(c)$. But
+$f(y) - f(x) \leq 0$ and $y - x > 0$, so $\dfrac{f(y) - f(x)}{y-x} \leq 0$, so $f'(c) \leq 0$, contradiction.
+\end{proof}
+
+\begin{remark}
+    A similar statement can be proven: if $f'(x) < 0$ for all $x \in A$, $f$ is strictly decreasing.
+\end{remark}
+
+\begin{definition}[Local Maximum and Minimum]
+    Let $D$ be an interval. A point $x_0 \in D$ is a \emph{local maximizer} of a function $f: D \to \mathbb{R}$
+    if $\exists \delta > 0 \;\; V_\delta (x) \subseteq D$ and $f(x) \leq f(x_0) \;\; \forall x \in V_\delta(x_0)$.
+    In this case, we say $f$ has a \emph{local maximum} at $x_0$. An analogous statement can be made about \emph{local minimizers}
+    and the \emph{local minimum}.
+\end{definition}
+
+\begin{definition}[Higher Order Derivatives]
+    Let $A$ be an interval and $f: A \to \mathbb{R}$ be a functino. Then the $n$th derivative of $f$ at $x_0 \in A$
+    is defined as
+    $$f^{(n)}(x_0) = \lim\limits_{x \to x_0} \dfrac{f^{(n-1)}(x) - f^{(n-1)}(x_0)}{x - x_0}$$
+    if the limit exists.
+\end{definition}
+
+\begin{theorem}[Second Derivative Test]
+    Let $A$ be an open interval. Suppose $f: A \to \mathbb{R}$ has a second derivative on $A$. Also suppose $x_0 \in A$ satisfies
+    $f'(x_0) = 0$. If $f''(x_0) > 0$, then $x_0$ is a local minimizer of $f$. If $f''(x_0) < 0$, then $x_0$ is a local maximizer of $f$.
+\end{theorem}

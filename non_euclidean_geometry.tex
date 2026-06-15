@@ -1,0 +1,915 @@
+\chapter{Non-Euclidean Geometry}
+
+\section{Euclidean Geometry}
+\begin{axiom}[The Axioms of Euclidean Geometry]
+The following axioms define Euclidean geometry:
+\begin{enumerate}
+    \item Two points determine a unique straight line.
+    \item Any line segment can be extended indefinitely in both directions.
+    \item A circle may be described with any point and any radius.
+    \item All right angles are congruent.
+    \item If a straight line intersects two straight lines such that the sum of the interior angles on one side add up to less than two right angles, then the two straight lines, if extended indefinitely, meet on that side.
+\end{enumerate}
+\end{axiom}
+
+\begin{axiom}[Parallel Postulate]
+    There exists exactly one line through a point not on a given line that is parallel to the given line.
+\end{axiom}
+
+It can be shown that the fifth axiom is equivalent to the parallel postulate, which are also equivalent to the sum of the interior angles of a triangle being equal to 180 degrees.
+
+\begin{definition}[Distance]
+Let $d(P,Q)$ be a function which assigns a positive real number to any two points in the plane. We say $d$ is a \emph{distance function} or \emph{metric}
+if it satisfies the following properties for any three points $P, Q, and R$:
+\begin{enumerate}
+    \item $d(P,Q) \geq 0$ with equality if and only if $P = Q$
+    \item $d(P,Q) = d(Q,P)$
+    \item $d(P,R) \leq d(P,Q) + d(Q,R)$
+\end{enumerate}
+\end{definition}
+\begin{remark}
+We say the distance between $P$ and $Q$ is $d(P,Q)$, and usually denote this distance by $|PQ|$.
+\end{remark}
+
+\begin{definition}[Isometry]
+    An \emph{isometry} of the plane is a map from the plane to itself which preserves distances.
+    That is, $f$ is an isometry if for any point $P$ and $Q$, we have
+    $$d(f(P),f(Q)) = d(P,Q)$$.
+\end{definition}
+
+\begin{axiom}[Euclidean Isometry Axioms]
+    The Euclidean plane $\mathbb{R}^2$ has the following isometry axioms:
+    \begin{enumerate}
+        \item Given any points $P$ and $Q$, there exists an isometry $f$ so that $f(P) = Q$
+        \item Given a point $P$ and any two point $Q$ and $R$ which are equidistant from $P$, there
+        exists an isometry which fixes $P$ and sends $Q$ to $R$.
+        \item Given any line $l$, there exists an isometry which fixes every point in $l$ but fixes no other points in the plane.
+    \end{enumerate}
+\end{axiom}
+
+\section{Poincar\'e Upper Half Plane Model}
+Similar to Euclidean geometry, hyperbolic geometry posseses its own set of axioms. The first four axioms
+remain the same from Euclidean geometry, but there is a hyperbolic parallel postulate.
+
+\begin{axiom}[Hyperbolic Parallel Postulate]
+    Given any line $l$ and a point $P$ not on $l$, there exist infinitely many lines through $P$ 
+    that do not meet $\ell$.
+\end{axiom}
+
+We call spaces in which all the axioms of hyperbolic geometry hold a \emph{model} of hyperbolic geometry.
+
+\begin{definition}[Poincar\'e Upper Half Plane]
+    The \emph{Poincar\'e upper half plane} is the set of points $\mathcal{H}$ above the real axis
+    in the \emph{Argand plane}, where the Argand plane is the planar representation of the copmlex numbers.
+    That is, $$\mathcal{H} = \{ x + iy \mid y > 0 \}.$$
+    Along with this set of points, the upper half plane posses an arclength element of 
+    $$ds = \frac{\sqrt{dx^2+dy^2}}{y}.$$
+\end{definition}
+
+We will explore how the Poincar\'e upper half plane does indeed yield a model of hyperbolic geometry.
+
+\subsection*{$\mathcal{H}$ Lines}
+Recall that lines are the shortest distance between two points.
+
+Consider the curve $\mathbf{x}(y) = (x_0, y) \quad y \in [y_0, y_1]$. This is the
+vertical Euclidean line segment between $(x_0, y_0)$ and $(x_0, y_1)$. Then to find the length
+of this curve in the Poincar\'e upper half plane, we can integrate with the Poincar\'e arclength element:
+$$ s = \int_{y_0}^{y_1} \frac{\sqrt{0^2+1^2}}{y}dy = \int_{y_0}^{y_1} \frac{1}{y}dy = \ln\left(\frac{y_1}{y_0}\right).$$
+
+Now consider any piecewise smooth curve $\mathbf{x}(t) = (x(t), y(t))$ with 
+$\mathbf{x}(t_0) = (x_0, y_0)$ and $\mathbf{x}(t_1) = (x_0, y_1)$. So this curve has the same endpoints
+as the vertical Euclidean line segment above. Then we get
+\begin{align*}
+    s &= \int_{t_0}^{t_1} \frac{\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}}{y(t)}dt \\
+      &\geq \int_{t_0}^{t_1} \frac{\sqrt{\left(\frac{dy}{dt}\right)^2}}{y(t)}dt \\
+      &\geq \int_{t_0}^{t_1} \frac{\frac{dy}{dt}}{y(t)} dt \\
+      &= \int_{y(t_0)}^{y(t_1)} \frac{1}{u} du \\
+      &= \ln\left(\frac{y(t_1)}{y(t_0)}\right) \\
+      &= \ln\left(\frac{y_1}{y_0}\right)
+\end{align*}
+
+Hence, any other curve connecting two points with the same $x$-coordinate has length greater than or equal to
+the length (using the Poincar\'e arclength element) of a vertical Euclidean line. Thus, vertical Euclidean lines in the
+upper half plane are lines in the Poincar\'e model.
+
+Recall that isometries are maps that preserve lengths. In particular, it preserves arclengths. So to show that a map in the 
+Poincar\'e upper half plane model is an isometry, we must show that the map preserves the Poincar\'e arclength element. That is,
+a map $(u(x,y), v(x,y))$ is an isometry if
+$$\frac{\sqrt{du^2+dv^2}}{v} = \frac{\sqrt{dx^2+dy^2}}{y},$$
+or equivalently
+$$\frac{du^2+dv^2}{v^2} = \frac{dx^2 + dy^2}{y^2}.$$
+\begin{definition}[Horizontal Translation]
+    The map $T_a(x,y) = (x + a, y)$ is referred to as a \emph{horizontal translation by a}.
+\end{definition}
+\begin{proposition}
+    A horizontal translation by any $a \in \mathbb{R}$ is an isometry in the upper half plane.
+\end{proposition}
+\begin{proof}
+    To see that it is an isometry, note that for this map, $du = \frac{du}{dx}dx + \frac{du}{dy}dy= dx$ and $dv = \frac{dv}{dx}dx + \frac{dv}{dy}dy = dy$,
+    so clearly $\frac{du^2+dv^2}{v^2} = \frac{dx^2 + dy^2}{y^2}.$ Hence a horizontal translation by $a$ is indeed an isometry.
+\end{proof}
+
+\begin{definition}[Reflection]
+    The map $R_b(x, y) = (2b - x, y)$ is referred to as a \emph{reflection} through the vertical line $x = b$.
+\end{definition}
+\begin{proposition}
+    A reflection through the line $x = b$ for any $b \in \mathbb{R}$ is an isometry in the upper half plane.
+\end{proposition}
+\begin{proof}
+    To see that this is an isometry, we calculate $\frac{du^2+dv^2}{v^2}$ to get
+    $\frac{du^2+dv^2}{v^2} = \frac{\left((-1)dx\right)^2+dy^2}{v^2} = \frac{dx^2 + dy^2}{y^2}.$ Hence
+    a reflection through the line $x = b$ is an isometry in the upper half plane.
+\end{proof}
+
+\begin{definition}[Inversion in the Unit Circle]
+    The map $\Phi(x,y) = (\frac{x}{x^2+y^2}, \frac{y}{x^2+y^2})$ is referred to as \emph{inversion in the unit circle}.
+\end{definition}
+\begin{proposition}
+    Inversion in the unit circle is an isometry.
+\end{proposition}
+\begin{proof}
+Let us write $r^2 = x^2 + y^2$. This aides in checking the arclength element:
+\begin{align*}
+\frac{du^2 + dv^2}{v^2}
+&= \frac{r^4}{y^2}
+\left(
+\left(
+\frac{r^2 dx - 2x^2 dx - 2xy\,dy}{r^4}
+\right)^2
++
+\left(
+\frac{r^2 dy - 2xy\,dx - 2y^2 dy}{r^4}
+\right)^2
+\right) \\[6pt]
+&= \frac{1}{y^2}
+\left(
+\frac{
+\big((y^2 - x^2)dx - 2xy\,dy\big)^2
++
+\big((x^2 - y^2)dy - 2xy\,dx\big)^2
+}{r^4}
+\right) \\[6pt]
+&= \frac{1}{y^2 r^4}
+\Big(
+(x^4 - 2x^2y^2 + y^4 + 4x^2y^2)\,dx^2 \\
+&\qquad\qquad
+- \big(2xy(y^2 - x^2) + 2xy(x^2 - y^2)\big)\,dx\,dy
++ r^4\,dy^2
+\Big) \\[6pt]
+&= \frac{dx^2 + dy^2}{y^2}.
+\end{align*}
+\end{proof}
+
+Generally, the image of a point $P$ under inversion in the circle centered at $O$ and with radius $r$ is the point $P'$ on the ray $OP$
+and such that
+$$|OP'| = \frac{r^2}{|OP|}$$
+
+\begin{definition}[Inversion in a Circle]
+    Let $C$ be a circle with center $O$ and radius $r$, and let $A$ be any point other than $O$. If 
+    $A'$ is the point on the ray $OA$ that lies on the same side of $O$ as $A$ and satisfies
+    $$|OA'| = \frac{r^2}{|OA|},$$ then $A'$ is called the \emph{inverse of $A$ with respect to C}.
+    The point $O$ is called the \emph{center of inversion} and $C$ is called the \emph{circle of inversion}.
+    The transformation
+    $$\rho: \mathbb{R}^2 \setminus \{O\} \to \mathbb{R}^2 \setminus \{O\} \quad A \mapsto A'$$
+    is \emph{inversion in C}.
+\end{definition}
+
+\begin{lemma}
+    Let $\ell$ be a line. If it does not pass through the origin, then the image of $\ell$ under inversion
+    in the unit circle is a circle punctured at the origin. If $\ell$ is punctured at the origin, then $\ell$ maps 
+    to itself under the inversion.
+\end{lemma}
+\begin{proof}
+Recall that inversion in the unit circle is given by
+\[
+\rho(x,y)
+=
+\left(
+\frac{x}{x^2+y^2},
+\frac{y}{x^2+y^2}
+\right)
+=
+(u,v).
+\]
+
+Note that $\rho^{-1}=\rho$. Indeed,
+\[
+\rho(\rho(x,y))=(x,y).
+\]
+
+Suppose first that $\ell$ is given by
+\[
+ax+by=c,
+\]
+with $c\neq 0$, so that $\ell$ does not pass through the origin. Since
+\[
+x=\frac{u}{u^2+v^2},
+\qquad
+y=\frac{v}{u^2+v^2},
+\]
+substituting into the equation of $\ell$ yields
+\[
+a\frac{u}{u^2+v^2}+b\frac{v}{u^2+v^2}=c.
+\]
+Multiplying both sides by $u^2+v^2$, we obtain
+\[
+au+bv=c(u^2+v^2),
+\]
+or equivalently,
+\[
+u^2+v^2-\frac{a}{c}u-\frac{b}{c}v=0.
+\]
+This is the equation of a circle passing through $(0,0)$. Since $\rho$ is not defined at $(0,0)$, the image of $\ell$ is a circle punctured at the origin.
+
+Now suppose $c=0$, so that $\ell$ has equation
+\[
+ax+by=0,
+\]
+and passes through the origin. Substituting as before gives
+\[
+a\frac{u}{u^2+v^2}+b\frac{v}{u^2+v^2}=0,
+\]
+which simplifies to
+\[
+au+bv=0.
+\]
+Thus $\ell$ maps to itself under inversion, except for the origin, where $\rho$ is undefined.
+
+Therefore, a line not passing through the origin maps to a circle punctured at the origin, while a line through the origin maps to itself.
+\end{proof}
+
+\begin{lemma}
+Let $C$ be a circle. If it does not pass through the origin, then the image of $C$ under inversion
+in the unit circle is another circle. If it is punctured at the origin, then the image of $C$ under inversion
+in the unit circle is a line that does not pass through the origin.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be the circle with equation
+\[
+(x-a)^2 + (y-b)^2 = r^2.
+\]
+Expanding, we obtain
+\[
+x^2 + y^2 - 2ax - 2by = r^2 - a^2 - b^2. \tag{$\ast$}
+\]
+
+Recall that inversion in the unit circle is given by
+\[
+\rho(x,y)
+=
+\left(
+\frac{x}{x^2+y^2},
+\frac{y}{x^2+y^2}
+\right)
+=
+(u,v),
+\]
+and that $\rho^{-1} = \rho$, so
+\[
+x = \frac{u}{u^2+v^2},
+\qquad
+y = \frac{v}{u^2+v^2}.
+\]
+
+Substituting into $(\ast)$ yields
+\[
+\frac{1}{u^2+v^2}
+-
+\frac{2au}{u^2+v^2}
+-
+\frac{2bv}{u^2+v^2}
+=
+r^2 - a^2 - b^2.
+\]
+Multiplying both sides by $u^2+v^2$, we obtain
+\[
+1 - 2au - 2bv = (r^2 - a^2 - b^2)(u^2+v^2). \tag{$\dagger$}
+\]
+
+If $r^2 - a^2 - b^2 \neq 0$, then $(\dagger)$ is the equation of a circle in the $(u,v)$-plane.
+In this case, the original circle $C$ does not pass through the origin, since $(\ast)$ would fail
+at $(0,0)$.
+
+If $r^2 - a^2 - b^2 = 0$, then $C$ passes through the origin, and $(\dagger)$ reduces to
+\[
+1 - 2au - 2bv = 0,
+\]
+which is the equation of a line not passing through the origin.
+
+Therefore, a circle not passing through the origin maps to another circle under inversion,
+while a circle passing through the origin maps to a line not passing through the origin.
+\end{proof}
+
+\begin{lemma}
+Inversion in the unit circle preserves angles.
+\end{lemma}
+\begin{proof}
+It suffices to consider an angle $\alpha$ formed by the intersection of a line $\ell$ not passing
+through the origin and a line $\ell'$ passing through the origin, since any angle can be written
+as a sum or difference of such angles.
+
+Let $A$ be the point of intersection of $\ell$ and $\ell'$. Let $P$ be the point on $\ell$ such that
+$OP \perp \ell$. Let $P'$ be the image of $P$ under inversion, and let $\Gamma$ be the image of $\ell$
+under inversion. Then $\Gamma$ is a circle with diameter $OP'$. Let $A'$ be the image of $A$, so that
+$A'$ is the point of intersection of $\Gamma$ with $\ell'$. Let $\ell''$ be the tangent to $\Gamma$
+at $A'$. The angle $\beta$ formed by $\ell'$ and $\ell''$ is the image of the angle $\alpha$ under
+inversion.
+
+We claim that $\alpha = \beta$. Consider the triangles $\triangle OAP$ and $\triangle OP'A'$. Each
+is a right triangle, since $OP \perp \ell$ and $OP' \perp \ell''$, and both share the angle at $O$.
+Hence the triangles are similar. It follows that
+\[
+\angle OAP = \angle A'P'O = \alpha.
+\]
+
+Now observe that the radius $OA'$ is perpendicular to the tangent $\ell''$ at $A'$. Therefore, the
+angle between $\ell''$ and the chord $A'P'$ is equal to the angle between $A'P'$ and $OA'$. That is,
+\[
+\beta = \angle A'P'O.
+\]
+
+Combining the two equalities, we obtain
+\[
+\alpha = \beta.
+\]
+Thus inversion preserves angles.
+\end{proof}
+
+\begin{corollary}
+$\mathcal{H}$-lines (geodesics) in the Poincar\'e upper half plane are vertical Euclidean lines
+and Euclidean half circles that are perpendicular to the x-axis.
+\end{corollary}
+\begin{proof}
+Let $P,Q \in \mathcal{H}$.
+
+Let $\Gamma$ be the Euclidean circle passing through $P$ and $Q$ whose center lies on the $x$-axis.
+Let $\Gamma$ intersect the $x$-axis at the points $M$ and $N$. (To find $M$ and $N$, let the center
+be $C=(x_0,0)$ with $x_0 \in \mathbb{R}$. Since $|PC|=|QC|=r$, we have $M=C-r$ and $N=C+r$.)
+
+Let $\psi$ be the horizontal translation by $-M$ composed with inversion in the unit circle.
+Under $\psi$, the circle $\Gamma$ is mapped to a Euclidean line not passing through the origin.
+Indeed, after translation, $\Gamma$ becomes a circle passing through the origin, and inversion
+maps such a circle to a line.
+
+Therefore $\psi(\Gamma)$ is a Euclidean line. In fact, it is a vertical line, since $\psi$ preserves
+angles.
+
+Vertical lines are geodesics in $(\mathcal{H},ds)$, and isometries preserve arc length. Hence
+$\psi^{-1}$ maps vertical lines to geodesics. It follows that $\Gamma$ is a geodesic through $P$
+and $Q$.
+
+Thus the geodesic through $P$ and $Q$ is the Euclidean circle through $P$ and $Q$ whose center lies
+on the $x$-axis.
+\end{proof}
+
+\begin{remark}
+One can prove that these are the only geodesics in $(\mathcal{H}, ds)$.
+\end{remark}
+
+\section{Fractional Linear Transformations}
+\begin{definition}[Orientation-Preserving Isometries]
+    Let $f: \mathcal{H} \to \mathcal{H}$ be an isometry. We call $f$
+    an \emph{orientation preserving} isometry or \emph{direct} isometry if
+    the image of every clockwise oriented triangle is oriented clockwise.
+\end{definition}
+
+\begin{proposition}
+    The set of all isometries of $(\mathcal{H}, ds)$ form a group under function composition.
+\end{proposition}
+\begin{proof}
+    Let $f, g$ be isometries of $(\mathcal{H}, ds)$. The composition of two isometries is an isometry,
+    so the set is closed. Further, function composition is associative. There does indeed exist an identity isometry
+    that clearly preserves the arclength element, and the inverse of an isometry must also be an isometry.
+\end{proof}
+
+\begin{definition}[Extended Complex Numbers]
+    The \emph{extended complex numbers} are denoted by $\widehat{\mathbb{C}}$ and defined by
+    $\widehat{\mathbb{C}} = \mathbb{C} \cup \{ \infty \}$.
+\end{definition}
+
+\begin{definition}[Fractional Linear Transformation]
+    A \emph{fractional linear transformation} or \emph{M\"obius transformation} is a function
+    $$T: \widehat{\mathbb{C}} \to \widehat{\mathbb{C}} \quad z \mapsto \frac{az+b}{cz+d}$$
+    where $a, b, c, d \in \mathbb{C}$ and $ad - bc \neq 0$. If $c = 0$, then we adopt the convention
+    that $T(\infty) = \infty$, and otherwise $T(-\frac{d}{c}) = \infty$ and $T(\infty) = \frac{a}{c}$.
+\end{definition}
+One can easily see that the set of all fractional linear transformations is a group.
+
+\begin{definition}[Matrix Representation]
+    Let $T$ be a fractional linear transformation. Then its \emph{matrix representation}
+    is the matrix $\gamma = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ and write $T = T_\gamma$.
+\end{definition}
+
+Since $ad - bc \neq 0$, it follows that $\gamma \in \operatorname{GL}_2(\mathbb{C})$.
+
+\begin{remark}
+Matrix representation is not unique, as the matrix can be multiplied by a nonzero scalar and represent the same
+transformation, so we introduce the equivalence relation $\gamma \sim \gamma'$ if $T_\gamma = T_{\gamma'}$.
+\end{remark}
+
+\begin{theorem}
+Let $T_{\gamma_1}$ and $T_{\gamma_2}$ be two fractional linear transformations with associated matrices
+$\gamma_1$ and $\gamma_2$. Then $T_{\gamma_1} \circ T_{\gamma_2}$ is a fractional linear transformation
+with associated matrix $\gamma_1\gamma_2$.
+\end{theorem}
+\begin{proof}
+By definition,
+$T_{\gamma_1}(z) = \frac{az+b}{cz+d}$ and
+$T_{\gamma_2}(z) = \frac{ez+f}{gz+h}$.
+We compute
+\[
+(T_{\gamma_1} \circ T_{\gamma_2})(z)
+=
+T_{\gamma_1}\!\left(\frac{ez+f}{gz+h}\right)
+=
+\frac{a\left(\frac{ez+f}{gz+h}\right)+b}{c\left(\frac{ez+f}{gz+h}\right)+d}.
+\]
+Multiplying numerator and denominator by $gz+h$, we obtain
+\[
+(T_{\gamma_1} \circ T_{\gamma_2})(z)
+=
+\frac{(ae+bg)z + (af+bh)}{(ce+dg)z + (cf+dh)}.
+\]
+
+On the other hand,
+\[
+\gamma_1 \gamma_2
+=
+\begin{bmatrix}
+a & b \\
+c & d
+\end{bmatrix}
+\begin{bmatrix}
+e & f \\
+g & h
+\end{bmatrix}
+=
+\begin{bmatrix}
+ae+bg & af+bh \\
+ce+dg & cf+dh
+\end{bmatrix}.
+\]
+Since $\det(\gamma_1)\neq 0$ and $\det(\gamma_2)\neq 0$, we have
+$\det(\gamma_1\gamma_2)=\det(\gamma_1)\det(\gamma_2)\neq 0$, so the fractional linear transformation associated to $\gamma_1\gamma_2$ is therefore
+\[
+T_{\gamma_1\gamma_2}(z)
+=
+\frac{(ae+bg)z + (af+bh)}{(ce+dg)z + (cf+dh)}.
+\]
+Hence $T_{\gamma_1} \circ T_{\gamma_2} = T_{\gamma_1\gamma_2}$.
+\end{proof}
+
+\begin{theorem}
+Let $T(z) = \frac{az + b}{cz + d}$ be a fractional linear transformation. The the inverse of 
+$T$ is also a fractional linear transformation and can be written no the form 
+$T^{-1}(z) = \frac{dz - b}{-cz + a}$.
+\end{theorem}
+\begin{proof}
+If $\gamma = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$, then $\gamma^{-1} = \frac{1}{ad-bc}\begin{bmatrix} d & -b \\ c- & a \end{bmatrix}$.
+But $\frac{1}{ad-bc}\begin{bmatrix} d & -b \\ c- & a \end{bmatrix} \sim \begin{bmatrix} d & -b \\ c- & a \end{bmatrix}$,
+so $T^{-1}(z) = T_{\gamma^{-1}}(z) = \frac{dz-b}{-cz + a}$.
+\end{proof}
+
+\begin{lemma}
+The horizontal translation $T_a(x,y) = (x+a, y)$ can be given by a fractional linear transformation which
+is represented by an element of $\operatorname{SL}_2(\mathbb{R})$.
+\end{lemma}
+\begin{proof}
+We can write $T_a: \widehat{\mathbb{C}} \to \widehat{\mathbb{C}} \quad z \mapsto z + a$ which is represented by
+$\tau_a = \begin{bmatrix} 1 & a \\ 0 & 1 \end{bmatrix} \in \operatorname{SL}_2(\mathbb{R})$.
+\end{proof}
+\begin{lemma}
+The map 
+$$\phi(x,y) = (\frac{-x}{x^2+y^2}, \frac{y}{x^2+y^2})$$
+which is inversion in the unit circle composed with reflection with respect to $x = 0$ can be given
+by a fractional linear transformation which is represented by an element of $\operatorname{SL}_2(\mathbb{R})$.
+\end{lemma}
+\begin{proof}
+We can write $\phi: \widehat{\mathbb{C}} \to \widehat{\mathbb{C}} \quad z = x + iy \mapsto \frac{-x + iy}{x^2+y^2} = \frac{-\overline{z}}{z\overline{z}} = -\frac{1}{z}$
+which is represented by $\sigma = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} \in \operatorname{SL}_2(\mathbb{R})$.
+\end{proof}
+
+\begin{theorem}
+    Every $\gamma \ in \operatorname{SL}_2(\mathbb{R})$ represents a
+    fractional linear transformation which is an orientation preserving isometry of
+    the Poincar\'e upper half plane.
+\end{theorem}
+\begin{proof}
+Recall that $\sigma$ is the matrix representing inversion in the unit circle composed with reflection
+about the line $x=0$, and that $\tau_a$ is the horizontal translation by $a$.
+In matrix form,
+\[
+\sigma =
+\begin{bmatrix}
+0 & -1 \\
+1 & 0
+\end{bmatrix},
+\qquad
+\tau_a =
+\begin{bmatrix}
+1 & a \\
+0 & 1
+\end{bmatrix}.
+\]
+
+First compute
+\[
+\sigma \tau_r
+=
+\begin{bmatrix}
+0 & -1 \\
+1 & 0
+\end{bmatrix}
+\begin{bmatrix}
+1 & r \\
+0 & 1
+\end{bmatrix}
+=
+\begin{bmatrix}
+0 & -1 \\
+1 & r
+\end{bmatrix}.
+\]
+Hence
+\[
+\sigma \tau_s \sigma \tau_r
+=
+\begin{bmatrix}
+0 & -1 \\
+1 & s
+\end{bmatrix}
+\begin{bmatrix}
+0 & -1 \\
+1 & r
+\end{bmatrix}
+=
+\begin{bmatrix}
+-1 & -r \\
+s & rs-1
+\end{bmatrix}.
+\]
+Multiplying on the left by $\sigma\tau_t$ gives
+\begin{align*}
+\sigma \tau_t \sigma \tau_s \sigma \tau_r
+&=
+\begin{bmatrix}
+0 & -1 \\
+1 & t
+\end{bmatrix}
+\begin{bmatrix}
+-1 & -r \\
+s & rs-1
+\end{bmatrix} \\
+&=
+\begin{bmatrix}
+-s & 1-rs \\
+st-1 & rst-r-t
+\end{bmatrix}.
+\end{align*}
+
+Now let $\gamma=\begin{bmatrix} a & b \\ c & d \end{bmatrix}\in SL(2,\mathbb{R})$.
+
+\medskip
+\noindent
+\textbf{Case 1: $a\neq 0$.}
+Set $s=-a$. Matching entries with
+$\sigma \tau_t \sigma \tau_s \sigma \tau_r=
+\begin{bmatrix}
+-s & 1-rs \\
+st-1 & rst-r-t
+\end{bmatrix}$
+gives
+\[
+b = 1-rs = 1+ar,
+\qquad
+c = st-1 = -at-1.
+\]
+Thus
+\[
+r=\frac{b-1}{a},
+\qquad
+t=-\frac{1+c}{a}.
+\]
+With these choices of $r,s,t$, we obtain
+\[
+\gamma = \sigma \tau_t \sigma \tau_s \sigma \tau_r.
+\]
+
+\medskip
+\noindent
+\textbf{Case 2: $a=0$.}
+Then $\det(\gamma)=ad-bc=1$ implies $-bc=1$, so in particular $c\neq 0$.
+Compute
+\[
+\sigma\gamma
+=
+\begin{bmatrix}
+0 & -1 \\
+1 & 0
+\end{bmatrix}
+\begin{bmatrix}
+0 & b \\
+c & d
+\end{bmatrix}
+=
+\begin{bmatrix}
+-c & -d \\
+0 & b
+\end{bmatrix}.
+\]
+Since $-c\neq 0$, the matrix $\sigma\gamma$ falls under Case 1, so $\sigma\gamma$ can be written as a
+product of $\sigma$'s and $\tau$'s. Multiplying on the left by $\sigma$ (and using $\sigma^{-1}=\sigma^3$)
+shows that $\gamma$ itself can be written as a product of $\sigma$'s and $\tau$'s as well.
+
+Therefore every $\gamma\in SL(2,\mathbb{R})$ is a composition of $\sigma$'s and $\tau_a$'s, proving the claim.
+\end{proof}
+
+\begin{remark}
+This is equivalent to saying that the group $\operatorname{SL}_2(\mathbb{R})$ is generated by $\sigma$ and $\tau_a$, $a \in \mathbb{R}$.
+An easy corollary to this is that every $\gamma \in \operatorname{SL}_2(\mathbb{R})$ represents a fractional
+linear transformation which is an oreintation-preserving isometry of the Poincar\'e upper half plane, since $\sigma$ and 
+$\tau_a$ are both orientation-preserving isometries.
+\end{remark}
+
+\begin{theorem}
+    The image of a circle or line in $\mathbb{C}$ under a fractional linear transformation is again a circle
+    or a line.
+\end{theorem}
+\begin{proof}
+    In the proof of the previous theorem, the numbers $r, s, t$ did not need to be real. Therefore we can also
+    solve for $a, b, c, d$ even if the numbers are complex. Then every $\gamma \in \operatorname{SL}_2(\mathbb{C})$
+    can be written as a compositino of $\sigma$'s and $\tau_a$'s, $a \in \mathbb{C}$. But both $\sigma$ and 
+    $\tau_a$ send lines and circles to lines and circles (although they are not isometries of $\mathcal{H}$ anymore), so every
+    $\gamma$ sends lines and circles to lines and circles.
+\end{proof}
+
+\section*{The Cross Ratio}
+\begin{definition}
+Let $a, b, c, d \in \widehat{\mathbb{C}}$, at least three of which are distinct. Then the
+\emph{cross ratio} of $a, b, c, d$ is 
+$$(a, b; c, d) = \frac{\frac{a-c}{a-d}}{\frac{b-c}{b-d}} \in \widehat{\mathbb{C}}$$
+\end{definition}
+
+\begin{remark}
+If one of the $a, b, c, d$ is $\infty$, then the cross ratio is defined by taking the appropriate limit.
+\end{remark}
+
+\begin{proposition}
+$T(z) = (z, a; b, c)$ with distinct $a, b, c \in \widehat{\mathbb{C}}$ defines a fractional linear transformation.
+\end{proposition}
+\begin{proposition}
+Let $a,b,c\in\widehat{\mathbb C}$ be distinct. Define
+\[
+T(z)=\frac{(z-b)(a-c)}{(z-c)(a-b)}.
+\]
+Then $T$ is a fractional linear transformation.
+\end{proposition}
+
+\begin{proof}
+Assume first that $a,b,c\in\mathbb C$. Expanding numerator and denominator gives
+\[
+T(z)=\frac{(a-c)z-b(a-c)}{(a-b)z-c(a-b)}.
+\]
+Thus $T$ has the form
+\[
+T(z)=\frac{\bar a z+\bar b}{\bar c z+\bar d},
+\]
+where
+\[
+\bar a=a-c,\qquad \bar b=b(c-a),\qquad \bar c=a-b,\qquad \bar d=c(b-a).
+\]
+We compute
+\[
+\bar a\bar d-\bar b\bar c
+=(a-c)c(b-a)-b(c-a)(a-b)
+=(a-b)(c-a)(c-b).
+\]
+Since $a,b,c$ are distinct, this determinant is nonzero, so $T$ is a fractional linear transformation
+on $\mathbb C$.
+
+Next we determine the values at the exceptional points. Since $\bar c\neq 0$, we have
+\[
+T\!\left(-\frac{\bar d}{\bar c}\right)
+=
+\lim_{z\to c}\frac{(z-b)(a-c)}{(z-c)(a-b)}
+=\infty.
+\]
+Moreover,
+\[
+T(\infty)
+=
+\lim_{z\to\infty}\frac{(z-b)(a-c)}{(z-c)(a-b)}
+=
+\lim_{z\to\infty}
+\frac{\left(1-\frac{b}{z}\right)(a-c)}{\left(1-\frac{c}{z}\right)(a-b)}
+=
+\frac{a-c}{a-b}
+= \frac{\bar a}{\bar c}.
+\]
+
+Now consider cases where one of $a,b,c$ is $\infty$.
+
+If $a=\infty$, then
+\[
+T(z)=\lim_{a\to\infty}\frac{(z-b)(a-c)}{(z-c)(a-b)}
+=
+\frac{z-b}{z-c}.
+\]
+
+If $b=\infty$, then
+\[
+T(z)=\lim_{b\to\infty}\frac{(z-b)(a-c)}{(z-c)(a-b)}
+=
+\frac{c-a}{z-c}.
+\]
+
+If $c=\infty$, then
+\[
+T(z)=\lim_{c\to\infty}\frac{(z-b)(a-c)}{(z-c)(a-b)}
+=
+\frac{-z+b}{b-a}.
+\]
+
+In each case, $T$ is a quotient of linear functions with nonzero determinant and extends naturally
+to $\widehat{\mathbb C}$ by assigning appropriate values at $\infty$. Therefore $T$ is a
+fractional linear transformation.
+\end{proof}
+
+\begin{lemma}
+Let $S$ be a fractional linear transformation such that
+\[
+S(1)=1,\qquad S(0)=0,\qquad S(\infty)=\infty.
+\]
+Then $S=\mathrm{Id}$.
+\end{lemma}
+
+\begin{proof}
+Write
+\[
+S(z)=\frac{az+b}{cz+d},
+\]
+with $ad-bc\neq 0$.
+From $S(0)=0$ we obtain $\frac{b}{d}=0$, hence $b=0$.
+From $S(\infty)=\infty$ it follows that $c=0$.
+Finally,
+\[
+1=S(1)=\frac{a}{d},
+\]
+so $a=d$.
+Thus
+\[
+S(z)=\frac{az}{d}=z,
+\]
+and hence $S=\mathrm{Id}$.
+\end{proof}
+
+\begin{theorem}
+Let $T(z) = (z, a; b, c)$ for distinct $a, b, c \in \widehat{\mathbb{C}}$. Then
+$T(a) = 1$, $T(b) = 0$, and $T(c) = \infty$, and $T$ is the unique fractional linear transformation with
+this property.
+\end{theorem}
+
+\begin{proof}
+Define
+\[
+T(z)=\frac{(z-b)(a-c)}{(z-c)(a-b)}.
+\]
+A direct computation shows
+\[
+T(a)=\frac{(a-b)(a-c)}{(a-c)(a-b)}=1,\qquad
+T(b)=\frac{(b-b)(a-c)}{(b-c)(a-b)}=0,
+\]
+and
+\[
+T(c)=\frac{(c-b)(a-c)}{(c-c)(a-b)}=\infty.
+\]
+Suppose $T$ and $S$ are fractional linear transformations such that
+\[
+T(a)=S(a)=1,\qquad T(b)=S(b)=0,\qquad T(c)=S(c)=\infty.
+\]
+Then
+\[
+ST^{-1}(1)=S(a)=1,\qquad ST^{-1}(0)=S(b)=0,\qquad ST^{-1}(\infty)=S(c)=\infty.
+\]
+By the above lemma, $ST^{-1}=\mathrm{Id}$, and therefore $S=T$.
+Thus $T$ is unique.
+\end{proof}
+
+\begin{corollary}
+There exists a unique Möbius transformation that sends any three distinct points of
+$\widehat{\mathbb C}$ to any other three distinct points of $\widehat{\mathbb C}$.
+\end{corollary}
+
+\begin{proof}
+Suppose $z_1,z_2,z_3\in\widehat{\mathbb C}$ are distinct and $w_1,w_2,w_3\in\widehat{\mathbb C}$ are distinct.
+Let $T_1$ be the unique fractional linear transformation that sends
+\[
+(z_1,z_2,z_3)\ \text{to}\ (1,0,\infty),
+\]
+and let $T_2$ be the unique fractional linear transformation that sends
+\[
+(w_1,w_2,w_3)\ \text{to}\ (1,0,\infty).
+\]
+Then $T_2^{-1}$ sends $(1,0,\infty)$ to $(w_1,w_2,w_3)$, so the composition
+\[
+T(z) = (T_2^{-1}\circ T_1)(z)
+\]
+is a fractional linear transformation that sends $(z_1,z_2,z_3)$ to $(w_1,w_2,w_3)$.
+
+Moreover, $T$ is unique with this property.
+\end{proof}
+
+\begin{corollary}
+If a fractional linear transformation $T$ fixes three distinct points
+$z_1,z_2,z_3\in\widehat{\mathbb C}$, then $T=\mathrm{Id}$.
+\end{corollary}
+
+\begin{proof}
+Note that $T$ and $\mathrm{Id}$ both fix the three distinct points
+$z_1,z_2,z_3$. By Corollary~1, there is a unique fractional linear
+transformation sending $(z_1,z_2,z_3)$ to itself. Since both $T$ and
+$\mathrm{Id}$ have this property, we conclude that $T=\mathrm{Id}$.
+\end{proof}
+
+\section{Poincar\'e Isometries}
+
+\begin{definition}[Translation]
+    An isometry $f$ is a \emph{translation} if it is orientation preserving and is either the identity or has no fixed points.
+\end{definition}
+
+Consider points $P = a + ib$, $Q = c + id$ with $b, d > 0$. We look for an isometry $T$ such that $T(P) = Q$ and
+$T(\infty) = \infty$. Under this isometry, a geodesic through $P$ and $\infty$ must be sent to a geodesic through $Q$ and 
+$\infty$. That is, a vertical line at $a$ gets mapped to a vertical line at $c$. Thus we search for an isometry that sends
+$(a + ib, a, \infty)$ to $(c + id, c, \infty)$, which we can find the associated matrix to be
+$\begin{bmatrix}d&bc-ad\\0&b\end{bmatrix}$ with Corollary~8.3.20. The isometry is given by $T(z) = \dfrac{dz + bc - ad}{b}$. We look at the fixed points $z_0$ of $T$ where
+$T(z_0) = z_0$. Equivalently, $\dfrac{dz_0 + bc - ad}{b} = z$. Solving for $z_0$, we have $z_0 = \dfrac{ad-bc}{d-b}$.
+If $d - b \neq 0$, then $z_0 \in \mathbb{R}$, hence $z_0 \notin \mathcal{H}$ and therefore $T$ has no fixed points in $\mathcal{H}$.
+If $d - b = 0$, then $z_0 = \infty$, so again $z_0 \notin \mathcal{H}$ and therefore $T$ has no fixed points in $\mathcal{H}$. Since the
+determinant of the associated matrix $bd$ is positive, it can be scaled so that it is an element of $\operatorname{SL}_2(\mathbb{R})$, and
+thus it is orientation preserving. Thus we have shown that this isometry is a translation that sends $P$ to $Q$.
+
+To look at these types of isometries more generally, consider a fractional linear transformation of the form
+$T(z) = \dfrac{az + b}{cz + d}$. Solving for the fixed points of $T$, we get that
+$$z = \dfrac{-(d-a) \pm \sqrt{(d-a)^2 + 4bc}}{2c}.$$
+Assuming $c \neq 0$, we have two real solutions if $\Delta := (d-a)^2 + 4bc > 0$, one real solution if 
+$\Delta = 0$, and two complex solutions if $\Delta < 0$. This means that $T$ has no fixed points in $\mathcal{H}$ if
+$\Delta \geq 0$ and one fixed point if $\Delta < 0$ as only one of $z$ and $\overline{z}$ has a positive imaginary part.
+
+\begin{definition}[Hyperbolic and Parabolic Translations]
+    If the isometry as defined above satisfies $\Delta > 0$, then the isometry is called a \emph{hyperbolic} translation. If
+    $\Delta = 0$, then it is called a \emph{parabolic} translation.
+\end{definition}
+
+\begin{definition}[Rotation]
+    An isometry $f$ is a \emph{rotation} if it is orientation preserving and is either the identity or has one fixed point. We call the fixed point
+    the \emph{center of rotation} for $f$. 
+\end{definition}
+
+A rotation about the point $P = i$ is given by the fractional linear transformation with associated matrix 
+$\begin{bmatrix} \cos(\frac{\theta}{2})&\sin(\frac{\theta}{2})\\-\sin(\frac{\theta}{2})&\cos(\frac{\theta}{2})\end{bmatrix}$.
+To rotate around an arbitrary point $Q$, we can simply apply the translation that maps $Q$ to $i$, apply the rotation about $i$, and apply the translation
+that maps $i$ to $Q$.
+
+\begin{definition}[Reflection]
+    An isometry $f$ is a \emph{reflection} through the line $\ell$ if it is orientation reversing and 
+    all points in $\ell$ are fixed while all other points are not fixed.
+\end{definition}
+It is easy to see that the isometry that is a reflection through the imaginary axis is given by $R_0(z) = -\overline{z} = \gamma \cdot \overline{z}$
+where $\gamma = \begin{bmatrix}-1&0\\0&1 \end{bmatrix}$. Note that $\gamma^2 = \mathrm{Id}$. For a general reflection through a line $\ell$, move $\ell$ to the
+imaginary axis by an isometry $T_{\gamma_1}$, perform the reflection through the imaginary axis, then move the imaginary axis back to $\ell$.
+That is, $R_\ell(z) = T_{\gamma_1}^{-1} \circ R_0 \circ T_{\gamma_1}(z) = \gamma_1^{-1} \gamma \overline{\gamma_1 z} = \gamma_1^{-1} \gamma \gamma_1 \overline{z}
+= \gamma_1^{-1}(\gamma \gamma_1 \gamma) \gamma \overline{z} = \gamma_2 \gamma \overline{z} = \gamma_2 (- \overline{z})$ where
+$\gamma_2 \in \operatorname{SL}_2(\mathbb{R})$. Hence, every reflection can be written as $R_\ell (z) = \gamma(-\overline{z}) = 
+\dfrac{-a\overline{z} + b}{-c \overline{z} + d}$ for some $\gamma = \begin{bmatrix}a&b\\c&d \end{bmatrix} \in \operatorname{SL}_2(\mathbb{R})$.
+
+\begin{theorem}
+Every isometry $f$ of $\mathcal{H}$ which is orientation reversing can be written as $f(z) = \gamma(-\overline{z}) = \dfrac{-a\overline{z} + b}{-c \overline{z} + d}$ for some
+$\gamma \in \operatorname{SL}_2(\mathbb{R})$.
+\end{theorem}
+\begin{proof}
+Let $G$ be the group of isometries of $\mathcal{H}$. Let $H = \operatorname{SL}_2 (\mathbb{R})$ be the subgroup of $G$ consisting of orientation preserving isometries.
+Note that $g(z) = -\overline{z}$ is not an orientation preserving isometry, so $Hg$ is a coset of $g$. Suppose $f$ is another orientation reversing isometry of
+$\mathcal{H}$. Then $gf$ is orientation preserving, so $Hgf = H$. hence $H$ has index $2$ in $G$, so $Hg$ is the full set of orientation reversing isometries.
+This implies that any orientation reversing isometry can be written as $f(z) = \gamma g(z) = \gamma(-\overline{z})$ where $\gamma \in H$.
+\end{proof}
+
+\begin{theorem}
+    Let $f(z) = \gamma(-overline{z}) = \dfrac{-a\overline{z} + b}{-c \overline{z} + d}$ for some
+$\gamma \in \operatorname{SL}_2(\mathbb{R})$. Then $f$ is a reflection if and only if $a = d$.
+\end{theorem}
+\begin{proof}
+Assume $f(z) = \dfrac{-a\overline{z} + b}{-c \overline{z} + d}$. We analyze the fixed points, where $\dfrac{-a\overline{z} + b}{-c \overline{z} + d} = z$.
+Rearranging, we have $cz\overline{z} + b = dz + a \overline{z}$. Notice that the LHS is a real number, which implies that $dz + a\overline{z}$ is a real number.
+Write $dz + a\overline{z}$ as $d(x + iy) + a(x - iy) = (d+a)x + i(d-a)y$. In order for $f$ to have fixed points, the imaginary part of the RHS must be zero, implying that
+$f$ has fixed points if and only if $d = a$. So if $f$ is a reflection, then $f$ has fixed points, so $a = d$. If $a = d$, then notice that
+$cz\overline{z} = b = a(z + \overline{z})$, equivalently $c(x^2 + y^2) + b = a(2x)$ implies $c(x^2 + y^2) - 2ax + b = 0$. For
+$c \neq 0$, this is a circle with center on the real axis, so it is a line. For $c = 0$, then $a \neq 0$ since $\det \gamma = 1$, so we get that
+$x = \dfrac{b}{2a}$, which is also a line. So $f$ fixes every point on a geodesic, but no other points, so $f$ is a reflection.
+\end{proof}
+We can finally find an explicit equation for the distance between two points in the Poincar\'e Upper Half-Plane. We already know the distance between two points
+if they lie on the same vertical line, so let $P, Q \in \mathcal{H}$ lie not on the same vertical line. Then the line between $P$ and $Q$ is a half circle with 
+center on the real axis, with left endpoint $M$ and right endpoint $N$. Then we can find an isometry $T$ such that $T(P) = i$, $T(M) = O$, and $T(N) = \infty$. Since $T$ is an isometry,
+it follows  that $d(P,Q) = d(T(P), T(Q))$. We already know $T(P)$, so this reduces to finding $T(Q)$. Note that clearly 
+$T(Q) = 0 + ic$ for some $c \in \mathbb{R}$. Again we can use Corollary~8.3.20 to find the isometry and compute that $c = (Q,P;M,N)$. Thus,
+$d(P,Q) = |\ln (Q,P;M,N)|$.

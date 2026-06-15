@@ -1,0 +1,925 @@
+\chapter{Foundations of Mathematics}
+\section{Elementary Logic}
+\begin{definition}[Mathematical Statement]
+    A \emph{mathematical statement} is an expression that is unambiguously either true or false, but not both.
+\end{definition}
+
+\begin{definition}[Truth Table]
+    A \emph{truth table} is a tabular representation that shows the truth values of logical expressions based on the truth values of their components.
+\end{definition}
+
+\begin{definition}[Equivalence]
+    Two mathematical statements \(P\) and \(Q\) are \emph{logically equivalent}, denoted \(P \equiv Q\), if they have the same truth table.
+\end{definition}
+
+\begin{definition}[Logical Connectives]
+    Let \(P\) and \(Q\) be mathematical statements. The following are the common logical connectives:
+    \begin{itemize}
+        \item \textbf{Negation} (\(\neg P\)): "not \(P\)"
+        \item \textbf{Conjunction} (\(P \land Q\)): "\(P\) and \(Q\)"
+        \item \textbf{Disjunction} (\(P \lor Q\)): "\(P\) or \(Q\)"
+    \end{itemize}
+\end{definition}
+
+These connectives are defined using the following truth tables:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        \(P\) & \(\neg P\) \\
+        \hline
+        T & F \\
+        F & T \\
+        \hline
+    \end{tabular}
+    \quad
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \(P\) & \(Q\) & \(P \land Q\) \\
+        \hline
+        T & T & T \\
+        T & F & F \\
+        F & T & F \\
+        F & F & F \\
+        \hline
+    \end{tabular}
+    \quad
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \(P\) & \(Q\) & \(P \lor Q\) \\
+        \hline
+        T & T & T \\
+        T & F & T \\
+        F & T & T \\
+        F & F & F \\
+        \hline
+    \end{tabular}
+    \caption{Truth Tables for Logical Connectives}
+\end{table}
+
+\begin{theorem}[De Morgan's Laws]
+    For any mathematical statements \(P\) and \(Q\):
+    \begin{align*}
+        \neg (P \land Q) \text{ is equivalent to } (\neg P) \lor (\neg Q) \\
+        \neg (P \lor Q) \text{ is equivalent to } (\neg P) \land (\neg Q)
+    \end{align*}
+\end{theorem}
+\begin{proof}
+    The equivalences can easily be verified using truth tables.
+\end{proof}
+\begin{definition}[Implications]
+Let $P$ and $Q$ be mathematical statements. The following are common statements
+involving implication:
+
+\begin{itemize}
+\item \textbf{Implication} $(P \Rightarrow Q)$: ``If $P$, then $Q$.''
+
+\item \textbf{Converse} $(Q \Rightarrow P)$: ``If $Q$, then $P$.''
+
+\item \textbf{Contrapositive} $(\neg Q \Rightarrow \neg P)$: ``If not $Q$, then not $P$.''
+
+\item \textbf{Biconditional} $(P \leftrightarrow Q)$: ``$P$ if and only if $Q$.''  
+This statement is true precisely when both $P \Rightarrow Q$ and $Q \Rightarrow P$ are true.
+\end{itemize}
+\end{definition}
+
+\begin{remark}
+    Note that the implication \(P \Rightarrow Q\) is logically equivalent to its contrapositive \(\neg Q \Rightarrow \neg P\).
+\end{remark}
+
+These implications are defined using the following truth tables:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \(P\) & \(Q\) & \(P \Rightarrow Q\) \\
+        \hline
+        T & T & T \\
+        T & F & F \\
+        F & T & T \\
+        F & F & T \\
+        \hline
+    \end{tabular}
+    \quad
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \(P\) & \(Q\) & \(Q \Rightarrow P\) \\
+        \hline
+        T & T & T \\
+        T & F & T \\
+        F & T & F \\
+        F & F & T \\
+        \hline
+    \end{tabular}
+    \quad
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \(P\) & \(Q\) & \(\neg Q \Rightarrow \neg P\) \\
+        \hline
+        T & T & T \\
+        T & F & F \\
+        F & T & T \\
+        F & F & T \\
+        \hline
+    \end{tabular}
+    \quad
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \(P\) & \(Q\) & \(P \leftrightarrow Q\) \\
+        \hline
+        T & T & T \\
+        T & F & F \\
+        F & T & F \\
+        F & F & T \\
+        \hline
+    \end{tabular}
+    \caption{Truth Tables for Implications}
+\end{table}
+
+\begin{remark}
+    An implication \(P \Rightarrow Q\) is considered true if the premise \(P\) is false, regardless of the truth value of \(Q\). This is known as vacuous truth.
+\end{remark}
+
+\begin{remark}
+    The implication \(P \Rightarrow Q\) is often read as " \(Q\) is a necessary condition for \(P\)" and " \(P\) is a sufficient condition for \(Q\)."
+\end{remark}
+
+\begin{remark}
+    The negation of the implication $P \Rightarrow Q$ is $P\land \neg Q$
+\end{remark}
+
+\section{Set Theory}
+\begin{definition}[Set]
+    A \emph{set} is a well-defined collection of distinct objects, considered as an object in its own right. The objects in a set are called its \emph{elements} or \emph{members}. In this case,
+    well-defined means that there is a clear criterion for determining whether an object belongs to the set or not.
+\end{definition}
+
+\begin{remark}
+Sets may not contain duplicate elements; each element is either in the set or not. The order of elements in a set does not matter.
+\end{remark}
+
+We use the following notation to describe sets and their elements:
+\begin{itemize}
+    \item \(x \in A\): Element \(x\) is a member of set \(A\).
+    \item \(x \notin A\): Element \(x\) is not a member of set \(A\).
+    \item \(\{a, b, c\}\): The set containing elements \(a\), \(b\), and \(c\).
+    \item \(\varnothing\): The empty set, which contains no elements.
+    \item \(|A|\): The cardinality of set \(A\), which is the number of elements in \(A\) (for finite sets).
+\end{itemize}
+
+\begin{definition}[Roster Notation]
+    Roster notation is a way of defining a set by explicitly listing its elements between curly braces. For example, the set of primary colors can be defined as:
+    \[
+        P = \{ \text{red}, \text{blue}, \text{yellow} \}
+    \]
+\end{definition}
+
+\subsection*{Set Builder Notation}
+\begin{definition}[Set Builder Notation]
+    Set builder notation is a concise way of defining a set by specifying a property that its members must satisfy. It is typically written in the form:
+    \[
+        A = \{ x \mid P(x) \}
+    \]
+    or
+    \[
+        A = \{ x \in U_x \mid P(x) \}
+    \]
+    where \(A\) is the set being defined, and $x$ must satisfy the property \(P(x)\). In the second form, \(U_x\) is the universe of discourse (universal set) for \(x\), meaning that \(x\) is drawn from the set \(U_x\).
+\end{definition}
+
+\begin{definition}[Set Operations]
+    Let \(A\) and \(B\) be sets. The following are common set operations:
+    \begin{itemize}
+        \item \textbf{Union} (\(A \cup B\)): \(\{x \mid x \in A \lor x \in B\}\)
+        \item \textbf{Intersection} (\(A \cap B\)): \(\{x \mid x \in A \land x \in B\}\)
+        \item \textbf{Difference} (\(A \setminus B\)): \(\{x \mid x \in A \land x \notin B\}\)
+        \item \textbf{Complement} (\(A^c\)): \(\{x \in U_x \mid x \notin A\}\)
+    \end{itemize}
+\end{definition}
+
+
+\begin{definition}[Integers and Rational Numbers]
+    The set of \emph{integers} is denoted by \(\mathbb{Z}\), and the set of \emph{rational numbers} is denoted by \(\mathbb{Q}\). They are defined by 
+        \[\mathbb{Z} = \mathbb{N} \cup \{0\} \cup \left\{ -n \mid n \in \mathbb{N} \right\}\]
+        \[\mathbb{Q} = \left\{ \frac{m}{n} \mid m, n \in \mathbb{Z}, n \neq 0 \right\}\]
+\end{definition}
+
+\begin{remark}
+We will describe the natural numbers later in this chapter, but for now we define them as \(\mathbb{N} = \{1, 2, 3, \ldots\}\). However, we will not formally define the real numbers here.
+\end{remark}
+
+\begin{definition}[Disjoint Sets]
+    Two sets \(A\) and \(B\) are \emph{disjoint} if their intersection is the empty set, i.e., \(A \cap B = \varnothing\).    
+\end{definition}
+\begin{definition}[Subset]
+    A set \(A\) is a \emph{subset} of a set \(B\), denoted \(A \subseteq B\), if every element of \(A\) is also an element of \(B\).
+    The set-theoretic definition of subset can be expressed as:
+    \[
+        A \subseteq B \iff (x \in A \Rightarrow x \in B)
+    \]
+    for every object \(x\).
+\end{definition}
+
+\begin{definition}[Set Equivalence]
+    Two sets \(A\) and \(B\) are \emph{equivalent} ($A=B$) if $A\subseteq B$ and $B\subseteq A$
+\end{definition}
+
+\begin{definition}[Proper Subset]
+A set $A$ is a \emph{proper subset} of a set $B$ if $A\subseteq B$ and $A \neq B$, written $A\subset B$
+\end{definition}
+
+\begin{theorem}[Basic set identities]
+Let $A,B,C$ be sets. Then the following identities hold:
+
+\begin{enumerate}
+\item $A \subseteq A \cup B$
+\item $A \cap B \subseteq A$
+\item $A \cap \varnothing = \varnothing$
+\item $A \cup \varnothing = A$
+\item $A \cap A = A$
+\item $A \cup A = A$
+\item $A \cup B = B \cup A$
+\item $A \cap B = B \cap A$
+\item $A \setminus \varnothing = A$
+\item $\varnothing \setminus A = \varnothing$
+\item $A \cup (B \cup C) = (A \cup B) \cup C$
+\item $A \cap (B \cap C) = (A \cap B) \cap C$
+\item $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$
+\item $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We prove identity 13. The other identities are either trivial or can be proved similarly.
+
+Let $x$ be arbitrary. Then
+\begin{align*}
+x \in A \cap (B \cup C)
+&\iff x \in A \land x \in B \cup C \\
+&\iff x \in A \land (x \in B \lor x \in C) \\
+&\iff (x \in A \land x \in B) \lor (x \in A \land x \in C) \\
+&\iff x \in A \cap B \lor x \in A \cap C \\
+&\iff x \in (A \cap B) \cup (A \cap C).
+\end{align*}
+
+Since $x$ was arbitrary, the desired equality follows.
+\end{proof}
+
+\begin{definition}[Existential Quantifier]
+    The \emph{existential quantifier} \(\exists\) is used to express that there exists at least one element in a given set that satisfies a certain property. For example, the statement \(\exists x \in A, P(x)\) means "there exists an element \(x\) in set \(A\) such that property \(P(x)\) holds."    
+\end{definition}
+\begin{remark}
+The quantifier $\exists!x\in A,P(x)$ indicates that there exists a unique element x in A that satisfies $P(x)$. 
+\end{remark}
+\begin{definition}[Universal Quantifier]
+    The \emph{universal quantifier} \(\forall\) is used to express that a certain property holds for all elements in a given set. For example, the statement \(\forall x \in A, P(x)\) means "for all elements \(x\) in set \(A\), property \(P(x)\) holds."
+\end{definition}
+
+The negations of the quantifiers are given by the following equivalences:
+\begin{align*}
+    \neg (\forall x \in A, P(x)) &\iff \exists x \in A, \neg P(x) \\
+    \neg (\exists x \in A, P(x)) &\iff \forall x \in A, \neg P(x)
+\end{align*}
+
+\begin{definition}[Cartesian Product]
+    Let \(A\) and \(B\) be sets. The \emph{Cartesian product} of \(A\) and \(B\), denoted \(A \times B\), is the set of all ordered pairs \((a, b)\) where \(a \in A\) and \(b \in B\). Formally,
+    \[
+        A \times B = \{ (a, b) \mid a \in A, b \in B \}
+    \]
+\end{definition}
+\begin{theorem}[Cardinality of Cartesian Product]
+    If \(A\) and \(B\) are finite sets with cardinalities \(|A|\) and \(|B|\), then the cardinality of their Cartesian product is given by:
+    \[
+        |A \times B| = |A| \cdot |B|
+    \]
+\end{theorem}
+
+\begin{definition}[Power Set]
+    The \emph{power set} of a set \(A\), denoted \(\mathcal{P}(A)\), is the set of all subsets of \(A\). Formally,
+    \[
+        \mathcal{P}(A) = \{ X \mid X \subseteq A \}
+    \]
+\end{definition}
+\begin{theorem}[Cardinality of Power Set]
+    If \(A\) is a finite set with cardinality \(|A|\), then the cardinality of its power set is given by:
+    \[
+        |\mathcal{P}(A)| = 2^{|A|}
+    \]
+\end{theorem}
+\begin{proof}[Proof Sketch]
+Let $A=\{a_1,\dots,a_n\}$ be a finite set. Each subset $S\subseteq A$ is uniquely
+determined by an $n$--tuple
+\[
+(\varepsilon_1,\dots,\varepsilon_n)\in\{0,1\}^n,
+\]
+where
+\[
+\varepsilon_i =
+\begin{cases}
+1, & a_i\in S, \\
+0, & a_i\notin S.
+\end{cases}
+\]
+Conversely, every such $n$--tuple determines a unique subset of $A$. Since there
+are $2^n$ binary $n$--tuples, it follows that
+\[
+|\mathcal{P}(A)| = 2^n.
+\]
+\end{proof}
+
+\begin{definition}[Indexed family of sets]
+Let $I$ be a nonempty set, called an \emph{index set}. An \emph{indexed family of
+sets} is a collection of sets denoted by
+\[
+\{A_i\}_{i\in I},
+\]
+where for each index $i\in I$, the symbol $A_i$ denotes a set associated with the
+index $i$.
+\end{definition}
+
+We can take unions and intersections over indexed families as follows:
+\[
+\bigcup_{i\in I} A_i = \{x\in U_x \mid \exists i \in I : x \in A_i\}
+\]
+\[
+\bigcap_{i\in I} A_i = \{x\in U_x \mid \forall i \in I ( x \in A_i)\}
+\]
+
+\begin{definition}[Pairwise Disjoint]
+A family of sets $\mathcal{F}$ is \emph{pairwise disjoint} if every pair of distinct elements of $\mathcal{F}$ is disjoint.
+\end{definition}
+
+\section{Proof Techniques}
+\subsection*{Definitions}
+\begin{definition}[Divisibility]
+An integer $n$ \emph{divides} another integer $m$ ($n\mid m$) if and only if there exists an integer $k$ such that $m = kn$.
+\end{definition}
+\begin{definition}[Prime]
+A positive integer $p>1$ is \emph{prime} if and only if the only positive integers that divide $p$ are $1$ and $p$.
+\end{definition}
+\begin{definition}[Pair Equivalence]
+    Two pairs of real numbers ($x_1,y_1$) and ($x_2, y_2$) are equivalent if and only $x_1 = x_2$ and $y_1 = y_2$
+\end{definition}
+\begin{definition}[Even]
+    An integer $n$ is \emph{even} if and only if $2 \mid n$.
+\end{definition}
+\subsubsection*{Universal Statements}
+Universal statements $\forall x\in A, P(x)$ are proven by letting $x$ be any arbitrary element in $A$, then showing that $P(x)$ must follow. Since $x$ was arbitrary, $P(x)$ must hold for all $x\in A$.
+\subsubsection*{Existential Statements}
+Existential statements $\exists x\in A, P(x)$ are proven by letting $x=a$, where $a$ is a specific element in $A$, then showing that $P(x$) follows.
+To prove uniqueness, the standard method is to let $x_1,x_2 \in A$, and suppose $P(x_1)$ and $P(x_2)$ are true. From there, prove that it must follow that $x_1=x_2$.
+
+\subsection*{Proving Implications}
+In this section, we will use the implication $P \Rightarrow Q$ for mathematical statements $P$ and $Q$.
+\subsubsection*{Direct Proofs}
+Direct proofs are the most familiar way of proving a statement. We begin by assuming that $P$ is true, and then
+make a sequence of deductions that follow from $P$ to show that $Q$ is true.
+
+\subsubsection*{Contrapositive Proofs}
+Recall that an implication $P \Rightarrow Q$ is logically equivalent to its contrapositive, $\neg Q \Rightarrow \neg P$. In many cases the 
+contrapositive is easier to prove than the implication, and proving the contrapositive proves the implication.
+\begin{example}
+We will show $\forall n\in \mathbb{Z}$, $2 \mid n^2 \Rightarrow 2 \mid n$.
+\begin{proof}
+Assume that $2\nmid n$. Then $n$ is odd, so there exists an integer $k$ such that $n = 2k + 1.$
+Squaring both sides gives $n^2 = (2k+1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$,
+which is odd. Hence $2\nmid n^2$. Therefore, by contrapositive, $2 \mid n^2 \Rightarrow 2 \mid n$.
+\end{proof}
+\end{example}
+
+\subsubsection*{Contradiction Proofs}
+Proofs by contradictions are not limited to implications. To prove by contradiction, assume that
+the negation of the statement of interest is true. Therefore for implications, we assume that $P \land \neg Q$ is true.
+Create a sequence of deductions that follow from the assumption until the contradiction is reached. Since the negation of the statement
+was false, the statement must be true.
+
+\begin{example}
+We will show that $\sqrt{2}$ is irrational.
+\begin{proof}
+Assume that $\sqrt{2}$ is rational. Then there exists $m,n\in \mathbb{Z}$ such that $\frac{m}{n}=\sqrt{2}$ with $n \neq 0$ and $\gcd{(m, n)} = 1$.
+Then $m^2 = 2n^2$, so $2 \mid m^2$. Then by Example~4.3.5, $2 \mid m$, so there exists an integer $k$ such that $m = 2k$. Substituting yields
+$(2k)^2=4k^2=2n^2$, or $2k^2 = n^2$. Thus $2 \mid n^2$, so $2 \mid n$. But then $\gcd{(m, n)} \geq 2$, a contradiction. Hence $\sqrt{2}$ is irrational.
+\end{proof}
+\end{example}
+
+\subsection*{Induction}
+Proof by induction is used for universal statements with the universal set being the natural numbers.
+\begin{theorem}[Properties of the Natural Numbers] $\newline$
+\begin{itemize}
+\item $1$ is not the successor of any natural number.
+\item Every natural number is the successor of one natural number
+\item Every natural number $n$ has a unique successor $n+1$
+\item For each pair of natural numbers $x, y$, $x+y$ and $x\cdot y$ are natural numbers.
+\item $\forall x,y,z \in \mathbb{N},\;
+x(y+z) = xy + xz \;\land\; x(yz) = (xy)z$
+
+\item $\forall x,y \in \mathbb{N},\;
+xy = yx \;\land\; x + y = y + x$
+
+\item $\forall x,y,z \in \mathbb{N},\;
+x(y+z) = xy + xz \;\land\; (y+z)x = yx + zx$
+
+\item $\forall x,y,z \in \mathbb{N},\;
+x+z = y+z \;\lor\; xz = yz \;\Rightarrow\; x = y$
+
+\item $\forall x,y \in \mathbb{N},\;
+x < y \;\Longleftrightarrow\; \exists k \in \mathbb{N}, x + k = y$
+\end{itemize}
+\end{theorem}
+\begin{theorem}[Principle of Mathematical Induction]
+Let $S \subseteq \mathbb{N}$ with
+\begin{enumerate}
+\item $1 \in S$
+\item $\forall n \in S$, $n \in S \Rightarrow n+1 \in S$
+\end{enumerate}
+then $S = \mathbb{N}$
+\end{theorem}
+\begin{remark}
+A set $S$ with $S \subset \mathbb{N}$ with \emph{2} is called an \emph{inductive set}.
+\end{remark}
+Therefore, to prove a statement of the form $\forall n \in \mathbb{N}$ with $n \geq n_0$, $P(n)$, the following structure works:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\roman{enumi}.}
+\item \emph{Base Case:} Prove that $P(n_0)$ holds
+\item \emph{Induction Step:} Assume that $P(n)$ holds (\emph{induction hypothesis}), and show that $P(n+1)$ follows from that.
+\end{enumerate}
+Then by the Base Case, Induction Step, and the Principle of Mathematical Induction, the original statement holds for all natural numbers.
+\begin{remark}
+Induction also works in $\mathbb{N}_0$ \newline
+\end{remark}
+\begin{example}
+\end{example}
+\begin{lemma}[Pascal's Identity]
+For all integers $n \ge 1$ and $1 \le k \le n-1$,
+\[
+\binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}.
+\]
+\end{lemma}
+\begin{proof}
+By definition of the binomial coefficient,
+\[
+\binom{n-1}{k} + \binom{n-1}{k-1}
+= \frac{(n-1)!}{k!(n-1-k)!} + \frac{(n-1)!}{(k-1)!(n-k)!}.
+\]
+Writing both terms with denominator $k!(n-k)!$ gives
+\[
+\frac{(n-1)!(n-k)}{k!(n-k)!} + \frac{(n-1)!k}{k!(n-k)!}
+= \frac{(n-1)!((n-k)+k)}{k!(n-k)!}.
+\]
+Since $(n-k)+k=n$, this simplifies to
+\[
+\frac{n!}{k!(n-k)!} = \binom{n}{k}.
+\]
+\end{proof}
+
+\begin{theorem}[Binomial Theorem]
+For any $n \in \mathbb{N}_0$ and any $x,y\in \mathbb{R}$,
+\[
+(x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{\,n-k} y^{\,k},
+\]
+where
+\[
+\binom{n}{k} = \frac{n!}{k!(n-k)!}
+\]
+\end{theorem}
+\begin{proof}
+\textbf{Base case.}  
+For $n=0$, we have
+\[
+(x+y)^0 = 1,
+\]
+and
+\[
+\sum_{k=0}^{0} \binom{0}{k} x^{0-k} y^{k}
+= \binom{0}{0} x^0 y^0 = 1.
+\]
+Thus the formula holds for $n=0$.
+
+\textbf{Induction step.}  
+Assume that for some $n \ge 0$,
+\[
+(x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{\,n-k} y^{\,k}.
+\]
+We show that the formula holds for $n+1$.
+
+Using the induction hypothesis,
+\begin{align*}
+(x+y)^{n+1}
+&= (x+y)(x+y)^n \\
+&= (x+y)\sum_{k=0}^{n} \binom{n}{k} x^{\,n-k} y^{\,k} \\
+&= x\sum_{k=0}^{n} \binom{n}{k} x^{\,n-k} y^{\,k}
+  + y\sum_{k=0}^{n} \binom{n}{k} x^{\,n-k} y^{\,k}.
+\end{align*}
+
+Rewriting each sum gives
+\[
+\sum_{k=0}^{n} \binom{n}{k} x^{\,n+1-k} y^{\,k}
++ \sum_{k=1}^{n+1} \binom{n}{k-1} x^{\,n+1-k} y^{\,k}.
+\]
+
+Combining like terms and applying Pascal’s Identity,
+\begin{align*}
+(x+y)^{n+1}
+&= \binom{n}{0} x^{n+1}
+ + \sum_{k=1}^{n} \left( \binom{n}{k} + \binom{n}{k-1} \right)
+   x^{\,n+1-k} y^{\,k}
+ + \binom{n}{n} y^{n+1} \\
+&= \sum_{k=0}^{n+1} \binom{n+1}{k} x^{\,n+1-k} y^{\,k}.
+\end{align*}
+
+Thus the formula holds for $n+1$, completing the induction.
+\end{proof}
+
+\subsubsection*{Complete (Strong) Induction}
+Complete induction is a stronger version of induction.
+\begin{theorem}[Principle of Complete Induction]
+Let $S \subseteq \mathbb{N}$ with
+\begin{enumerate}
+\item $1 \in S$
+\item $\forall n \in \mathbb{N}$, $\{1, \dots, n\} \subseteq S \Rightarrow n+1 \in S$
+\end{enumerate}
+then $S = \mathbb{N}$
+\end{theorem}
+The method of proof by complete induction is almost identical to regular induction. The only difference is the induction
+hypothesis where instead of assuming that $P(n)$ holds, assume that $P(k)$ holds for $k\in \{1,\dots,n\}$.
+\begin{example}
+We will show that every integer $n$ greater than or equal to $2$ is either prime or can be expressed as the product of two or more primes.
+\end{example}
+\begin{proof}
+We prove the statement by complete induction on $n$.
+
+\textbf{Base case.}  
+For $n=2$, the statement holds since $2$ is prime.
+
+\textbf{Induction step.}  
+Assume that every integer $k$ with $2 \le k \le n$ is either prime or can be
+expressed as the product of two or more primes.
+Consider $n+1 \ge 3$. If $n+1$ is prime, then the statement holds. Otherwise,
+$n+1$ is composite, so there exist integers $a$ and $b$ such that
+\[
+n+1 = ab,
+\]
+with $2 \le a \le n$ and $2 \le b \le n$.
+
+By the induction hypothesis, both $a$ and $b$ are either prime or can be expressed
+as the product of primes. Hence $n+1 = ab$ can be expressed as the product of two
+or more primes.
+
+Therefore, the statement holds for $n+1$, completing the induction.
+\end{proof}
+
+\section{Relations}
+\begin{definition}[Relation]
+A relation on a set $S$ is a subset of $S \times S$. Commonly, $\simeq$ is used to denote an arbitrary relation.
+\end{definition}
+\begin{remark}
+For $a, b \in S$, write $a \simeq b$, not $(a, b) \in S$ to indicate that $a$ and $b$ are related.
+\end{remark}
+\begin{definition}[Relation Properties]
+Let $\simeq$ be a relation on a set $S$. Say $\simeq$ is 
+\begin{itemize}
+ \item \emph{Reflexive:} $\forall a \in S, a \simeq a$
+ \item \emph{Symmetric:} $\forall a,b \in S, a \simeq b \Rightarrow b \simeq a$
+ \item \emph{Transitive:} $\forall a,b,c \in S, a \simeq b \land b \simeq c \Rightarrow a \simeq c$
+\end{itemize}
+\end{definition}
+\begin{definition}[Equivalence Relation]
+    A relation $\simeq$ on a set $S$ is called an equivalence relation if $\simeq$ is reflexive, symmetric, and transitive.
+\end{definition}
+
+\begin{definition}[Equivalence Class]
+Let $\simeq$ be an equivalence relation on a set $S$. For each $a \in S$, define the \emph{equivalence class} of 
+$a$ by 
+\[
+[a] = \{x \in S \mid x \simeq a \}
+\]
+\end{definition}
+\begin{remark}
+The set of all equivalence classes of $S$ is called $S$ modulo $\simeq$ and is denoted by $\faktor{S}{\simeq}$, hence $\faktor{S}{\simeq} = \{[x] \mid x \in S\}$.
+\end{remark}
+
+\begin{theorem}
+Let $\simeq$ be an equivalence relation on a set $S$. For $a,b \in S$, the following are equivalent:
+\begin{itemize}
+\item $[a]=[b]$
+\item $a \simeq b$
+\item $a \in [b]$
+\item $b \in [a]$
+\item $[a] \cap [b] \neq \varnothing$
+\end{itemize}
+\end{theorem}
+
+\begin{definition}[Partition]
+Suppose $A$ is a set and $\mathcal{F} \subseteq \mathcal{P}(A)$. $\mathcal{F}$ is a \emph{partition} of $A$ if
+\begin{enumerate}
+    \item $\bigcup \mathcal{F} = A$
+    \item $\mathcal{F}$ is pairwise disjoint
+    \item $\forall X \in \mathcal{F}, X \neq \varnothing$
+\end{enumerate}
+\end{definition}
+\begin{theorem}
+Let $\simeq$ be an equivalence relation on a set $S$. Then $\faktor{S}{\simeq}$ is a partition of $S$.
+\end{theorem}
+\begin{proof}
+Let $\mathcal{F} = S/{\simeq}$.
+
+\textit{1.}
+Let $x \in S$. By reflexivity of $\simeq$, we have $x \simeq x$, and hence
+$x \in [x]$. Since $[x] \in \mathcal{F}$, it follows that $x \in \bigcup \mathcal{F}$.
+Thus $S \subseteq \bigcup \mathcal{F}$.  
+Conversely, every element of $\bigcup \mathcal{F}$ lies in some equivalence class,
+which is a subset of $S$, so $\bigcup \mathcal{F} \subseteq S$. Hence
+\[
+\bigcup \mathcal{F} = S.
+\]
+
+\textit{2.}  
+Let $[x],[y] \in \mathcal{F}$ with $[x] \cap [y] \neq \varnothing$. Then there exists
+$z \in S$ such that $z \in [x] \cap [y]$. Thus $z \simeq x$ and $z \simeq y$.
+By symmetry and transitivity of $\simeq$, it follows that $x \simeq y$, and therefore
+$[x] = [y]$. Hence the elements of $\mathcal{F}$ are pairwise disjoint.
+
+\textit{3.}  
+Let $[x] \in \mathcal{F}$. Since $x \simeq x$, we have $x \in [x]$, and thus
+$[x] \neq \varnothing$.
+
+Since $\mathcal{F}$ satisfies all three conditions of Definition~4.4.7, it is a
+partition of $S$.
+\end{proof}
+
+\subsection*{Modular Arithmetic}
+\begin{definition}[Congruence mod n]
+    Let $n \in \mathbb{N}$. For $a,b \in \mathbb{Z}$, $a$ is congruent to $b$ modulo $n$ if $n \mid a - b$. Write $a \equiv b \pmod{n}$
+\end{definition}
+\begin{remark}
+The above definition is equivalent to the following:
+\begin{itemize}
+\item $\exists k \in \mathbb{Z}, a - b = kn$
+\item $\exists k \in \mathbb{Z}, a = kn + b$
+\end{itemize}
+\end{remark}
+\begin{proposition}
+Congruence mod n is an equivalence relation on the integers.
+\end{proposition}
+\begin{proof}
+Let $z \in \mathbb{N}$, and $a,b,c \in \mathbb{Z}$. \\
+$n \mid 0 = a - a$, so $a \equiv b \pmod{n}$. Thus congruence mod n is reflexive. \\
+Suppose $a \equiv b \pmod{n}$. Then $\exists k \in \mathbb{Z}, a-b=kn$. Then $(-k)n=b-a$, so
+$b \equiv a \pmod{n}$. Thus congruence mod n is symmetric. \\
+Suppose $a \equiv b \pmod{n}$ and $b \equiv c \pmod {n}$. Then $\exists k,l \in \mathbb{Z}, a-b = kn \land b - c = ln$.
+Adding the two equalities yields $a-c=kn+ln=(k+l)n$. Then $a \equiv c \pmod{n}$. Thus congruence mod n is transitive. \\
+Since congruence mod n is reflexive, symmetric, and transtiive, it is an equivalence relation.
+\end{proof}
+\begin{remark}
+    The equivalence classes for congruence mod n are called congruence classes, and the congruence class of a mod n is denoted as $[a]_n$. The set of all congruence classes mod n is denoted as $\mathbb{Z}_n$ or $\faktor{\mathbb{Z}}{n\mathbb{Z}}$
+\end{remark}
+
+\begin{theorem}
+For every $n \in \mathbb{N}$, 
+\[
+\mathbb{Z}_n=\{[0]_n, [1]_n, \dots, [n-1]_n \}
+\]
+\end{theorem}
+\begin{proof}
+Let $a \in \mathbb{Z}$. By the division algorithm, $\exists!q,r\in\mathbb{Z},a=qn+r\land 0\leq r<n$. Then 
+$a \equiv r \pmod{n}$, so $[a]_n = [r]_n$. Since $0 \leq r < n$, $\mathbb{Z}_n=~\{[0]_n, [1]_n, \dots, [n-1]_n \}$.
+\end{proof}
+
+\begin{theorem}
+Let $n \in \mathbb{N}$ and let $a,b,c,d \in \mathbb{Z}$ such that
+\[
+a \equiv c \pmod{n}
+\quad \text{and} \quad
+b \equiv d \pmod{n}.
+\]
+Then:
+\begin{enumerate}
+  \item $a + b \equiv c + d \pmod{n}$,
+  \item $a - b \equiv c - d \pmod{n}$,
+  \item $ab \equiv cd \pmod{n}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $a \equiv c \pmod{n}$, we have $n \mid (a-c)$, and since
+$b \equiv d \pmod{n}$, we have $n \mid (b-d)$.
+
+\begin{enumerate}
+\item Since $n \mid (a-c)$ and $n \mid (b-d)$, it follows that
+\[
+n \mid \bigl[(a-c) + (b-d)\bigr] = (a+b) - (c+d),
+\]
+so $a+b \equiv c+d \pmod{n}$.
+
+\item Since $n \mid (a-c)$ and $n \mid (b-d)$, we have
+\[
+n \mid \bigl[(a-c) - (b-d)\bigr] = (a-b) - (c-d),
+\]
+so $a-b \equiv c-d \pmod{n}$.
+
+\item Write
+\[
+ab - cd = a(b-d) + d(a-c).
+\]
+Since $n \mid (b-d)$ and $n \mid (a-c)$, and $a,d \in \mathbb{Z}$, it follows that
+$n \mid ab - cd$. Hence $ab \equiv cd \pmod{n}$.
+\end{enumerate}
+\end{proof}
+
+\section{Functions}
+\begin{definition}[Functions]
+Let $A$ and $B$ be sets. A \emph{well-defined} correspondence $f$ from $A$ to $B$ is a \emph{function}. That is,  
+\[
+\forall a_1, a_2 \in A, a_1=a_2 \Rightarrow f(a_1) =f(a_2)
+\]
+or
+\[
+\forall a \in A, \exists!b \in B, f(a) = b
+\]
+We write $f: A \to B$. $A$ is called the \emph{domain} of {f} while $B$ is called the \emph{codomain} of {f}. We denote by $f(a)$ the \emph{image} of $a$ under $f$.
+\end{definition}
+\begin{definition}[Range]
+The \emph{range} of a function $f$ is the set \[\{f(a) \mid a \in A\}\]
+\end{definition}
+\begin{theorem}
+Let $A$ and $B$ be finite sets. Then the number of functions
+$f \colon A \to B$ is
+\[
+|B|^{|A|}.
+\]
+\end{theorem}
+\begin{proof}
+We prove the statement by induction on $|A|$.
+
+\textbf{Base case.}  
+If $|A| = 0$, then $A = \varnothing$. There is exactly one function
+$f : \varnothing \to B$, namely the empty function. Since
+\[
+|B|^{0} = 1,
+\]
+the statement holds in this case.
+
+\textbf{Induction step.}  
+Assume that for some $n \ge 0$, whenever $|A| = n$, the number of functions
+$f : A \to B$ is $|B|^{n}$.  
+Let $A$ be a set with $|A| = n+1$. Choose an element $a \in A$ and set
+\[
+A' = A \setminus \{a\}.
+\]
+Then $|A'| = n$.
+
+Every function $f : A \to B$ is uniquely determined by:
+\begin{itemize}
+\item its restriction to $A'$, which is a function $A' \to B$, and
+\item the value $f(a) \in B$.
+\end{itemize}
+
+By the induction hypothesis, there are $|B|^{n}$ possible functions
+$A' \to B$, and for each such function there are $|B|$ choices for the
+value of $f(a)$. Therefore, the total number of functions $A \to B$ is
+\[
+|B|^{n} \cdot |B| = |B|^{n+1}.
+\]
+
+This completes the induction.
+\end{proof}
+\begin{definition}[Injective]
+    A function $f: A \to B$ is \emph{injective} (one-to-one) if
+    \[
+    \forall a_1, a_2 \in A, f(a_1) = f(a_2) \Rightarrow a_1=a_2
+    \]
+\end{definition}
+
+\begin{definition}[Surjective]
+    A function $f: A \to B$ is \emph{surjective} (onto) if 
+    \[
+    \forall b \in B \ \exists a \in A, f(a) = b
+    \]
+\end{definition}
+
+\begin{definition}[Bijective]
+    A function $f$ is \emph{bijective} if it is both injective and surjective.
+\end{definition}
+
+\begin{definition}[Composition]
+Let $A, B, C$ be sets, and $f: A \to B$, $g: B \to C$ be functions. Then the composition of $f$ and $g$ is 
+\[
+g \circ f: A \to C
+\]
+defined by 
+\[
+(g \circ f)(a) = g(f(a)) \ \forall a \in A
+\]
+\end{definition}
+
+\begin{theorem}
+Let $A,B,C$ be sets and let $f : A \to B$ and $g : B \to C$ be functions. Then:
+
+\begin{enumerate}
+\item If $f$ and $g$ are injective, then $g \circ f$ is injective.
+\item If $g \circ f$ is injective, then $f$ is injective.
+\item If $f$ and $g$ are surjective, then $g \circ f$ is surjective.
+\item If $g \circ f$ is surjective, then $g$ is surjective.
+\item If $f$ and $g$ are bijective, then $g \circ f$ is bijective.
+\end{enumerate}
+\end{theorem}
+$\newline$
+\begin{proof}
+$\newline$
+\begin{enumerate}
+\item Assume that $f$ and $g$ are injective and suppose that
+\[
+(g \circ f)(a_1) = (g \circ f)(a_2)
+\]
+for some $a_1,a_2 \in A$. Then $g(f(a_1)) = g(f(a_2))$. Since $g$ is injective,
+we have $f(a_1) = f(a_2)$, and since $f$ is injective, it follows that
+$a_1 = a_2$. Hence $g \circ f$ is injective.
+
+\item Assume that $g \circ f$ is injective. Suppose that $f(a_1) = f(a_2)$ for
+some $a_1,a_2 \in A$. Then
+\[
+(g \circ f)(a_1) = g(f(a_1)) = g(f(a_2)) = (g \circ f)(a_2).
+\]
+Since $g \circ f$ is injective, it follows that $a_1 = a_2$. Hence $f$ is
+injective.
+
+\item Assume that $f$ and $g$ are surjective. Let $c \in C$. Since $g$ is
+surjective, there exists $b \in B$ such that $g(b) = c$. Since $f$ is
+surjective, there exists $a \in A$ such that $f(a) = b$. Hence
+\[
+(g \circ f)(a) = g(f(a)) = g(b) = c,
+\]
+so $g \circ f$ is surjective.
+
+\item Assume that $g \circ f$ is surjective. Let $c \in C$. Then there exists
+$a \in A$ such that $(g \circ f)(a) = c$, that is, $g(f(a)) = c$. Hence $c$ lies
+in the image of $g$, and $g$ is surjective.
+
+\item If $f$ and $g$ are bijective, then they are both injective and surjective.
+By parts (1) and (3), the composition $g \circ f$ is both injective and
+surjective, and therefore bijective.
+\end{enumerate}
+\end{proof}
+\begin{remark}
+None of the converses omitted above hold in general.
+\end{remark}
+
+
+\begin{definition}[Identity Function]
+Let $S$ be a set. The \emph{identity function} on $S$ is $\mathrm{id}: S \to S$, defined by $\mathrm{id}(s)=s$. This function is sometimes written as $\mathrm{id}_S$.
+\end{definition} 
+
+\begin{remark}
+    The identity function is bijective, which is easily proven.
+\end{remark}
+\begin{definition}[Function Inverses]
+A function $g: B \to A$ is the inverse of $f: A \to B$ if $f \circ g = \mathrm{id}_B$ and $g \circ f = \mathrm{id}_A$. Write $g = f^{-1}$
+\end{definition}
+\begin{remark}
+A function being invertible means that there exists an inverse to that function
+\end{remark}
+\begin{theorem}[Invertible Function Theorem]
+A function $f: A\to B$ is invertible if and only if $f$ is bijective.
+\end{theorem}
+\begin{proof}
+($\Rightarrow$)  
+Assume that $f$ is invertible. Then there exists a function
+$f^{-1} : B \to A$ such that
+\[
+f^{-1} \circ f = \mathrm{id}_A
+\quad \text{and} \quad
+f \circ f^{-1} = \mathrm{id}_B.
+\]
+
+To show that $f$ is injective, suppose that $f(a_1) = f(a_2)$ for some
+$a_1,a_2 \in A$. Applying $f^{-1}$ to both sides gives
+\[
+a_1 = f^{-1}(f(a_1)) = f^{-1}(f(a_2)) = a_2,
+\]
+so $f$ is injective.
+
+To show that $f$ is surjective, let $b \in B$. Since
+$f \circ f^{-1} = \mathrm{id}_B$, we have
+\[
+b = f(f^{-1}(b)),
+\]
+so $b$ lies in the image of $f$. Hence $f$ is surjective.
+
+Therefore, $f$ is bijective.
+
+($\Leftarrow$)  
+Now assume that $f$ is bijective. For each $b \in B$, there exists a unique
+$a \in A$ such that $f(a) = b$. Define a function $f^{-1} : B \to A$ by
+\[
+f^{-1}(b) = a.
+\]
+
+Since $f$ is injective, this definition is well-defined, and since $f$ is
+surjective, $f^{-1}$ is defined for all $b \in B$. By construction,
+\[
+f^{-1}(f(a)) = a \quad \text{for all } a \in A,
+\]
+and
+\[
+f(f^{-1}(b)) = b \quad \text{for all } b \in B.
+\]
+Thus $f^{-1}$ is the inverse of $f$, and $f$ is invertible.
+\end{proof}
